@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { CardIcon } from "./-CardIcon";
@@ -10,26 +10,6 @@ import { CardModal } from "@/components/CardModal";
 import { QuadrantSection } from "@/components/QuadrantSection";
 
 import { Eyebrow } from "@/components/system";
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Qiyu Hu — AI Interaction Designer" },
-      {
-        name: "description",
-        content:
-          "Qiyu Hu's portfolio — prototypes and articles exploring human–AI interaction, design research, and the future of AI products.",
-      },
-      { property: "og:title", content: "Qiyu Hu — AI Interaction Designer" },
-      {
-        property: "og:description",
-        content:
-          "Prototypes and articles exploring human–AI interaction, design research, and the future of AI products.",
-      },
-      { property: "og:url", content: "https://key-you.com/" },
-    ],
-  }),
-  component: Index,
-});
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

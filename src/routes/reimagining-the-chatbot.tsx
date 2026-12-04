@@ -116,6 +116,8 @@ function CollectionComponent() {
             </p>
           </Panel>
         </div>
+ 
+        
 
         {/* 4 · Where the box is */}
         <ArticleHeading2 id={sectionId("The first step of thinking outside the box is to realize where the box is.")}>
@@ -134,11 +136,6 @@ function CollectionComponent() {
           className="mb-8"
         />
 
-        <Media
-          src="/articles/task-assumptions.png"
-          alt="Assumptions made at each step of the interaction"
-          className="mb-8"
-        />
 
         {/* 6 · Which parts don't have to exist */}
         <ArticleHeading2 id={sectionId("Which parts of this interaction don't have to exist?")}>
@@ -149,6 +146,12 @@ function CollectionComponent() {
           Every step carries hidden assumptions about what users know, what the system can do, and how they work together. Once those assumptions became visible, the design space became much bigger. Instead of redesigning the chatbot, I started questioning the necessity of each step in the interaction itself.
         </p>
 
+        <Media
+          src="/articles/task-assumptions.png"
+          alt="Assumptions made at each step of the interaction"
+          className="mb-8"
+        />
+        
         {/* 8 · What's next */}
         <ArticleHeading2 id={sectionId("So what's next after those concepts?")}>So what's next after those concepts?</ArticleHeading2>
 
@@ -198,20 +201,6 @@ function CollectionComponent() {
           </Panel>
         </div>
 
-        <div className="mb-8">
-          <ArticleRefCard slug="proactive" category="Implementation" meta="Wizard of Oz prototype" fromSlug="reimagining-the-chatbot" />
-        </div>
-
-        {/* 12 · The implication */}
-        <ArticleHeading3 id={sectionId("The implication — Take a step back")}>The implication — Take a step back</ArticleHeading3>
-
-        <p>
-          Instead of exploring more proactive interactions, I decided to first explore better ways of collecting contextual information.
-        </p>
-
-        <p>
-          Maybe the question isn't how proactive AI should be, but <Bold>what AI needs to know before being proactive.</Bold>
-        </p>
 
         {/* 13 · If the goal = knowledge */}
         <ArticleHeading3 id={sectionId("If the goal = knowledge")}>If the goal = knowledge</ArticleHeading3>

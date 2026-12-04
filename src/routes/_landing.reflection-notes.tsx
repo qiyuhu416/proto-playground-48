@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Index } from "./index";
 
 // This used to be its own standalone dark-theme grid page — superseded by
 // the quadrant-embedded Reflection Notes carousel (List tab). The route
@@ -7,7 +6,7 @@ import { Index } from "./index";
 // Index page as every other deep link; QuadrantSection's initial-jump
 // effect special-cases this exact path to land on the "reflection" quadrant
 // with its List tab active, instead of the Journal default.
-export const Route = createFileRoute("/reflection-notes")({
+export const Route = createFileRoute("/_landing/reflection-notes")({
   head: () => ({
     meta: [
       { title: "Reflection Notes — Qiyu x AI interaction" },
@@ -17,5 +16,4 @@ export const Route = createFileRoute("/reflection-notes")({
       },
     ],
   }),
-  component: Index,
 });

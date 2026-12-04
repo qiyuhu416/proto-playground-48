@@ -35,7 +35,7 @@ export const ArticleParagraph = ({ children }: { children: React.ReactNode }) =>
 )
 
 export const ArticleHeading2 = ({ children, id }: { children: React.ReactNode; id?: string }) => (
-  <h2 id={id} className="text-3xl font-medium mt-20 mb-8 font-calendas tracking-tight text-foreground">
+  <h2 id={id} className="text-3xl font-medium mt-30 mb-8 font-calendas tracking-tight text-foreground">
     {children}
   </h2>
 )
