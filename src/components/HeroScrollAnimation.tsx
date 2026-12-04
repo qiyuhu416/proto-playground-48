@@ -194,57 +194,28 @@ export function HeroScrollAnimation() {
 
   return (
     <div ref={containerRef} className="w-full">
-      {/* SECTION 1: Diagram + Paragraph (OBSERVED) - now pinned to the top-right corner
-          of the landing page, right-aligned, fading out once you scroll past it (the
-          navbar badge fades in to take over that same corner at that point). */}
+      {/* SECTION 1: top-right links — LinkedIn and CV. Pinned to the corner of the landing
+          page; fades out once you scroll past it (the navbar badge takes over that corner). */}
       <div
         ref={section1Ref}
-        className="fixed top-6 right-6 z-40 w-full max-w-xs md:max-w-sm transition-opacity duration-300 pointer-events-none"
-        style={{ opacity: pastLanding ? 0 : 1 }}
+        className="fixed top-[88px] right-[7vw] -translate-y-1/2 z-40 flex items-center gap-10 transition-opacity duration-300"
+        style={{ opacity: pastLanding ? 0 : 1, pointerEvents: pastLanding ? "none" : "auto" }}
       >
-        <div
-          className="w-full text-right"
-        >
-          <p className="text-sm md:text-base text-foreground leading-snug font-medium">
-          {" "}
-            <span className="relative">
-              Qiyu prototypes
-              <span
-                data-dot-id="self"
-                className="inline-block w-3 h-3 bg-red-400 rounded-full ml-2 mb-1"
-                style={{ display: "inline-block", verticalAlign: "middle" }}
-              />
-            </span>
-            {" "}
-            <span className="relative">
-            AI that thinks outside the human box
-              <span
-                data-dot-id="others"
-                className="inline-block w-3 h-3 bg-red-400 rounded-full ml-2 mb-1"
-                style={{ display: "inline-block", verticalAlign: "middle" }}
-              />
-            </span>
-            {" "} 
-            <span className="relative">
-              so we can see what we are not capable of 
-              <span
-                data-dot-id="products"
-                className="inline-block w-3 h-3 bg-red-400 rounded-full ml-2 mb-1"
-                style={{ display: "inline-block", verticalAlign: "middle" }}
-              />
-            </span>
-            {" "} 
-            <span className="relative">
-            question what we take for granted
-              <span
-                data-dot-id="products"
-                className="inline-block w-3 h-3 bg-red-400 rounded-full ml-2 mb-1"
-                style={{ display: "inline-block", verticalAlign: "middle" }}
-              />
-            </span>
-            {" "}and understand one another better{" "}
-          </p>
-        </div>
+        {[
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/qiyu-hu/" },
+          { label: "CV", href: "/cv.pdf" }, // drop the CV file at public/cv.pdf
+        ].map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-base text-foreground hover:underline md:text-lg"
+          >
+            <span className="inline-block size-3 rounded-full bg-red-400" />
+            {link.label}
+          </a>
+        ))}
       </div>
 
       {/* SECTION 2: Hidden - dots animate to lanspage section instead */}

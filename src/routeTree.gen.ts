@@ -31,9 +31,14 @@ import { Route as ProductLaunchFrom01RouteImport } from './routes/product-launch
 import { Route as ReflectionNotesRouteImport } from './routes/reflection-notes'
 import { Route as ReimaginingTheChatbotRouteImport } from './routes/reimagining-the-chatbot'
 import { Route as ThinkRouteImport } from './routes/think'
-import { Route as UnderstandHumansRouteImport } from './routes/understand-humans'
 import { Route as UnderstandMyselfRouteImport } from './routes/understand-myself'
+import { Route as UnderstandOthersRouteImport } from './routes/understand-others'
 import { Route as WhatDoPrototypesPrototypeRouteImport } from './routes/what-do-prototypes-prototype'
+import { Route as GrowMyselfCardRouteImport } from './routes/grow-myself.$card'
+import { Route as InspireOthersCardRouteImport } from './routes/inspire-others.$card'
+import { Route as UnderstandMyselfCardRouteImport } from './routes/understand-myself.$card'
+import { Route as UnderstandOthersCardRouteImport } from './routes/understand-others.$card'
+import { Route as UnderstandMyselfReflectionNotesListRouteImport } from './routes/understand-myself.reflection-notes.list'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -147,14 +152,14 @@ const ThinkRoute = ThinkRouteImport.update({
   path: '/think',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UnderstandHumansRoute = UnderstandHumansRouteImport.update({
-  id: '/understand-humans',
-  path: '/understand-humans',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const UnderstandMyselfRoute = UnderstandMyselfRouteImport.update({
   id: '/understand-myself',
   path: '/understand-myself',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnderstandOthersRoute = UnderstandOthersRouteImport.update({
+  id: '/understand-others',
+  path: '/understand-others',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WhatDoPrototypesPrototypeRoute =
@@ -162,6 +167,32 @@ const WhatDoPrototypesPrototypeRoute =
     id: '/what-do-prototypes-prototype',
     path: '/what-do-prototypes-prototype',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const GrowMyselfCardRoute = GrowMyselfCardRouteImport.update({
+  id: '/$card',
+  path: '/$card',
+  getParentRoute: () => GrowMyselfRoute,
+} as any)
+const InspireOthersCardRoute = InspireOthersCardRouteImport.update({
+  id: '/$card',
+  path: '/$card',
+  getParentRoute: () => InspireOthersRoute,
+} as any)
+const UnderstandMyselfCardRoute = UnderstandMyselfCardRouteImport.update({
+  id: '/$card',
+  path: '/$card',
+  getParentRoute: () => UnderstandMyselfRoute,
+} as any)
+const UnderstandOthersCardRoute = UnderstandOthersCardRouteImport.update({
+  id: '/$card',
+  path: '/$card',
+  getParentRoute: () => UnderstandOthersRoute,
+} as any)
+const UnderstandMyselfReflectionNotesListRoute =
+  UnderstandMyselfReflectionNotesListRouteImport.update({
+    id: '/reflection-notes/list',
+    path: '/reflection-notes/list',
+    getParentRoute: () => UnderstandMyselfRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -173,11 +204,11 @@ export interface FileRoutesByFullPath {
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
-  '/grow-myself': typeof GrowMyselfRoute
+  '/grow-myself': typeof GrowMyselfRouteWithChildren
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
   '/human-ai-research': typeof HumanAiResearchRoute
-  '/inspire-others': typeof InspireOthersRoute
+  '/inspire-others': typeof InspireOthersRouteWithChildren
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
@@ -187,9 +218,14 @@ export interface FileRoutesByFullPath {
   '/reflection-notes': typeof ReflectionNotesRoute
   '/reimagining-the-chatbot': typeof ReimaginingTheChatbotRoute
   '/think': typeof ThinkRoute
-  '/understand-humans': typeof UnderstandHumansRoute
-  '/understand-myself': typeof UnderstandMyselfRoute
+  '/understand-myself': typeof UnderstandMyselfRouteWithChildren
+  '/understand-others': typeof UnderstandOthersRouteWithChildren
   '/what-do-prototypes-prototype': typeof WhatDoPrototypesPrototypeRoute
+  '/grow-myself/$card': typeof GrowMyselfCardRoute
+  '/inspire-others/$card': typeof InspireOthersCardRoute
+  '/understand-myself/$card': typeof UnderstandMyselfCardRoute
+  '/understand-others/$card': typeof UnderstandOthersCardRoute
+  '/understand-myself/reflection-notes/list': typeof UnderstandMyselfReflectionNotesListRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -200,11 +236,11 @@ export interface FileRoutesByTo {
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
-  '/grow-myself': typeof GrowMyselfRoute
+  '/grow-myself': typeof GrowMyselfRouteWithChildren
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
   '/human-ai-research': typeof HumanAiResearchRoute
-  '/inspire-others': typeof InspireOthersRoute
+  '/inspire-others': typeof InspireOthersRouteWithChildren
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
@@ -214,9 +250,14 @@ export interface FileRoutesByTo {
   '/reflection-notes': typeof ReflectionNotesRoute
   '/reimagining-the-chatbot': typeof ReimaginingTheChatbotRoute
   '/think': typeof ThinkRoute
-  '/understand-humans': typeof UnderstandHumansRoute
-  '/understand-myself': typeof UnderstandMyselfRoute
+  '/understand-myself': typeof UnderstandMyselfRouteWithChildren
+  '/understand-others': typeof UnderstandOthersRouteWithChildren
   '/what-do-prototypes-prototype': typeof WhatDoPrototypesPrototypeRoute
+  '/grow-myself/$card': typeof GrowMyselfCardRoute
+  '/inspire-others/$card': typeof InspireOthersCardRoute
+  '/understand-myself/$card': typeof UnderstandMyselfCardRoute
+  '/understand-others/$card': typeof UnderstandOthersCardRoute
+  '/understand-myself/reflection-notes/list': typeof UnderstandMyselfReflectionNotesListRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -228,11 +269,11 @@ export interface FileRoutesById {
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
-  '/grow-myself': typeof GrowMyselfRoute
+  '/grow-myself': typeof GrowMyselfRouteWithChildren
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
   '/human-ai-research': typeof HumanAiResearchRoute
-  '/inspire-others': typeof InspireOthersRoute
+  '/inspire-others': typeof InspireOthersRouteWithChildren
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
@@ -242,9 +283,14 @@ export interface FileRoutesById {
   '/reflection-notes': typeof ReflectionNotesRoute
   '/reimagining-the-chatbot': typeof ReimaginingTheChatbotRoute
   '/think': typeof ThinkRoute
-  '/understand-humans': typeof UnderstandHumansRoute
-  '/understand-myself': typeof UnderstandMyselfRoute
+  '/understand-myself': typeof UnderstandMyselfRouteWithChildren
+  '/understand-others': typeof UnderstandOthersRouteWithChildren
   '/what-do-prototypes-prototype': typeof WhatDoPrototypesPrototypeRoute
+  '/grow-myself/$card': typeof GrowMyselfCardRoute
+  '/inspire-others/$card': typeof InspireOthersCardRoute
+  '/understand-myself/$card': typeof UnderstandMyselfCardRoute
+  '/understand-others/$card': typeof UnderstandOthersCardRoute
+  '/understand-myself/reflection-notes/list': typeof UnderstandMyselfReflectionNotesListRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -271,9 +317,14 @@ export interface FileRouteTypes {
     | '/reflection-notes'
     | '/reimagining-the-chatbot'
     | '/think'
-    | '/understand-humans'
     | '/understand-myself'
+    | '/understand-others'
     | '/what-do-prototypes-prototype'
+    | '/grow-myself/$card'
+    | '/inspire-others/$card'
+    | '/understand-myself/$card'
+    | '/understand-others/$card'
+    | '/understand-myself/reflection-notes/list'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -298,9 +349,14 @@ export interface FileRouteTypes {
     | '/reflection-notes'
     | '/reimagining-the-chatbot'
     | '/think'
-    | '/understand-humans'
     | '/understand-myself'
+    | '/understand-others'
     | '/what-do-prototypes-prototype'
+    | '/grow-myself/$card'
+    | '/inspire-others/$card'
+    | '/understand-myself/$card'
+    | '/understand-others/$card'
+    | '/understand-myself/reflection-notes/list'
   id:
     | '__root__'
     | '/'
@@ -325,9 +381,14 @@ export interface FileRouteTypes {
     | '/reflection-notes'
     | '/reimagining-the-chatbot'
     | '/think'
-    | '/understand-humans'
     | '/understand-myself'
+    | '/understand-others'
     | '/what-do-prototypes-prototype'
+    | '/grow-myself/$card'
+    | '/inspire-others/$card'
+    | '/understand-myself/$card'
+    | '/understand-others/$card'
+    | '/understand-myself/reflection-notes/list'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -339,11 +400,11 @@ export interface RootRouteChildren {
   DesigningForConversationsThatEarnTrustRoute: typeof DesigningForConversationsThatEarnTrustRoute
   DesigningNextGenAiProductsRoute: typeof DesigningNextGenAiProductsRoute
   GoogleCloudRoute: typeof GoogleCloudRoute
-  GrowMyselfRoute: typeof GrowMyselfRoute
+  GrowMyselfRoute: typeof GrowMyselfRouteWithChildren
   HahaRoute: typeof HahaRoute
   HelloHumansRoute: typeof HelloHumansRoute
   HumanAiResearchRoute: typeof HumanAiResearchRoute
-  InspireOthersRoute: typeof InspireOthersRoute
+  InspireOthersRoute: typeof InspireOthersRouteWithChildren
   ListenRoute: typeof ListenRoute
   MakingDesignFunRoute: typeof MakingDesignFunRoute
   PersonalizationRoute: typeof PersonalizationRoute
@@ -353,8 +414,8 @@ export interface RootRouteChildren {
   ReflectionNotesRoute: typeof ReflectionNotesRoute
   ReimaginingTheChatbotRoute: typeof ReimaginingTheChatbotRoute
   ThinkRoute: typeof ThinkRoute
-  UnderstandHumansRoute: typeof UnderstandHumansRoute
-  UnderstandMyselfRoute: typeof UnderstandMyselfRoute
+  UnderstandMyselfRoute: typeof UnderstandMyselfRouteWithChildren
+  UnderstandOthersRoute: typeof UnderstandOthersRouteWithChildren
   WhatDoPrototypesPrototypeRoute: typeof WhatDoPrototypesPrototypeRoute
 }
 
@@ -514,18 +575,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThinkRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/understand-humans': {
-      id: '/understand-humans'
-      path: '/understand-humans'
-      fullPath: '/understand-humans'
-      preLoaderRoute: typeof UnderstandHumansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/understand-myself': {
       id: '/understand-myself'
       path: '/understand-myself'
       fullPath: '/understand-myself'
       preLoaderRoute: typeof UnderstandMyselfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/understand-others': {
+      id: '/understand-others'
+      path: '/understand-others'
+      fullPath: '/understand-others'
+      preLoaderRoute: typeof UnderstandOthersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/what-do-prototypes-prototype': {
@@ -535,8 +596,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatDoPrototypesPrototypeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/grow-myself/$card': {
+      id: '/grow-myself/$card'
+      path: '/$card'
+      fullPath: '/grow-myself/$card'
+      preLoaderRoute: typeof GrowMyselfCardRouteImport
+      parentRoute: typeof GrowMyselfRoute
+    }
+    '/inspire-others/$card': {
+      id: '/inspire-others/$card'
+      path: '/$card'
+      fullPath: '/inspire-others/$card'
+      preLoaderRoute: typeof InspireOthersCardRouteImport
+      parentRoute: typeof InspireOthersRoute
+    }
+    '/understand-myself/$card': {
+      id: '/understand-myself/$card'
+      path: '/$card'
+      fullPath: '/understand-myself/$card'
+      preLoaderRoute: typeof UnderstandMyselfCardRouteImport
+      parentRoute: typeof UnderstandMyselfRoute
+    }
+    '/understand-others/$card': {
+      id: '/understand-others/$card'
+      path: '/$card'
+      fullPath: '/understand-others/$card'
+      preLoaderRoute: typeof UnderstandOthersCardRouteImport
+      parentRoute: typeof UnderstandOthersRoute
+    }
+    '/understand-myself/reflection-notes/list': {
+      id: '/understand-myself/reflection-notes/list'
+      path: '/reflection-notes/list'
+      fullPath: '/understand-myself/reflection-notes/list'
+      preLoaderRoute: typeof UnderstandMyselfReflectionNotesListRouteImport
+      parentRoute: typeof UnderstandMyselfRoute
+    }
   }
 }
+
+interface GrowMyselfRouteChildren {
+  GrowMyselfCardRoute: typeof GrowMyselfCardRoute
+}
+
+const GrowMyselfRouteChildren: GrowMyselfRouteChildren = {
+  GrowMyselfCardRoute: GrowMyselfCardRoute,
+}
+
+const GrowMyselfRouteWithChildren = GrowMyselfRoute._addFileChildren(
+  GrowMyselfRouteChildren,
+)
+
+interface InspireOthersRouteChildren {
+  InspireOthersCardRoute: typeof InspireOthersCardRoute
+}
+
+const InspireOthersRouteChildren: InspireOthersRouteChildren = {
+  InspireOthersCardRoute: InspireOthersCardRoute,
+}
+
+const InspireOthersRouteWithChildren = InspireOthersRoute._addFileChildren(
+  InspireOthersRouteChildren,
+)
+
+interface UnderstandMyselfRouteChildren {
+  UnderstandMyselfCardRoute: typeof UnderstandMyselfCardRoute
+  UnderstandMyselfReflectionNotesListRoute: typeof UnderstandMyselfReflectionNotesListRoute
+}
+
+const UnderstandMyselfRouteChildren: UnderstandMyselfRouteChildren = {
+  UnderstandMyselfCardRoute: UnderstandMyselfCardRoute,
+  UnderstandMyselfReflectionNotesListRoute:
+    UnderstandMyselfReflectionNotesListRoute,
+}
+
+const UnderstandMyselfRouteWithChildren =
+  UnderstandMyselfRoute._addFileChildren(UnderstandMyselfRouteChildren)
+
+interface UnderstandOthersRouteChildren {
+  UnderstandOthersCardRoute: typeof UnderstandOthersCardRoute
+}
+
+const UnderstandOthersRouteChildren: UnderstandOthersRouteChildren = {
+  UnderstandOthersCardRoute: UnderstandOthersCardRoute,
+}
+
+const UnderstandOthersRouteWithChildren =
+  UnderstandOthersRoute._addFileChildren(UnderstandOthersRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -548,11 +693,11 @@ const rootRouteChildren: RootRouteChildren = {
     DesigningForConversationsThatEarnTrustRoute,
   DesigningNextGenAiProductsRoute: DesigningNextGenAiProductsRoute,
   GoogleCloudRoute: GoogleCloudRoute,
-  GrowMyselfRoute: GrowMyselfRoute,
+  GrowMyselfRoute: GrowMyselfRouteWithChildren,
   HahaRoute: HahaRoute,
   HelloHumansRoute: HelloHumansRoute,
   HumanAiResearchRoute: HumanAiResearchRoute,
-  InspireOthersRoute: InspireOthersRoute,
+  InspireOthersRoute: InspireOthersRouteWithChildren,
   ListenRoute: ListenRoute,
   MakingDesignFunRoute: MakingDesignFunRoute,
   PersonalizationRoute: PersonalizationRoute,
@@ -562,8 +707,8 @@ const rootRouteChildren: RootRouteChildren = {
   ReflectionNotesRoute: ReflectionNotesRoute,
   ReimaginingTheChatbotRoute: ReimaginingTheChatbotRoute,
   ThinkRoute: ThinkRoute,
-  UnderstandHumansRoute: UnderstandHumansRoute,
-  UnderstandMyselfRoute: UnderstandMyselfRoute,
+  UnderstandMyselfRoute: UnderstandMyselfRouteWithChildren,
+  UnderstandOthersRoute: UnderstandOthersRouteWithChildren,
   WhatDoPrototypesPrototypeRoute: WhatDoPrototypesPrototypeRoute,
 }
 export const routeTree = rootRouteImport
