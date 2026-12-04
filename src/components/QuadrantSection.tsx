@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import type { MatrixArticle } from "@/routes/index";
 import { QuadrantDestinationView } from "@/components/QuadrantDestinationView";
 import { LinkedInBadge, OVERVIEW_TEXT, MATRIX_TEXT, SELF_UNDERSTANDING_TEXT, HHI_TEXT, HELP_OTHERS_TEXT, REFLECTION_TEXT } from "@/components/LinkedInBadge";
@@ -23,9 +22,10 @@ import {
   SELF_UNDERSTANDING_CARDS,
   HHI_CARDS,
   HELP_OTHERS_CARDS,
-  getReflectionCards,
   QUADRANT_SLUGS,
   SLUG_TO_QUADRANT,
+  cardLinkId,
+  QIYU_AS_HUMAN_CARD,
   type QuadrantId,
   type DestinationCard,
 } from "@/data/quadrantCards";
@@ -74,7 +74,7 @@ type MatrixQuadrant = "top-left" | "top-right" | "bottom-left" | "bottom-right";
 const QUADRANT_LABEL: Record<MatrixQuadrant, string> = {
   "top-left": "Understand myself",
   "top-right": "Grow myself",
-  "bottom-left": "Understand Humans",
+  "bottom-left": "Understand Others",
   "bottom-right": "Inspire Others",
 };
 
@@ -229,6 +229,26 @@ function Dot({ style }: { style?: CSSProperties }) {
   return <span className="w-1.5 h-1.5 rounded-full bg-red-400" style={style} />;
 }
 
+// The exact card set a given quadrant/tab actually shows — shared by the
+// `activeCards` render below and the deep-link resolver (initial-jump
+// effect), so a card id found in a URL is guaranteed to be one a user could
+// actually click to on-screen, not a second, divergent copy of the logic.
+function cardsForQuadrantTab(quadrant: QuadrantId, tab: "others" | "self", workArticles: MatrixArticle[]): DestinationCard[] {
+  if (quadrant === "work") {
+    return tab === "others"
+      ? workArticles.map((a) => ({ title: a.title, subtitle: a.company, x: a.x, y: 1 - a.y, thumbnail: a.thumbnail, slug: a.slug, yAxisLabel: a.pillarTheme, xAxisLabel: a.workType?.toUpperCase() }))
+      : SELF_UNDERSTANDING_CARDS;
+  }
+  if (quadrant === "hhi") return HHI_CARDS;
+  if (quadrant === "help-others") return HELP_OTHERS_CARDS;
+  // "reflection" itself has no project-card grid (its destination view is
+  // ReflectionNotesCarousel instead, see QuadrantDestinationView) — this is
+  // just enough to make "Qiyu as Human"'s own deep link resolvable, not a
+  // real card set.
+  if (quadrant === "reflection") return [QIYU_AS_HUMAN_CARD];
+  return [];
+}
+
 export function QuadrantSection({
   onCardClick,
   workArticles,
@@ -236,7 +256,6 @@ export function QuadrantSection({
   onCardClick: (slug: string) => void;
   workArticles: MatrixArticle[];
 }) {
-  const navigate = useNavigate();
   const outerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const clickSettleTimerRef = useRef<number | null>(null);
@@ -426,6 +445,12 @@ export function QuadrantSection({
   // `jumpTo` (e.g. the back-arrow, to "center") replaces it.
   const jumpTo = (stop: Stop, tab?: "others" | "self") => {
     if (tab) setWorkTab(tab);
+    // "understand myself" has no menu of its own anymore — entering it
+    // (matrix tile, Overview cross, back navigation) goes straight to
+    // Reflection Notes, Journal tab, not wherever reflectionTab happened to
+    // be left from a previous visit. The deep-link effect overrides this
+    // itself for a link that points straight at List.
+    if (stop === "reflection") setReflectionTab("journal");
     // A second click before the first has settled replaces the pending
     // settle entirely (not stacks with it) — otherwise the FIRST click's
     // timer would still fire later and silently scroll back to its own
@@ -433,18 +458,17 @@ export function QuadrantSection({
     // over, undoing it.
     if (clickSettleTimerRef.current) window.clearTimeout(clickSettleTimerRef.current);
     setClickTarget(stop);
-    // URL updates happen ONLY here — the direct result of an explicit click
-    // (jumpTo is never called from scroll, only by card/button clicks and
-    // the deep-link effect below) — not a continuous reflection of scroll
-    // position. So passively scrolling to "work" (the first stop right after
-    // Hero, reached on every visit before anyone clicks anything) never
-    // touches the URL; it only changes once you actually click into a
-    // quadrant, and reverts to "/" on the back-arrow's jumpTo("center").
-    const urlPath =
-      stop === "work" || stop === "hhi" || stop === "help-others" || stop === "reflection" ? `/${QUADRANT_SLUGS[stop]}` : "/";
-    if (urlPath !== window.location.pathname) {
-      window.history.replaceState(null, "", urlPath + window.location.search);
-    }
+    // Deliberately NOT touching the URL here (window.history.replaceState
+    // used to be called on every jump) — TanStack Router patches the native
+    // History API to stay in sync with it, and since every one of these
+    // paths is a SEPARATE registered route (even though they all render the
+    // same Index component), any mid-session replaceState was read as a real
+    // navigation to a different route — fully unmounting/remounting this
+    // whole component. That's what was breaking the scroll-to-"center" math
+    // (outerRef going stale, scrollY resetting to 0). Visiting one of these
+    // URLs directly on page load still works fine (see the deep-link effect
+    // below) — only the "URL updates live as you click around" behavior is
+    // gone, traded for not nuking all this component's state on every click.
     const scrollIdx = SCROLL_STOPS.indexOf(stop);
     if (scrollIdx === -1) return;
     clickSettleTimerRef.current = window.setTimeout(() => {
@@ -465,19 +489,38 @@ export function QuadrantSection({
     }, FULL_SETTLE_MS);
   };
 
+  // A project card with no routed page of its own (no `slug`) had no link
+  // at all before this — opening/closing it now also appends/removes its
+  // own id under whichever quadrant is current (e.g.
   // Deep-linking: landing on one of the 4 quadrant slug routes (grow-myself,
-  // understand-humans, inspire-others, understand-myself — each a real
+  // understand-others, inspire-others, understand-myself — each a real
   // TanStack route in src/routes/ that renders this exact same Index
   // component) jumps straight to that quadrant on load instead of needing to
-  // scroll/click in from the matrix. Runs once real layout is measured (W/H
-  // — needed for the scroll-position math below to be accurate) and only
-  // once (initialJumpDone), since later path changes come FROM the sync
-  // effect below, not the other way around.
+  // scroll/click in from the matrix. An optional second path segment
+  // ("/grow-myself/ask-harsh-questions") additionally opens that one card's
+  // modal, or — for an externalLink-only card, which has nothing to show
+  // in-page — redirects straight out to it. Runs once real layout is
+  // measured (W/H — needed for the scroll-position math below to be
+  // accurate) and only once (initialJumpDone), since later path changes
+  // come FROM jumpTo/openDescriptionCard above, not the other way around.
   const initialJumpDone = useRef(false);
   useEffect(() => {
     if (initialJumpDone.current || W === 0 || H === 0) return;
     initialJumpDone.current = true;
-    const slug = window.location.pathname.replace(/^\/+/, "");
+    const [rawSlug, rawCard, rawSub] = window.location.pathname.replace(/^\/+/, "").split("/").filter(Boolean);
+    // "understand-myself" has 2 cards — "Qiyu as Human" and "Reflection
+    // Notes" — and Reflection Notes itself has 2 tabs (Journal/book, List;
+    // ".../reflection-notes/list" reaches List, bare ".../reflection-notes"
+    // defaults to Journal). The bare top-level "/reflection-notes" is a
+    // separate, older route (pre-dating this nesting) kept working as an
+    // alias — but it always meant the List grid specifically (that's what
+    // that whole standalone page WAS), so it keeps defaulting to List, not
+    // Journal, even though the new nested bare path defaults the other way.
+    // Either way the URL gets normalized to the nested form below.
+    const isLegacyReflectionNotes = rawSlug === "reflection-notes";
+    const slug = isLegacyReflectionNotes ? QUADRANT_SLUGS.reflection : rawSlug;
+    const cardSlug = isLegacyReflectionNotes ? "reflection-notes" : rawCard;
+    const reflectionNotesTab: "journal" | "list" = isLegacyReflectionNotes ? "list" : rawSub === "list" ? "list" : "journal";
     const target = slug ? SLUG_TO_QUADRANT[slug] : undefined;
     if (!target) return;
     // `jumpTo` alone skips the hero entry animation fine (clickTarget being
@@ -493,7 +536,38 @@ export function QuadrantSection({
     const workIdx = SCROLL_STOPS.indexOf("work");
     window.scrollTo({ top: docTop + workIdx * vh, behavior: "auto" });
     setScrolledPast(workIdx * vh);
-    jumpTo(target, target === "work" ? "others" : undefined);
+    // Only "work" has 2 tabs with different card sets — find which one (if
+    // either) actually contains the requested card before deciding the tab,
+    // instead of assuming "others" and missing anything from "self".
+    let tab: "others" | "self" | undefined = target === "work" ? "others" : undefined;
+    let matchedCard: DestinationCard | undefined;
+    if (cardSlug) {
+      if (target === "work") {
+        matchedCard = cardsForQuadrantTab("work", "others", workArticles).find((c) => cardLinkId(c) === cardSlug);
+        if (!matchedCard) {
+          matchedCard = cardsForQuadrantTab("work", "self", workArticles).find((c) => cardLinkId(c) === cardSlug);
+          if (matchedCard) tab = "self";
+        }
+      } else {
+        matchedCard = cardsForQuadrantTab(target, "others", workArticles).find((c) => cardLinkId(c) === cardSlug);
+      }
+    }
+    jumpTo(target, tab);
+    // jumpTo already lands "reflection" on Reflection Notes' Journal tab by
+    // default (see its own comment) — bump to List if the link specifically
+    // asked for it (covers both "/understand-myself/reflection-notes/list"
+    // and the legacy bare "/reflection-notes" alias, which always meant List
+    // specifically).
+    if (target === "reflection" && reflectionNotesTab === "list") {
+      setReflectionTab("list");
+    }
+    if (matchedCard?.externalLink && !matchedCard.description) {
+      window.location.replace(matchedCard.externalLink);
+    } else if (matchedCard?.slug) {
+      onCardClick(matchedCard.slug);
+    } else if (matchedCard?.description) {
+      setDescriptionCard(matchedCard);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [W, H]);
 
@@ -620,17 +694,13 @@ export function QuadrantSection({
     (heldStop === "reflection" || heldStop === "work" || heldStop === "hhi" || heldStop === "help-others");
   const contentOpacity = isDestinationStop || (!stillGrowing && heldStop === "overview") ? 1 : 0;
 
+  // "reflection" has no card grid of its own — entering it goes straight to
+  // Reflection Notes (ReflectionNotesCarousel), same as always. "Qiyu as
+  // Human" and "Reflection Notes" live as their own tiles in the matrix
+  // selector instead (matrixCards below), not nested one level inside.
   const activeCards: DestinationCard[] =
-    heldStop === "work"
-      ? workTab === "others"
-        ? workArticles.map((a) => ({ title: a.title, subtitle: a.company, x: a.x, y: 1 - a.y, thumbnail: a.thumbnail, slug: a.slug, yAxisLabel: a.pillarTheme, xAxisLabel: a.workType?.toUpperCase() }))
-        : SELF_UNDERSTANDING_CARDS
-      : heldStop === "hhi"
-      ? HHI_CARDS
-      : heldStop === "help-others"
-      ? HELP_OTHERS_CARDS
-      : heldStop === "reflection"
-      ? getReflectionCards(navigate)
+    heldStop === "work" || heldStop === "hhi" || heldStop === "help-others"
+      ? cardsForQuadrantTab(heldStop, workTab, workArticles)
       : [];
 
   // Each quadrant's own corner is the OPPOSITE of its bracket corner (the
@@ -739,16 +809,29 @@ export function QuadrantSection({
       ? "bottom-left"
       : "bottom-right";
 
-  // The 5 matrix cards — a named list (not inline in the JSX below) so the
+  // The matrix cards — a named list (not inline in the JSX below) so the
   // hover-preview badge section can look up the currently-hovered card's own
   // badgeText from the SAME data the grid itself renders from, instead of
   // re-deriving it by matching title strings a second time somewhere else.
-  const matrixCards = [
+  // "understand myself" shows its own 2 cards directly here instead of behind
+  // a single "Mental Models" entry point — "Reflection Notes" jumps in
+  // (onClick), "Qiyu as Human" has nothing in-site to jump to, just an
+  // externalLink, same as any other externalLink card in this system.
+  const matrixCards: {
+    title: string;
+    x: number;
+    y: number;
+    thumbnail?: string;
+    badgeText?: string;
+    onClick?: () => void;
+    externalLink?: string;
+  }[] = [
     { title: "Work", x: 0.57, y: 0.17, onClick: () => jumpTo("work", "others"), thumbnail: "/articles/work-icon.jpg", badgeText: MATRIX_TEXT },
     { title: "Tech for Self-understanding", x: 0.77, y: 0.23, onClick: () => jumpTo("work", "self"), thumbnail: "/articles/self-understanding-icon.jpg", badgeText: SELF_UNDERSTANDING_TEXT },
     { title: "Human-Human Interaction Prototypes", x: 0.28, y: 0.68, onClick: () => jumpTo("hhi"), thumbnail: "/articles/hhi-icon.jpg", badgeText: HHI_TEXT },
     { title: "Life as UX Design", x: 0.68, y: 0.65, onClick: () => jumpTo("help-others"), thumbnail: "/articles/help-others-icon.jpg", badgeText: HELP_OTHERS_TEXT },
-    { title: "Mental Models", x: 0.28, y: 0.2, onClick: () => jumpTo("reflection"), thumbnail: "/articles/reflection-notes-icon.jpg", badgeText: REFLECTION_TEXT },
+    { title: "Reflection Notes", x: 0.18, y: 0.26, onClick: () => jumpTo("reflection"), thumbnail: "/articles/reflection-notes-icon.jpg", badgeText: REFLECTION_TEXT },
+    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.13, externalLink: QIYU_AS_HUMAN_CARD.externalLink, badgeText: REFLECTION_TEXT },
   ];
   const hoveredMatrixCardBadgeText = matrixCards.find((c) => c.title === matrixHoveredCard)?.badgeText;
 
@@ -980,27 +1063,38 @@ export function QuadrantSection({
               CARD_GROW_MAX_DISTANCE/CARD_GROW_MAX_SCALE). */}
           {matrixCards.map((c, i) => {
             const scale = cardGrowScale(matrixCursorPos, c.x * W, c.y * H);
-            return (
-              <button
-                key={c.title}
-                onClick={c.onClick}
-                onMouseEnter={() => setMatrixHoveredCard(c.title)}
-                onMouseLeave={() => setMatrixHoveredCard(null)}
-                className="absolute flex flex-col items-center gap-3 bg-transparent border-0 cursor-pointer"
-                style={{
-                  left: `${c.x * 100}%`,
-                  top: `${c.y * 100}%`,
-                  opacity: matrixOpacity,
-                  transform: `translateX(-50%) scale(${scale})`,
-                  transition: `opacity ${matrixEntering ? CARD_DURATION_MS : EXIT_DURATION_MS}ms ${
-                    matrixEntering ? `${DESTINATION_CARD_BASE_DELAY_MS + matrixCardDelays[i]}ms` : `${matrixCardExitDelays[i]}ms`
-                  }, transform ${CARD_GROW_DURATION_MS}ms ease-out`,
-                }}
-              >
+            const sharedProps = {
+              onMouseEnter: () => setMatrixHoveredCard(c.title),
+              onMouseLeave: () => setMatrixHoveredCard(null),
+              className: "absolute flex flex-col items-center gap-3 bg-transparent border-0 cursor-pointer",
+              style: {
+                left: `${c.x * 100}%`,
+                top: `${c.y * 100}%`,
+                opacity: matrixOpacity,
+                transform: `translateX(-50%) scale(${scale})`,
+                transition: `opacity ${matrixEntering ? CARD_DURATION_MS : EXIT_DURATION_MS}ms ${
+                  matrixEntering ? `${DESTINATION_CARD_BASE_DELAY_MS + matrixCardDelays[i]}ms` : `${matrixCardExitDelays[i]}ms`
+                }, transform ${CARD_GROW_DURATION_MS}ms ease-out`,
+              },
+            };
+            const inner = (
+              <>
                 <span className="w-28 h-28 rounded-3xl bg-muted flex items-center justify-center p-[10%] transition-shadow hover:shadow-md overflow-hidden">
-                  <img src={c.thumbnail} alt={c.title} className="w-full h-full object-cover mix-blend-multiply" />
+                  {c.thumbnail && <img src={c.thumbnail} alt={c.title} className="w-full h-full object-cover mix-blend-multiply" />}
                 </span>
                 <span className="text-sm text-neutral-700 whitespace-nowrap">{c.title}</span>
+              </>
+            );
+            // "Qiyu as Human" (externalLink, no onClick, no thumbnail yet) —
+            // a real `<a target="_blank">` same as every other external-link
+            // card in this system, so the site's own cursor rules apply.
+            return c.externalLink ? (
+              <a key={c.title} href={c.externalLink} target="_blank" rel="noopener noreferrer" {...sharedProps}>
+                {inner}
+              </a>
+            ) : (
+              <button key={c.title} onClick={c.onClick} {...sharedProps}>
+                {inner}
               </button>
             );
           })}

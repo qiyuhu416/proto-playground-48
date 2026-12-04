@@ -389,11 +389,11 @@ export function HandDrawnDiagram({ onHover }: { onHover: (gap: GapId | null) => 
         };
         return (
           <div key={gap} className="absolute pointer-events-none" style={rect}>
-            {/* "2" (others-loop) is red at rest, same as its own number label —
+            {/* Lines "2" (others-loop) and "3" (bottom) are red at rest, same as their number labels —
                 the source PNG is black ink, so a mask (not a filter/hue guess)
                 lets this div's own background-color (bg-red-400) supply the
                 color regardless of the ink's real shade. */}
-            {gap === "others-loop" && (
+            {(gap === "others-loop" || gap === "bottom") && (
               <div
                 className="absolute inset-0 bg-red-400"
                 style={{
@@ -700,18 +700,17 @@ export function Index() {
             className="block mx-auto w-full max-w-[220px] h-auto mb-4"
             style={{ mixBlendMode: "multiply", opacity: 0.5 }}
           />
-          <div className="flex justify-center w-full scale-75 origin-top">
+          <div className="flex justify-center w-full scale-[0.84] origin-top">
             <HandDrawnDiagram onHover={setHeroGap} />
           </div>
-          <div className="relative w-full flex justify-center px-6 min-h-[20px] mt-4">
-            {heroGap && (
-              <p className="tag-style text-sm">
-                {HERO_CONTENT[heroGap].tag}
-              </p>
-            )}
-            {!heroGap && (
-              <p className="tag-style text-sm">when "others = AI", let's <b>break line 2</b></p>
-            )}
+          {/* Figure caption, left-aligned under the diagram. Hovering a line of the diagram
+              swaps it for that line's own tag (see HERO_CONTENT). */}
+          <div className="relative mx-auto mt-12 w-full max-w-[40rem] min-h-[20px]">
+            <p className={`tag-style text-sm md:text-base leading-relaxed ${heroGap ? "text-center" : "text-left"}`}>
+              {heroGap
+                ? HERO_CONTENT[heroGap].tag
+                : "Figure 1. Qiyu’s conceptualization of self–others interaction, where “others = AI” opens up design opportunities in AI interpretation and response (lines 2, 3) to shape human cognition and behavior (line 4, 1)"}
+            </p>
           </div>
         </div>
 

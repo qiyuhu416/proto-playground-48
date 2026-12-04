@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
-import { REFLECTIONS } from "@/data/reflections";
+import { Index } from "./index";
 
+// This used to be its own standalone dark-theme grid page — superseded by
+// the quadrant-embedded Reflection Notes carousel (List tab). The route
+// stays (it's an existing shared/bookmarked link) but now renders the same
+// Index page as every other deep link; QuadrantSection's initial-jump
+// effect special-cases this exact path to land on the "reflection" quadrant
+// with its List tab active, instead of the Journal default.
 export const Route = createFileRoute("/reflection-notes")({
   head: () => ({
     meta: [
@@ -13,74 +17,5 @@ export const Route = createFileRoute("/reflection-notes")({
       },
     ],
   }),
-  component: ReflectionNotesPage,
+  component: Index,
 });
-
-function ReflectionNotesPage() {
-  const [expanded, setExpanded] = useState<Set<number>>(new Set());
-
-  const toggle = (idx: number) => {
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(idx)) next.delete(idx);
-      else next.add(idx);
-      return next;
-    });
-  };
-
-  const sorted = [...REFLECTIONS].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-
-  return (
-    <div className="min-h-screen bg-neutral-950 text-white">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <button
-          onClick={() => window.history.back()}
-          className="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors mb-8"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back
-        </button>
-
-        <h1 className="text-3xl md:text-4xl font-medium mb-10" style={{ color: "#ffffff" }}>Reflection Notes</h1>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {sorted.map((r, idx) => {
-            const isExpanded = expanded.has(idx);
-            const words = r.content.split(/\s+/);
-            const title = words.slice(0, 7).join(" ") + (words.length > 7 ? "…" : "");
-            const rest = words.length > 7 ? words.slice(7).join(" ") : "";
-            const preview = rest.length > 100 ? rest.slice(0, 100) + "…" : rest;
-
-            return (
-              <div
-                key={idx}
-                onClick={() => toggle(idx)}
-                className="border border-neutral-700 rounded-lg p-3 bg-neutral-900 hover:border-neutral-500 transition-colors flex flex-col gap-2 cursor-pointer"
-              >
-                {r.image && (
-                  <img
-                    src={r.image}
-                    alt="Reflection"
-                    className="w-full h-24 object-cover rounded-md border border-neutral-700"
-                  />
-                )}
-                <div className="text-[10px] text-neutral-500 font-medium">{r.date}</div>
-                <div className="text-white text-xs font-medium leading-snug">{title}</div>
-                <p className="text-neutral-400 text-xs leading-relaxed">
-                  {isExpanded ? r.content : preview}
-                </p>
-                {rest.length > 100 && (
-                  <span className="text-[10px] text-neutral-500 self-start">
-                    {isExpanded ? "Show less" : "Read more"}
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}

@@ -4,14 +4,15 @@
 export type QuadrantId = "work" | "hhi" | "help-others" | "reflection";
 
 // Deep-link slugs — match the quadrants' own canonical Overview labels
-// (QuadrantSection's OVERVIEW_LABELS: "Grow myself" / "Understand Humans" /
+// (QuadrantSection's OVERVIEW_LABELS: "Grow myself" / "Understand Others" /
 // "Inspire Others" / "Understand myself"), lowercased/hyphenated, so a URL
-// like "/?q=inspire-others" reads the same as the label the quadrant already
-// shows itself. QuadrantSection reads `q` on mount to jump straight there,
-// and keeps it in sync (replacing, not pushing) as you navigate.
+// like "/inspire-others" reads the same as the label the quadrant already
+// shows itself. QuadrantSection reads the path on mount to jump straight
+// there, and keeps it in sync (replacing, not pushing) on every click-driven
+// navigation — see jumpTo.
 export const QUADRANT_SLUGS: Record<QuadrantId, string> = {
   work: "grow-myself",
-  hhi: "understand-humans",
+  hhi: "understand-others",
   "help-others": "inspire-others",
   reflection: "understand-myself",
 };
@@ -19,6 +20,41 @@ export const QUADRANT_SLUGS: Record<QuadrantId, string> = {
 export const SLUG_TO_QUADRANT: Record<string, QuadrantId> = Object.fromEntries(
   Object.entries(QUADRANT_SLUGS).map(([quadrant, slug]) => [slug, quadrant as QuadrantId])
 );
+
+// A card's own shareable id *within* its quadrant — e.g.
+// "/grow-myself/ask-harsh-questions" — for a project card that has no real
+// routed page of its own (no `slug`) and so had no link at all before this.
+// A card that DOES have a real `slug` already has its own standalone URL
+// (e.g. "/design-as-a-research-tool"), so its id here is just that same
+// slug — same card, two valid paths to it, not a second identity.
+export function slugifyTitle(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function cardLinkId(card: Pick<DestinationCard, "title" | "slug" | "linkSlug">): string {
+  return card.slug ?? card.linkSlug ?? slugifyTitle(card.title);
+}
+
+// One of the "understand myself" (reflection) quadrant's 2 parallel cards —
+// the other, "Reflection Notes", is defined alongside this one in
+// QuadrantSection (it needs a click handler, not just data). This one has
+// nothing inside the site to jump to, just an external link — same
+// generic externalLink-only card pattern every other quadrant already uses.
+// Also returned as the "reflection" quadrant's one resolvable card (see
+// QuadrantSection's cardsForQuadrantTab) so "/understand-myself/qiyu-as-human"
+// resolves and redirects out to it the same way any other externalLink-only
+// card's deep link does.
+export const QIYU_AS_HUMAN_CARD: DestinationCard = {
+  title: "Qiyu as Human",
+  x: 0.2, y: 0.4,
+  // TODO: no dedicated icon exists yet — left blank (renders as an empty
+  // muted tile) rather than reusing Reflection Notes' own sketch icon,
+  // which made the two cards visually indistinguishable.
+  externalLink: "https://www.figma.com/board/1oLtSiQ8PNpm2kvaxo10wj/Who-is-Qiyu?node-id=0-1&t=leFdHGQCnPJTdWb9-1",
+};
 
 // Cursor-proximity "grow" effect, ported from the original work matrix
 // (commit adb5b2d) and shared by every card grid in this system — the
@@ -154,6 +190,11 @@ export interface DestinationCard {
   thumbnail?: string;
   comingSoon?: boolean;
   slug?: string; // if present, routed through onCardClick (existing article modal)
+  // Overrides the auto-derived (slugified-title) id this card uses for its
+  // own deep link (e.g. "/understand-others/assumptions-to-break" instead
+  // of the title's own "assumptions-i-wanna-break") — for when the two
+  // should read differently. Ignored if `slug` is set (that always wins).
+  linkSlug?: string;
   onClick?: () => void; // custom handler (route nav, etc.) — takes priority over slug
   // A genuinely external URL — renders as a real `<a target="_blank">`
   // instead of a button-with-onClick, so the site's existing cursor rules
@@ -276,10 +317,11 @@ export const HHI_CARDS: DestinationCard[] = [
   // as a short phrase, not a long sentence.
   {
     title: "Assumptions I Wanna Break",
+    linkSlug: "assumptions-to-break",
     x: 0.3, y: 0.3,
     quote: "ASSUMPTIONS I WANNA BREAK • ",
     spinningQuote: true,
-    externalLink: "https://www.figma.com/board/XKmj67Wpwa2w24TS5NTT0B/mental-models-i-wanna-break?node-id=0-1&t=Tu57O9Wz6gbyT5ia-1",
+    externalLink: "https://www.figma.com/board/XKmj67Wpwa2w24TS5NTT0B/mental-models-i-wanna-break?node-id=0-1&t=qFBzaWQHVc2IlbPh-0",
   },
 ];
 
@@ -319,8 +361,3 @@ export const HELP_OTHERS_CARDS: DestinationCard[] = [
   },
 ];
 
-export function getReflectionCards(navigate: (opts: { to: string }) => void): DestinationCard[] {
-  return [
-    { title: "Reflection Notes", x: 0.35, y: 0.38, onClick: () => navigate({ to: "/reflection-notes" }) },
-  ];
-}

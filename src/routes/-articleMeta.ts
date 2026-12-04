@@ -26,7 +26,7 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
   "reimagining-the-chatbot": {
     title: "A Collection of Reimagining the Chatbot",
     thumbnail: "/articles/chatbot-thumb.png",
-    sections: ["The Promise", "Task Analysis: What \"Asking a Question\" Takes", "Prototypes Exploring These Dimensions", "What Gets Tested", "The Challenge", "Next Steps"],
+    sections: ["Explorations", "Individual v.s. Team Contribution", "Where the Box Is", "Which Parts Don't Have to Exist", "What's Next After Those Concepts", "If the Goal = Production", "If the Goal = Knowledge", "One of Many Possible Solutions"],
   },
   "product-launch-from-0-1": {
     title: "Product Launch from 0–1",

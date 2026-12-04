@@ -1,9 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { ArticleHeader } from "./-ArticleHeader";
+import { ArticleRefCard } from "./-ArticleRefCard";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { ArticleContent, ArticleHeading2, Bold, OutcomeSection, ContextBox } from "@/components/ArticleContent";
+import {
+  ArticleContent,
+  ArticleHeading2,
+  ArticleHeading3,
+  Bold,
+  OutcomeSection,
+  ContextBox,
+} from "@/components/ArticleContent";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
+import { Eyebrow, Media, Panel } from "@/components/system";
 
 export const Route = createFileRoute("/reimagining-the-chatbot")({
   head: () => ({
@@ -18,40 +28,48 @@ export const Route = createFileRoute("/reimagining-the-chatbot")({
   component: CollectionComponent,
 });
 
-function CollectionComponent() {
-  const explorationTabs = [
-    {
-      id: "select-fill",
-      title: "AI helps you form the question",
-      subtitle: "awareness",
-      description: "Can AI reduce the work of prompt-writing without taking away your control?",
-      src: "/articles/chatbot-select-fill.mp4",
-      alt: "AI helps form the question exploration",
-      type: "video" as const,
-      children: null,
-    },
-    {
-      id: "browsing",
-      title: "Chat lives inside browsing",
-      subtitle: "browsing & awareness combined",
-      description: "What if collecting context is part of the interaction, rather than something you have to reconstruct afterward?",
-      src: "/articles/chatbot-always-here.mp4",
-      alt: "Chat inside browsing exploration",
-      type: "video" as const,
-      children: null,
-    },
-    {
-      id: "ai-asks",
-      title: "AI asks for you",
-      subtitle: "comprehend",
-      description: "Users don't know what to ask, so why not have AI ask on their behalf?",
-      src: "/articles/ai-ai-interaction.mp4",
-      alt: "AI asks for you exploration",
-      type: "video" as const,
-      children: null,
-    },
-  ];
+// The three prototypes (visual showcase): header = title, body = description.
+const explorationTabs = [
+  {
+    id: "select-fill",
+    title: "AI helps you form the question",
+    subtitle: "Awareness & Expression",
+    description: "What if users don't know what to ask, or how to express it?",
+    src: "/articles/chatbot-select-fill.mp4",
+    alt: "AI helps form the question exploration",
+    type: "video" as const,
+    children: null,
+  },
+  {
+    id: "browsing",
+    title: "Chat lives inside browsing",
+    subtitle: "Contextual Awareness",
+    description: "Why ask users to reconstruct context that already exists in their interactions?",
+    src: "/articles/chatbot-always-here.mp4",
+    alt: "Chat inside browsing exploration",
+    type: "video" as const,
+    children: null,
+  },
+  {
+    id: "ai-asks",
+    title: "AI asks for you",
+    subtitle: "Comprehension",
+    description: "Users don't always know what they don't understand. So why not have AI ask on their behalf?",
+    src: "/articles/ai-ai-interaction.mp4",
+    alt: "AI asks for you exploration",
+    type: "video" as const,
+    children: null,
+  },
+];
 
+// The three prototypes, with the assumption each one challenges (used by the analysis–synthesis diagram).
+const assumptionToPrototype = [
+  { assumption: "Humans know what to ask", alternative: "AI helps form the question" },
+  { assumption: "Humans explicitly provide context", alternative: "Chat lives inside browsing" },
+  { assumption: "Humans know what they don't understand", alternative: "AI asks for you" },
+];
+
+function CollectionComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
@@ -63,116 +81,199 @@ function CollectionComponent() {
 
       <ArticleContent>
 
-          <ContextBox
-            summary={
-              <>
-                <p>This collection was inspired by my work at Apple. While I can't directly show the work there because of NDA, I'm sharing some personal explorations around designing AI that meets users where they are.</p>
-                <p>Users often don't know what to ask an AI. Yet most AI products still wait inside a chat tab for the user to initiate. This collection explores different relationships between a person and an AI system.</p>
-              </>
-            }
-          />
+        {/* 1 · Context — the cover + this box are one section */}
+        <ContextBox
+          summary={
+            <>
+              <p>Inspired by my work as an AI prototyper at Apple, I created a collection of personal explorations questioning the assumptions behind our current human-AI interactions.</p>
+              <p>Due to NDA, the prototypes shown here are my independent explorations, not internal Apple work.</p>
+            </>
+          }
+        />
 
-          <ArticleHeading2 id={sectionId("Problem")}>Problem</ArticleHeading2>
+        {/* 2 · Visual showcase — the three existing prototypes */}
+        <OutcomeSection
+          id={sectionId("Explorations")}
+          title="Explorations"
+          tabs={explorationTabs}
+          aspectRatio={1.78}
+        />
 
-          <p>
-            The first step of thinking outside the box is to realize where the box is. There is a cool model called "task analysis" that helped me break out "mundane" interaction into detailed steps.
-          </p>
+        {/* 3 · Individual v.s. team contribution — side by side, scope clearly separated */}
+        <ArticleHeading2 id={sectionId("Individual v.s. Team Contribution")}>Individual v.s. Team Contribution</ArticleHeading2>
 
-          <img
-            src="/articles/task-analysis-flow.png"
-            alt="Six-step task analysis flow for asking a question"
-            className="w-full rounded-2xl my-6 border border-border"
-          />
+        <div className="mb-8 grid gap-4 md:grid-cols-2">
+          <Panel kind="card">
+            <Eyebrow as="p" className="mb-3">Individual — This collection</Eyebrow>
+            <p className="m-0 text-base leading-7 text-foreground">
+              Problem framing, conceptual modeling, interaction design, functional prototyping, and exploratory research.
+            </p>
+          </Panel>
+          <Panel kind="context-box">
+            <Eyebrow as="p" className="mb-3">Team — At Apple</Eyebrow>
+            <p className="m-0 text-base leading-7 text-foreground">
+              Cross-functional exploration of future AI experiences, collaborating across research, design, and engineering.
+            </p>
+          </Panel>
+        </div>
 
-          <p className="text-sm text-subtle-foreground italic mb-6">
-            A user's interaction with a chatbot involves six distinct steps—each with its own friction points and assumptions.
-          </p>
+        {/* 4 · Where the box is */}
+        <ArticleHeading2 id={sectionId("The first step of thinking outside the box is to realize where the box is.")}>
+          The first step of thinking outside the box is to realize where the box is.
+        </ArticleHeading2>
 
-          <p>
-            I saw there are a lot of assumptions hidden in this flow:
-          </p>
+        <p>
+          There is a cool model called task analysis that helped me break down a seemingly mundane chatbot interaction into smaller steps. I realized how many assumptions were hidden in this flow.
+        </p>
 
-          <ol className="list-decimal pl-5 space-y-2 text-muted-foreground mb-6">
-            <li><span className="font-bold">Awareness</span> - User forms the awareness of what to ask - assumption: user knows clearly what to ask</li>
-            <li><span className="font-bold">Expression</span> - User the conversation by expressing the question - assumption: user express through typing (or clicking on the prompt buttons)</li>
-            <li><span className="font-bold">Processing</span> - User waits for AI to generate response - assumption: waiting is boring</li>
-            <li><span className="font-bold">Reception</span> - User realizes the AI finished process</li>
-            <li><span className="font-bold">Interpretation</span> - User understands AI response</li>
-          </ol>
+        {/* 5 · Task analysis + assumptions: each step paired with its assumption */}
+        <Media
+          src="/articles/task-analysis-flow.png"
+          alt="Six-step task analysis flow for asking a question"
+          caption="A user's interaction with a chatbot involves six distinct steps—each with its own friction points and assumptions."
+          className="mb-8"
+        />
 
-          <img
-            src="/articles/task-assumptions.png"
-            alt="Assumptions made at each step of the interaction"
-            className="w-full rounded-2xl my-6 border border-border"
-          />
+        <Media
+          src="/articles/task-assumptions.png"
+          alt="Assumptions made at each step of the interaction"
+          className="mb-8"
+        />
 
-          <p className="text-sm text-subtle-foreground italic mb-6">
-            Every step carries hidden assumptions about what users know, what the system can do, and how they work together.
-          </p>
+        {/* 6 · Which parts don't have to exist */}
+        <ArticleHeading2 id={sectionId("Which parts of this interaction don't have to exist?")}>
+          Which parts of this interaction don't have to exist?
+        </ArticleHeading2>
 
-          <p>
-            Once I wrote those assumptions down, the design space became much bigger. Instead of asking <Bold>"how do we redesign the chatbot?"</Bold>, I could ask: <Bold>which part of this interaction flow doesn't have to exist at all?</Bold>
-          </p>
+        <p>
+          Every step carries hidden assumptions about what users know, what the system can do, and how they work together. Once those assumptions became visible, the design space became much bigger. Instead of redesigning the chatbot, I started questioning the necessity of each step in the interaction itself.
+        </p>
 
-          <OutcomeSection
-            id={sectionId("Explorations")}
-            title="Explorations"
-            tabs={explorationTabs}
-            aspectRatio={1.78}
-          />
+        {/* 8 · What's next */}
+        <ArticleHeading2 id={sectionId("So what's next after those concepts?")}>So what's next after those concepts?</ArticleHeading2>
 
-          <ArticleHeading2 id={sectionId("So what's next after those concepts?")}>So what's next after those concepts?</ArticleHeading2>
+        <p>
+          Prototypes, in my opinion, serve two goals: to be turned into production or to produce knowledge. Those goals require different next steps.
+        </p>
 
-          <p>
-            Prototypes, in my opinion, serve two goals:
-          </p>
+        {/* 9 · The two directions */}
+        <div className="mb-8 flex flex-col items-center gap-3">
+          <Panel kind="card" className="w-full max-w-xs p-4 text-center">
+            <Eyebrow as="p">Prototype</Eyebrow>
+          </Panel>
+          <ArrowDown className="size-5 text-subtle-foreground" aria-hidden />
+          <div className="grid w-full gap-3 md:grid-cols-2">
+            <Panel kind="context-box" className="p-4">
+              <Eyebrow as="p" className="mb-1">Production</Eyebrow>
+              <p className="m-0 text-base font-bold leading-6 text-foreground">Understand the determining factors</p>
+            </Panel>
+            <Panel kind="context-box" className="p-4">
+              <Eyebrow as="p" className="mb-1">Knowledge</Eyebrow>
+              <p className="m-0 text-base font-bold leading-6 text-foreground">Derive reusable principles</p>
+            </Panel>
+          </div>
+        </div>
 
-          <ol className="list-decimal pl-5 space-y-1 text-muted-foreground mb-6">
-            <li>Produce knowledge or principles</li>
-            <li>Be turned into production</li>
-          </ol>
+        {/* 10 · If the goal = production */}
+        <ArticleHeading3 id={sectionId("If the goal = production")}>If the goal = production</ArticleHeading3>
 
-          <p>Those goals need different next steps.</p>
+        <p>
+          Instead of asking whether proactive AI is helpful or intrusive, I wanted to understand what factors determine to what extent it feels proactive v.s. intrusive.
+        </p>
 
-          <h3 className="mt-12 mb-4 text-lg font-semibold">If the goal = production: run more controlled experiments</h3>
+        <p>
+          I built a Wizard of Oz prototype using Claude Code, allowing the researcher to manipulate different aspects of AI proactivity.
+        </p>
 
-          <p>
-            More business-related factors need to be considered.
-          </p>
+        {/* 11 · The existing Wizard of Oz prototype: control panel ↔ user-facing interaction */}
+        <div className="mb-6 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr]">
+          <Panel kind="card" className="p-4">
+            <Eyebrow as="p" className="mb-1">Researcher side</Eyebrow>
+            <p className="m-0 text-base leading-6 text-foreground">Manipulate the determining factors.</p>
+          </Panel>
+          <ArrowRight className="hidden size-5 self-center text-subtle-foreground md:block" aria-hidden />
+          <Panel kind="card" className="p-4">
+            <Eyebrow as="p" className="mb-1">User side</Eyebrow>
+            <p className="m-0 text-base leading-6 text-foreground">Experience different levels of AI intervention.</p>
+          </Panel>
+        </div>
 
-          <p>
-            For example, in scenarios where intrusiveness matters, we need to be careful about <Bold>to what extent AI feels proactive versus intrusive in assisted browsing.</Bold>
-          </p>
+        <div className="mb-8">
+          <ArticleRefCard slug="proactive" category="Implementation" meta="Wizard of Oz prototype" fromSlug="reimagining-the-chatbot" />
+        </div>
 
-          <p>
-            I created an interactive prototype with Claude Code and tested it using Wizard of Oz. A control panel let me adjust the metrics that defined when and how proactive the AI should be.
-          </p>
+        {/* 12 · The implication */}
+        <ArticleHeading3 id={sectionId("The implication — Take a step back")}>The implication — Take a step back</ArticleHeading3>
 
-          <p>
-            The implication was: <Bold>don't go with proactivity for now. First, explore better ways to collect contextual data.</Bold>
-          </p>
+        <p>
+          Instead of exploring more proactive interactions, I decided to first explore better ways of collecting contextual information.
+        </p>
 
-          <p>
-            The interesting design problem became less about making AI proactively pop up, and more about <Bold>what information it needs before that behavior feels justified.</Bold>
-          </p>
+        <p>
+          Maybe the question isn't how proactive AI should be, but <Bold>what AI needs to know before being proactive.</Bold>
+        </p>
 
-          <h3 className="mt-12 mb-4 text-lg font-semibold">If the goal = knowledge: look for reusable principles</h3>
+        {/* 13 · If the goal = knowledge */}
+        <ArticleHeading3 id={sectionId("If the goal = knowledge")}>If the goal = knowledge</ArticleHeading3>
 
-          <p>
-            There is one design-thinking model I really like: the <Bold>analysis–synthesis model</Bold>. It taught me not to just look at each concept individually, but to derive common themes across them—and then brainstorm again based on those themes.
-          </p>
+        <p>
+          There is another design-thinking model I really like: <Bold>analysis–synthesis.</Bold>
+        </p>
 
-          <p>
-            Across these explorations, a few things kept coming back: make uncertainty visible, preserve user agency, design recovery as carefully as the happy path, and choose the interface based on the task instead of defaulting to chat.
-          </p>
+        <p>
+          Instead of looking at each concept individually, I looked for common themes across them, abstracted those themes into principles, and then diverged again.
+        </p>
 
-          <p>
-            Given those are the actual goals, the "chatbot" is probably just the <Bold>current interface</Bold>—one of many possible solutions.
-          </p>
+        {/* 14 · Analysis → synthesis (no existing illustration, so a simple one) */}
+        <div className="mb-8 flex flex-col gap-3">
+          <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+            <Panel kind="card" className="p-4">
+              <Eyebrow as="p" className="mb-2">Concepts</Eyebrow>
+              <ul className="m-0 list-none space-y-1 p-0 text-base leading-6 text-foreground">
+                {assumptionToPrototype.map((r) => (
+                  <li key={r.alternative}>{r.alternative}</li>
+                ))}
+              </ul>
+            </Panel>
+            <ArrowRight className="hidden size-5 self-center text-subtle-foreground md:block" aria-hidden />
+            <Panel kind="context-box" className="p-4">
+              <Eyebrow as="p" className="mb-2">Common themes</Eyebrow>
+              <ul className="m-0 list-none space-y-1 p-0 text-base leading-6 text-foreground">
+                <li>Uncertainty</li>
+                <li>User agency</li>
+                <li>Recovery</li>
+                <li>Task-fit interface</li>
+              </ul>
+            </Panel>
+            <ArrowRight className="hidden size-5 self-center text-subtle-foreground md:block" aria-hidden />
+            <Panel kind="card" className="p-4">
+              <Eyebrow as="p" className="mb-2">Principles</Eyebrow>
+              <ul className="m-0 list-none space-y-1 p-0 text-base leading-6 text-foreground">
+                <li>Make uncertainty visible</li>
+                <li>Preserve user agency</li>
+                <li>Design recovery as carefully as the happy path</li>
+                <li>Choose the interface based on the task</li>
+              </ul>
+            </Panel>
+          </div>
+          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+            <ArrowDown className="size-4" aria-hidden />
+            <span>Diverge again: new concepts from the principles</span>
+          </div>
+        </div>
 
-          <p>
-            More to come. And hopefully, as the technology changes, we get more room to imagine what those other solutions could be.
-          </p>
+        {/* 15 · Closing */}
+        <ArticleHeading2 id={sectionId("Maybe the chatbot is just one of many possible solutions.")}>
+          Maybe the chatbot is just one of many possible solutions.
+        </ArticleHeading2>
+
+        <p>
+          What I find interesting about prototyping is not just seeing what a future interaction could look like, but also discovering questions I didn't know to ask before building it.
+        </p>
+
+        <p>
+          As AI becomes more capable, which parts of human-AI interaction should we keep, and which only exist because of the limitations of today's technology?
+        </p>
 
         {/* floating table-of-contents pill, same as the other case studies */}
         <DynamicIslandTOC visible />
