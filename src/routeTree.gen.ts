@@ -9,45 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as LandingRouteImport } from './routes/_landing'
 import { Route as A2uiGenerativeRouteImport } from './routes/a2ui-generative'
 import { Route as ClaudeCodeResearchRouteImport } from './routes/claude-code-research'
 import { Route as DesignAsAResearchToolRouteImport } from './routes/design-as-a-research-tool'
 import { Route as DesigningForConversationsThatEarnTrustRouteImport } from './routes/designing-for-conversations-that-earn-trust'
 import { Route as DesigningNextGenAiProductsRouteImport } from './routes/designing-next-gen-ai-products'
 import { Route as GoogleCloudRouteImport } from './routes/google-cloud'
-import { Route as GrowMyselfRouteImport } from './routes/grow-myself'
 import { Route as HahaRouteImport } from './routes/haha'
 import { Route as HelloHumansRouteImport } from './routes/hello-humans'
 import { Route as HumanAiResearchRouteImport } from './routes/human-ai-research'
-import { Route as InspireOthersRouteImport } from './routes/inspire-others'
 import { Route as ListenRouteImport } from './routes/listen'
 import { Route as MakingDesignFunRouteImport } from './routes/making-design-fun'
 import { Route as PersonalizationRouteImport } from './routes/personalization'
 import { Route as PhysicalAiRouteImport } from './routes/physical-ai'
 import { Route as ProactiveRouteImport } from './routes/proactive'
 import { Route as ProductLaunchFrom01RouteImport } from './routes/product-launch-from-0-1'
-import { Route as ReflectionNotesRouteImport } from './routes/reflection-notes'
 import { Route as ReimaginingTheChatbotRouteImport } from './routes/reimagining-the-chatbot'
 import { Route as ThinkRouteImport } from './routes/think'
-import { Route as UnderstandMyselfRouteImport } from './routes/understand-myself'
-import { Route as UnderstandOthersRouteImport } from './routes/understand-others'
 import { Route as WhatDoPrototypesPrototypeRouteImport } from './routes/what-do-prototypes-prototype'
-import { Route as GrowMyselfCardRouteImport } from './routes/grow-myself.$card'
-import { Route as InspireOthersCardRouteImport } from './routes/inspire-others.$card'
-import { Route as UnderstandMyselfCardRouteImport } from './routes/understand-myself.$card'
-import { Route as UnderstandOthersCardRouteImport } from './routes/understand-others.$card'
-import { Route as UnderstandMyselfReflectionNotesListRouteImport } from './routes/understand-myself.reflection-notes.list'
+import { Route as LandingIndexRouteImport } from './routes/_landing.index'
+import { Route as LandingGrowMyselfRouteImport } from './routes/_landing.grow-myself'
+import { Route as LandingInspireOthersRouteImport } from './routes/_landing.inspire-others'
+import { Route as LandingReflectionNotesRouteImport } from './routes/_landing.reflection-notes'
+import { Route as LandingUnderstandMyselfRouteImport } from './routes/_landing.understand-myself'
+import { Route as LandingUnderstandOthersRouteImport } from './routes/_landing.understand-others'
+import { Route as LandingGrowMyselfCardRouteImport } from './routes/_landing.grow-myself.$card'
+import { Route as LandingInspireOthersCardRouteImport } from './routes/_landing.inspire-others.$card'
+import { Route as LandingUnderstandMyselfCardRouteImport } from './routes/_landing.understand-myself.$card'
+import { Route as LandingUnderstandOthersCardRouteImport } from './routes/_landing.understand-others.$card'
+import { Route as LandingUnderstandMyselfReflectionNotesListRouteImport } from './routes/_landing.understand-myself.reflection-notes.list'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingRoute = LandingRouteImport.update({
+  id: '/_landing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const A2uiGenerativeRoute = A2uiGenerativeRouteImport.update({
@@ -82,11 +82,6 @@ const GoogleCloudRoute = GoogleCloudRouteImport.update({
   path: '/google-cloud',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GrowMyselfRoute = GrowMyselfRouteImport.update({
-  id: '/grow-myself',
-  path: '/grow-myself',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HahaRoute = HahaRouteImport.update({
   id: '/haha',
   path: '/haha',
@@ -100,11 +95,6 @@ const HelloHumansRoute = HelloHumansRouteImport.update({
 const HumanAiResearchRoute = HumanAiResearchRouteImport.update({
   id: '/human-ai-research',
   path: '/human-ai-research',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InspireOthersRoute = InspireOthersRouteImport.update({
-  id: '/inspire-others',
-  path: '/inspire-others',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListenRoute = ListenRouteImport.update({
@@ -137,11 +127,6 @@ const ProductLaunchFrom01Route = ProductLaunchFrom01RouteImport.update({
   path: '/product-launch-from-0-1',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReflectionNotesRoute = ReflectionNotesRouteImport.update({
-  id: '/reflection-notes',
-  path: '/reflection-notes',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ReimaginingTheChatbotRoute = ReimaginingTheChatbotRouteImport.update({
   id: '/reimagining-the-chatbot',
   path: '/reimagining-the-chatbot',
@@ -152,83 +137,105 @@ const ThinkRoute = ThinkRouteImport.update({
   path: '/think',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UnderstandMyselfRoute = UnderstandMyselfRouteImport.update({
-  id: '/understand-myself',
-  path: '/understand-myself',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UnderstandOthersRoute = UnderstandOthersRouteImport.update({
-  id: '/understand-others',
-  path: '/understand-others',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WhatDoPrototypesPrototypeRoute =
   WhatDoPrototypesPrototypeRouteImport.update({
     id: '/what-do-prototypes-prototype',
     path: '/what-do-prototypes-prototype',
     getParentRoute: () => rootRouteImport,
   } as any)
-const GrowMyselfCardRoute = GrowMyselfCardRouteImport.update({
+const LandingIndexRoute = LandingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingGrowMyselfRoute = LandingGrowMyselfRouteImport.update({
+  id: '/grow-myself',
+  path: '/grow-myself',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingInspireOthersRoute = LandingInspireOthersRouteImport.update({
+  id: '/inspire-others',
+  path: '/inspire-others',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingReflectionNotesRoute = LandingReflectionNotesRouteImport.update({
+  id: '/reflection-notes',
+  path: '/reflection-notes',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingUnderstandMyselfRoute = LandingUnderstandMyselfRouteImport.update({
+  id: '/understand-myself',
+  path: '/understand-myself',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingUnderstandOthersRoute = LandingUnderstandOthersRouteImport.update({
+  id: '/understand-others',
+  path: '/understand-others',
+  getParentRoute: () => LandingRoute,
+} as any)
+const LandingGrowMyselfCardRoute = LandingGrowMyselfCardRouteImport.update({
   id: '/$card',
   path: '/$card',
-  getParentRoute: () => GrowMyselfRoute,
+  getParentRoute: () => LandingGrowMyselfRoute,
 } as any)
-const InspireOthersCardRoute = InspireOthersCardRouteImport.update({
-  id: '/$card',
-  path: '/$card',
-  getParentRoute: () => InspireOthersRoute,
-} as any)
-const UnderstandMyselfCardRoute = UnderstandMyselfCardRouteImport.update({
-  id: '/$card',
-  path: '/$card',
-  getParentRoute: () => UnderstandMyselfRoute,
-} as any)
-const UnderstandOthersCardRoute = UnderstandOthersCardRouteImport.update({
-  id: '/$card',
-  path: '/$card',
-  getParentRoute: () => UnderstandOthersRoute,
-} as any)
-const UnderstandMyselfReflectionNotesListRoute =
-  UnderstandMyselfReflectionNotesListRouteImport.update({
+const LandingInspireOthersCardRoute =
+  LandingInspireOthersCardRouteImport.update({
+    id: '/$card',
+    path: '/$card',
+    getParentRoute: () => LandingInspireOthersRoute,
+  } as any)
+const LandingUnderstandMyselfCardRoute =
+  LandingUnderstandMyselfCardRouteImport.update({
+    id: '/$card',
+    path: '/$card',
+    getParentRoute: () => LandingUnderstandMyselfRoute,
+  } as any)
+const LandingUnderstandOthersCardRoute =
+  LandingUnderstandOthersCardRouteImport.update({
+    id: '/$card',
+    path: '/$card',
+    getParentRoute: () => LandingUnderstandOthersRoute,
+  } as any)
+const LandingUnderstandMyselfReflectionNotesListRoute =
+  LandingUnderstandMyselfReflectionNotesListRouteImport.update({
     id: '/reflection-notes/list',
     path: '/reflection-notes/list',
-    getParentRoute: () => UnderstandMyselfRoute,
+    getParentRoute: () => LandingUnderstandMyselfRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/': typeof LandingIndexRoute
   '/a2ui-generative': typeof A2uiGenerativeRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
-  '/grow-myself': typeof GrowMyselfRouteWithChildren
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
   '/human-ai-research': typeof HumanAiResearchRoute
-  '/inspire-others': typeof InspireOthersRouteWithChildren
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
   '/physical-ai': typeof PhysicalAiRoute
   '/proactive': typeof ProactiveRoute
   '/product-launch-from-0-1': typeof ProductLaunchFrom01Route
-  '/reflection-notes': typeof ReflectionNotesRoute
   '/reimagining-the-chatbot': typeof ReimaginingTheChatbotRoute
   '/think': typeof ThinkRoute
-  '/understand-myself': typeof UnderstandMyselfRouteWithChildren
-  '/understand-others': typeof UnderstandOthersRouteWithChildren
   '/what-do-prototypes-prototype': typeof WhatDoPrototypesPrototypeRoute
-  '/grow-myself/$card': typeof GrowMyselfCardRoute
-  '/inspire-others/$card': typeof InspireOthersCardRoute
-  '/understand-myself/$card': typeof UnderstandMyselfCardRoute
-  '/understand-others/$card': typeof UnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof UnderstandMyselfReflectionNotesListRoute
+  '/grow-myself': typeof LandingGrowMyselfRouteWithChildren
+  '/inspire-others': typeof LandingInspireOthersRouteWithChildren
+  '/reflection-notes': typeof LandingReflectionNotesRoute
+  '/understand-myself': typeof LandingUnderstandMyselfRouteWithChildren
+  '/understand-others': typeof LandingUnderstandOthersRouteWithChildren
+  '/grow-myself/$card': typeof LandingGrowMyselfCardRoute
+  '/inspire-others/$card': typeof LandingInspireOthersCardRoute
+  '/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
+  '/understand-others/$card': typeof LandingUnderstandOthersCardRoute
+  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
   '/a2ui-generative': typeof A2uiGenerativeRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
@@ -236,90 +243,92 @@ export interface FileRoutesByTo {
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
-  '/grow-myself': typeof GrowMyselfRouteWithChildren
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
   '/human-ai-research': typeof HumanAiResearchRoute
-  '/inspire-others': typeof InspireOthersRouteWithChildren
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
   '/physical-ai': typeof PhysicalAiRoute
   '/proactive': typeof ProactiveRoute
   '/product-launch-from-0-1': typeof ProductLaunchFrom01Route
-  '/reflection-notes': typeof ReflectionNotesRoute
   '/reimagining-the-chatbot': typeof ReimaginingTheChatbotRoute
   '/think': typeof ThinkRoute
-  '/understand-myself': typeof UnderstandMyselfRouteWithChildren
-  '/understand-others': typeof UnderstandOthersRouteWithChildren
   '/what-do-prototypes-prototype': typeof WhatDoPrototypesPrototypeRoute
-  '/grow-myself/$card': typeof GrowMyselfCardRoute
-  '/inspire-others/$card': typeof InspireOthersCardRoute
-  '/understand-myself/$card': typeof UnderstandMyselfCardRoute
-  '/understand-others/$card': typeof UnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof UnderstandMyselfReflectionNotesListRoute
+  '/grow-myself': typeof LandingGrowMyselfRouteWithChildren
+  '/inspire-others': typeof LandingInspireOthersRouteWithChildren
+  '/reflection-notes': typeof LandingReflectionNotesRoute
+  '/understand-myself': typeof LandingUnderstandMyselfRouteWithChildren
+  '/understand-others': typeof LandingUnderstandOthersRouteWithChildren
+  '/': typeof LandingIndexRoute
+  '/grow-myself/$card': typeof LandingGrowMyselfCardRoute
+  '/inspire-others/$card': typeof LandingInspireOthersCardRoute
+  '/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
+  '/understand-others/$card': typeof LandingUnderstandOthersCardRoute
+  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/_landing': typeof LandingRouteWithChildren
   '/a2ui-generative': typeof A2uiGenerativeRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
-  '/grow-myself': typeof GrowMyselfRouteWithChildren
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
   '/human-ai-research': typeof HumanAiResearchRoute
-  '/inspire-others': typeof InspireOthersRouteWithChildren
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
   '/physical-ai': typeof PhysicalAiRoute
   '/proactive': typeof ProactiveRoute
   '/product-launch-from-0-1': typeof ProductLaunchFrom01Route
-  '/reflection-notes': typeof ReflectionNotesRoute
   '/reimagining-the-chatbot': typeof ReimaginingTheChatbotRoute
   '/think': typeof ThinkRoute
-  '/understand-myself': typeof UnderstandMyselfRouteWithChildren
-  '/understand-others': typeof UnderstandOthersRouteWithChildren
   '/what-do-prototypes-prototype': typeof WhatDoPrototypesPrototypeRoute
-  '/grow-myself/$card': typeof GrowMyselfCardRoute
-  '/inspire-others/$card': typeof InspireOthersCardRoute
-  '/understand-myself/$card': typeof UnderstandMyselfCardRoute
-  '/understand-others/$card': typeof UnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof UnderstandMyselfReflectionNotesListRoute
+  '/_landing/grow-myself': typeof LandingGrowMyselfRouteWithChildren
+  '/_landing/inspire-others': typeof LandingInspireOthersRouteWithChildren
+  '/_landing/reflection-notes': typeof LandingReflectionNotesRoute
+  '/_landing/understand-myself': typeof LandingUnderstandMyselfRouteWithChildren
+  '/_landing/understand-others': typeof LandingUnderstandOthersRouteWithChildren
+  '/_landing/': typeof LandingIndexRoute
+  '/_landing/grow-myself/$card': typeof LandingGrowMyselfCardRoute
+  '/_landing/inspire-others/$card': typeof LandingInspireOthersCardRoute
+  '/_landing/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
+  '/_landing/understand-others/$card': typeof LandingUnderstandOthersCardRoute
+  '/_landing/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/$slug'
+    | '/'
     | '/a2ui-generative'
     | '/claude-code-research'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
     | '/google-cloud'
-    | '/grow-myself'
     | '/haha'
     | '/hello-humans'
     | '/human-ai-research'
-    | '/inspire-others'
     | '/listen'
     | '/making-design-fun'
     | '/personalization'
     | '/physical-ai'
     | '/proactive'
     | '/product-launch-from-0-1'
-    | '/reflection-notes'
     | '/reimagining-the-chatbot'
     | '/think'
+    | '/what-do-prototypes-prototype'
+    | '/grow-myself'
+    | '/inspire-others'
+    | '/reflection-notes'
     | '/understand-myself'
     | '/understand-others'
-    | '/what-do-prototypes-prototype'
     | '/grow-myself/$card'
     | '/inspire-others/$card'
     | '/understand-myself/$card'
@@ -327,7 +336,6 @@ export interface FileRouteTypes {
     | '/understand-myself/reflection-notes/list'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/$slug'
     | '/a2ui-generative'
     | '/claude-code-research'
@@ -335,23 +343,24 @@ export interface FileRouteTypes {
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
     | '/google-cloud'
-    | '/grow-myself'
     | '/haha'
     | '/hello-humans'
     | '/human-ai-research'
-    | '/inspire-others'
     | '/listen'
     | '/making-design-fun'
     | '/personalization'
     | '/physical-ai'
     | '/proactive'
     | '/product-launch-from-0-1'
-    | '/reflection-notes'
     | '/reimagining-the-chatbot'
     | '/think'
+    | '/what-do-prototypes-prototype'
+    | '/grow-myself'
+    | '/inspire-others'
+    | '/reflection-notes'
     | '/understand-myself'
     | '/understand-others'
-    | '/what-do-prototypes-prototype'
+    | '/'
     | '/grow-myself/$card'
     | '/inspire-others/$card'
     | '/understand-myself/$card'
@@ -359,80 +368,76 @@ export interface FileRouteTypes {
     | '/understand-myself/reflection-notes/list'
   id:
     | '__root__'
-    | '/'
     | '/$slug'
+    | '/_landing'
     | '/a2ui-generative'
     | '/claude-code-research'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
     | '/google-cloud'
-    | '/grow-myself'
     | '/haha'
     | '/hello-humans'
     | '/human-ai-research'
-    | '/inspire-others'
     | '/listen'
     | '/making-design-fun'
     | '/personalization'
     | '/physical-ai'
     | '/proactive'
     | '/product-launch-from-0-1'
-    | '/reflection-notes'
     | '/reimagining-the-chatbot'
     | '/think'
-    | '/understand-myself'
-    | '/understand-others'
     | '/what-do-prototypes-prototype'
-    | '/grow-myself/$card'
-    | '/inspire-others/$card'
-    | '/understand-myself/$card'
-    | '/understand-others/$card'
-    | '/understand-myself/reflection-notes/list'
+    | '/_landing/grow-myself'
+    | '/_landing/inspire-others'
+    | '/_landing/reflection-notes'
+    | '/_landing/understand-myself'
+    | '/_landing/understand-others'
+    | '/_landing/'
+    | '/_landing/grow-myself/$card'
+    | '/_landing/inspire-others/$card'
+    | '/_landing/understand-myself/$card'
+    | '/_landing/understand-others/$card'
+    | '/_landing/understand-myself/reflection-notes/list'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
+  LandingRoute: typeof LandingRouteWithChildren
   A2uiGenerativeRoute: typeof A2uiGenerativeRoute
   ClaudeCodeResearchRoute: typeof ClaudeCodeResearchRoute
   DesignAsAResearchToolRoute: typeof DesignAsAResearchToolRoute
   DesigningForConversationsThatEarnTrustRoute: typeof DesigningForConversationsThatEarnTrustRoute
   DesigningNextGenAiProductsRoute: typeof DesigningNextGenAiProductsRoute
   GoogleCloudRoute: typeof GoogleCloudRoute
-  GrowMyselfRoute: typeof GrowMyselfRouteWithChildren
   HahaRoute: typeof HahaRoute
   HelloHumansRoute: typeof HelloHumansRoute
   HumanAiResearchRoute: typeof HumanAiResearchRoute
-  InspireOthersRoute: typeof InspireOthersRouteWithChildren
   ListenRoute: typeof ListenRoute
   MakingDesignFunRoute: typeof MakingDesignFunRoute
   PersonalizationRoute: typeof PersonalizationRoute
   PhysicalAiRoute: typeof PhysicalAiRoute
   ProactiveRoute: typeof ProactiveRoute
   ProductLaunchFrom01Route: typeof ProductLaunchFrom01Route
-  ReflectionNotesRoute: typeof ReflectionNotesRoute
   ReimaginingTheChatbotRoute: typeof ReimaginingTheChatbotRoute
   ThinkRoute: typeof ThinkRoute
-  UnderstandMyselfRoute: typeof UnderstandMyselfRouteWithChildren
-  UnderstandOthersRoute: typeof UnderstandOthersRouteWithChildren
   WhatDoPrototypesPrototypeRoute: typeof WhatDoPrototypesPrototypeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/$slug': {
       id: '/$slug'
       path: '/$slug'
       fullPath: '/$slug'
       preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_landing': {
+      id: '/_landing'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a2ui-generative': {
@@ -477,13 +482,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GoogleCloudRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/grow-myself': {
-      id: '/grow-myself'
-      path: '/grow-myself'
-      fullPath: '/grow-myself'
-      preLoaderRoute: typeof GrowMyselfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/haha': {
       id: '/haha'
       path: '/haha'
@@ -503,13 +501,6 @@ declare module '@tanstack/react-router' {
       path: '/human-ai-research'
       fullPath: '/human-ai-research'
       preLoaderRoute: typeof HumanAiResearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inspire-others': {
-      id: '/inspire-others'
-      path: '/inspire-others'
-      fullPath: '/inspire-others'
-      preLoaderRoute: typeof InspireOthersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/listen': {
@@ -554,13 +545,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductLaunchFrom01RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reflection-notes': {
-      id: '/reflection-notes'
-      path: '/reflection-notes'
-      fullPath: '/reflection-notes'
-      preLoaderRoute: typeof ReflectionNotesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reimagining-the-chatbot': {
       id: '/reimagining-the-chatbot'
       path: '/reimagining-the-chatbot'
@@ -575,20 +559,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThinkRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/understand-myself': {
-      id: '/understand-myself'
-      path: '/understand-myself'
-      fullPath: '/understand-myself'
-      preLoaderRoute: typeof UnderstandMyselfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/understand-others': {
-      id: '/understand-others'
-      path: '/understand-others'
-      fullPath: '/understand-others'
-      preLoaderRoute: typeof UnderstandOthersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/what-do-prototypes-prototype': {
       id: '/what-do-prototypes-prototype'
       path: '/what-do-prototypes-prototype'
@@ -596,96 +566,163 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatDoPrototypesPrototypeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/grow-myself/$card': {
-      id: '/grow-myself/$card'
+    '/_landing/': {
+      id: '/_landing/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof LandingIndexRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/grow-myself': {
+      id: '/_landing/grow-myself'
+      path: '/grow-myself'
+      fullPath: '/grow-myself'
+      preLoaderRoute: typeof LandingGrowMyselfRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/inspire-others': {
+      id: '/_landing/inspire-others'
+      path: '/inspire-others'
+      fullPath: '/inspire-others'
+      preLoaderRoute: typeof LandingInspireOthersRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/reflection-notes': {
+      id: '/_landing/reflection-notes'
+      path: '/reflection-notes'
+      fullPath: '/reflection-notes'
+      preLoaderRoute: typeof LandingReflectionNotesRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/understand-myself': {
+      id: '/_landing/understand-myself'
+      path: '/understand-myself'
+      fullPath: '/understand-myself'
+      preLoaderRoute: typeof LandingUnderstandMyselfRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/understand-others': {
+      id: '/_landing/understand-others'
+      path: '/understand-others'
+      fullPath: '/understand-others'
+      preLoaderRoute: typeof LandingUnderstandOthersRouteImport
+      parentRoute: typeof LandingRoute
+    }
+    '/_landing/grow-myself/$card': {
+      id: '/_landing/grow-myself/$card'
       path: '/$card'
       fullPath: '/grow-myself/$card'
-      preLoaderRoute: typeof GrowMyselfCardRouteImport
-      parentRoute: typeof GrowMyselfRoute
+      preLoaderRoute: typeof LandingGrowMyselfCardRouteImport
+      parentRoute: typeof LandingGrowMyselfRoute
     }
-    '/inspire-others/$card': {
-      id: '/inspire-others/$card'
+    '/_landing/inspire-others/$card': {
+      id: '/_landing/inspire-others/$card'
       path: '/$card'
       fullPath: '/inspire-others/$card'
-      preLoaderRoute: typeof InspireOthersCardRouteImport
-      parentRoute: typeof InspireOthersRoute
+      preLoaderRoute: typeof LandingInspireOthersCardRouteImport
+      parentRoute: typeof LandingInspireOthersRoute
     }
-    '/understand-myself/$card': {
-      id: '/understand-myself/$card'
+    '/_landing/understand-myself/$card': {
+      id: '/_landing/understand-myself/$card'
       path: '/$card'
       fullPath: '/understand-myself/$card'
-      preLoaderRoute: typeof UnderstandMyselfCardRouteImport
-      parentRoute: typeof UnderstandMyselfRoute
+      preLoaderRoute: typeof LandingUnderstandMyselfCardRouteImport
+      parentRoute: typeof LandingUnderstandMyselfRoute
     }
-    '/understand-others/$card': {
-      id: '/understand-others/$card'
+    '/_landing/understand-others/$card': {
+      id: '/_landing/understand-others/$card'
       path: '/$card'
       fullPath: '/understand-others/$card'
-      preLoaderRoute: typeof UnderstandOthersCardRouteImport
-      parentRoute: typeof UnderstandOthersRoute
+      preLoaderRoute: typeof LandingUnderstandOthersCardRouteImport
+      parentRoute: typeof LandingUnderstandOthersRoute
     }
-    '/understand-myself/reflection-notes/list': {
-      id: '/understand-myself/reflection-notes/list'
+    '/_landing/understand-myself/reflection-notes/list': {
+      id: '/_landing/understand-myself/reflection-notes/list'
       path: '/reflection-notes/list'
       fullPath: '/understand-myself/reflection-notes/list'
-      preLoaderRoute: typeof UnderstandMyselfReflectionNotesListRouteImport
-      parentRoute: typeof UnderstandMyselfRoute
+      preLoaderRoute: typeof LandingUnderstandMyselfReflectionNotesListRouteImport
+      parentRoute: typeof LandingUnderstandMyselfRoute
     }
   }
 }
 
-interface GrowMyselfRouteChildren {
-  GrowMyselfCardRoute: typeof GrowMyselfCardRoute
+interface LandingGrowMyselfRouteChildren {
+  LandingGrowMyselfCardRoute: typeof LandingGrowMyselfCardRoute
 }
 
-const GrowMyselfRouteChildren: GrowMyselfRouteChildren = {
-  GrowMyselfCardRoute: GrowMyselfCardRoute,
+const LandingGrowMyselfRouteChildren: LandingGrowMyselfRouteChildren = {
+  LandingGrowMyselfCardRoute: LandingGrowMyselfCardRoute,
 }
 
-const GrowMyselfRouteWithChildren = GrowMyselfRoute._addFileChildren(
-  GrowMyselfRouteChildren,
-)
+const LandingGrowMyselfRouteWithChildren =
+  LandingGrowMyselfRoute._addFileChildren(LandingGrowMyselfRouteChildren)
 
-interface InspireOthersRouteChildren {
-  InspireOthersCardRoute: typeof InspireOthersCardRoute
+interface LandingInspireOthersRouteChildren {
+  LandingInspireOthersCardRoute: typeof LandingInspireOthersCardRoute
 }
 
-const InspireOthersRouteChildren: InspireOthersRouteChildren = {
-  InspireOthersCardRoute: InspireOthersCardRoute,
+const LandingInspireOthersRouteChildren: LandingInspireOthersRouteChildren = {
+  LandingInspireOthersCardRoute: LandingInspireOthersCardRoute,
 }
 
-const InspireOthersRouteWithChildren = InspireOthersRoute._addFileChildren(
-  InspireOthersRouteChildren,
-)
+const LandingInspireOthersRouteWithChildren =
+  LandingInspireOthersRoute._addFileChildren(LandingInspireOthersRouteChildren)
 
-interface UnderstandMyselfRouteChildren {
-  UnderstandMyselfCardRoute: typeof UnderstandMyselfCardRoute
-  UnderstandMyselfReflectionNotesListRoute: typeof UnderstandMyselfReflectionNotesListRoute
+interface LandingUnderstandMyselfRouteChildren {
+  LandingUnderstandMyselfCardRoute: typeof LandingUnderstandMyselfCardRoute
+  LandingUnderstandMyselfReflectionNotesListRoute: typeof LandingUnderstandMyselfReflectionNotesListRoute
 }
 
-const UnderstandMyselfRouteChildren: UnderstandMyselfRouteChildren = {
-  UnderstandMyselfCardRoute: UnderstandMyselfCardRoute,
-  UnderstandMyselfReflectionNotesListRoute:
-    UnderstandMyselfReflectionNotesListRoute,
+const LandingUnderstandMyselfRouteChildren: LandingUnderstandMyselfRouteChildren =
+  {
+    LandingUnderstandMyselfCardRoute: LandingUnderstandMyselfCardRoute,
+    LandingUnderstandMyselfReflectionNotesListRoute:
+      LandingUnderstandMyselfReflectionNotesListRoute,
+  }
+
+const LandingUnderstandMyselfRouteWithChildren =
+  LandingUnderstandMyselfRoute._addFileChildren(
+    LandingUnderstandMyselfRouteChildren,
+  )
+
+interface LandingUnderstandOthersRouteChildren {
+  LandingUnderstandOthersCardRoute: typeof LandingUnderstandOthersCardRoute
 }
 
-const UnderstandMyselfRouteWithChildren =
-  UnderstandMyselfRoute._addFileChildren(UnderstandMyselfRouteChildren)
+const LandingUnderstandOthersRouteChildren: LandingUnderstandOthersRouteChildren =
+  {
+    LandingUnderstandOthersCardRoute: LandingUnderstandOthersCardRoute,
+  }
 
-interface UnderstandOthersRouteChildren {
-  UnderstandOthersCardRoute: typeof UnderstandOthersCardRoute
+const LandingUnderstandOthersRouteWithChildren =
+  LandingUnderstandOthersRoute._addFileChildren(
+    LandingUnderstandOthersRouteChildren,
+  )
+
+interface LandingRouteChildren {
+  LandingGrowMyselfRoute: typeof LandingGrowMyselfRouteWithChildren
+  LandingInspireOthersRoute: typeof LandingInspireOthersRouteWithChildren
+  LandingReflectionNotesRoute: typeof LandingReflectionNotesRoute
+  LandingUnderstandMyselfRoute: typeof LandingUnderstandMyselfRouteWithChildren
+  LandingUnderstandOthersRoute: typeof LandingUnderstandOthersRouteWithChildren
+  LandingIndexRoute: typeof LandingIndexRoute
 }
 
-const UnderstandOthersRouteChildren: UnderstandOthersRouteChildren = {
-  UnderstandOthersCardRoute: UnderstandOthersCardRoute,
+const LandingRouteChildren: LandingRouteChildren = {
+  LandingGrowMyselfRoute: LandingGrowMyselfRouteWithChildren,
+  LandingInspireOthersRoute: LandingInspireOthersRouteWithChildren,
+  LandingReflectionNotesRoute: LandingReflectionNotesRoute,
+  LandingUnderstandMyselfRoute: LandingUnderstandMyselfRouteWithChildren,
+  LandingUnderstandOthersRoute: LandingUnderstandOthersRouteWithChildren,
+  LandingIndexRoute: LandingIndexRoute,
 }
 
-const UnderstandOthersRouteWithChildren =
-  UnderstandOthersRoute._addFileChildren(UnderstandOthersRouteChildren)
+const LandingRouteWithChildren =
+  LandingRoute._addFileChildren(LandingRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
+  LandingRoute: LandingRouteWithChildren,
   A2uiGenerativeRoute: A2uiGenerativeRoute,
   ClaudeCodeResearchRoute: ClaudeCodeResearchRoute,
   DesignAsAResearchToolRoute: DesignAsAResearchToolRoute,
@@ -693,22 +730,17 @@ const rootRouteChildren: RootRouteChildren = {
     DesigningForConversationsThatEarnTrustRoute,
   DesigningNextGenAiProductsRoute: DesigningNextGenAiProductsRoute,
   GoogleCloudRoute: GoogleCloudRoute,
-  GrowMyselfRoute: GrowMyselfRouteWithChildren,
   HahaRoute: HahaRoute,
   HelloHumansRoute: HelloHumansRoute,
   HumanAiResearchRoute: HumanAiResearchRoute,
-  InspireOthersRoute: InspireOthersRouteWithChildren,
   ListenRoute: ListenRoute,
   MakingDesignFunRoute: MakingDesignFunRoute,
   PersonalizationRoute: PersonalizationRoute,
   PhysicalAiRoute: PhysicalAiRoute,
   ProactiveRoute: ProactiveRoute,
   ProductLaunchFrom01Route: ProductLaunchFrom01Route,
-  ReflectionNotesRoute: ReflectionNotesRoute,
   ReimaginingTheChatbotRoute: ReimaginingTheChatbotRoute,
   ThinkRoute: ThinkRoute,
-  UnderstandMyselfRoute: UnderstandMyselfRouteWithChildren,
-  UnderstandOthersRoute: UnderstandOthersRouteWithChildren,
   WhatDoPrototypesPrototypeRoute: WhatDoPrototypesPrototypeRoute,
 }
 export const routeTree = rootRouteImport

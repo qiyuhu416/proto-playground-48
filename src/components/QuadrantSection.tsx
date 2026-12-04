@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import type { MatrixArticle } from "@/routes/index";
+import { useNavigate } from "@tanstack/react-router";
+import type { MatrixArticle } from "@/routes/-IndexPage";
 import { QuadrantDestinationView } from "@/components/QuadrantDestinationView";
 import { LinkedInBadge, OVERVIEW_TEXT, MATRIX_TEXT, SELF_UNDERSTANDING_TEXT, HHI_TEXT, HELP_OTHERS_TEXT, REFLECTION_TEXT } from "@/components/LinkedInBadge";
 import { CursorCrosshairMarks } from "@/components/CursorCrosshair";
@@ -443,7 +444,39 @@ export function QuadrantSection({
   // is left exactly where it is (always "center", the only place these are
   // reachable from) and `clickTarget` simply stays set until the next
   // `jumpTo` (e.g. the back-arrow, to "center") replaces it.
-  const jumpTo = (stop: Stop, tab?: "others" | "self") => {
+  // The URL follows the clicks. Every quadrant path is a CHILD of the one
+  // `_landing` layout route (src/routes/_landing.tsx), so replacing the path does
+  // not unmount this page — its state and scroll survive (that is why this used
+  // to be switched off). `replace` keeps Back from stepping through every click;
+  // `resetScroll: false` stops the router's scroll restoration from jumping to
+  // the top, which would break the scroll maths below.
+  const navigate = useNavigate();
+  const syncUrl = (stop: Stop, opts: { card?: DestinationCard; reflectionList?: boolean } = {}) => {
+    let path = "/";
+    if (stop !== "center" && stop !== "overview") {
+      path = `/${QUADRANT_SLUGS[stop]}`;
+      if (stop === "reflection") path += `/reflection-notes${opts.reflectionList ? "/list" : ""}`;
+      else if (opts.card) path += `/${cardLinkId(opts.card)}`;
+    }
+    if (window.location.pathname !== path) navigate({ to: path as "/", replace: true, resetScroll: false });
+  };
+
+  // Opening a card adds its id to the path ("/grow-myself/cut-to-the-chase");
+  // closing it takes it off again. Reflection notes aren't individually linkable.
+  const openDescriptionCard = (card: DestinationCard) => {
+    setDescriptionCard(card);
+    syncUrl(heldStop, { card, reflectionList: reflectionTab === "list" });
+  };
+  const closeDescriptionCard = () => {
+    setDescriptionCard(null);
+    syncUrl(heldStop, { reflectionList: reflectionTab === "list" });
+  };
+  const changeReflectionTab = (tab: "journal" | "list") => {
+    setReflectionTab(tab);
+    syncUrl("reflection", { reflectionList: tab === "list" });
+  };
+
+  const jumpTo = (stop: Stop, tab?: "others" | "self", updateUrl = true) => {
     if (tab) setWorkTab(tab);
     // "understand myself" has no menu of its own anymore — entering it
     // (matrix tile, Overview cross, back navigation) goes straight to
@@ -458,17 +491,7 @@ export function QuadrantSection({
     // over, undoing it.
     if (clickSettleTimerRef.current) window.clearTimeout(clickSettleTimerRef.current);
     setClickTarget(stop);
-    // Deliberately NOT touching the URL here (window.history.replaceState
-    // used to be called on every jump) — TanStack Router patches the native
-    // History API to stay in sync with it, and since every one of these
-    // paths is a SEPARATE registered route (even though they all render the
-    // same Index component), any mid-session replaceState was read as a real
-    // navigation to a different route — fully unmounting/remounting this
-    // whole component. That's what was breaking the scroll-to-"center" math
-    // (outerRef going stale, scrollY resetting to 0). Visiting one of these
-    // URLs directly on page load still works fine (see the deep-link effect
-    // below) — only the "URL updates live as you click around" behavior is
-    // gone, traded for not nuking all this component's state on every click.
+    if (updateUrl) syncUrl(stop);
     const scrollIdx = SCROLL_STOPS.indexOf(stop);
     if (scrollIdx === -1) return;
     clickSettleTimerRef.current = window.setTimeout(() => {
@@ -552,7 +575,7 @@ export function QuadrantSection({
         matchedCard = cardsForQuadrantTab(target, "others", workArticles).find((c) => cardLinkId(c) === cardSlug);
       }
     }
-    jumpTo(target, tab);
+    jumpTo(target, tab, false);
     // jumpTo already lands "reflection" on Reflection Notes' Journal tab by
     // default (see its own comment) — bump to List if the link specifically
     // asked for it (covers both "/understand-myself/reflection-notes/list"
@@ -831,9 +854,15 @@ export function QuadrantSection({
     { title: "Human-Human Interaction Prototypes", x: 0.28, y: 0.68, onClick: () => jumpTo("hhi"), thumbnail: "/articles/hhi-icon.jpg", badgeText: HHI_TEXT },
     { title: "Life as UX Design", x: 0.68, y: 0.65, onClick: () => jumpTo("help-others"), thumbnail: "/articles/help-others-icon.jpg", badgeText: HELP_OTHERS_TEXT },
     { title: "Reflection Notes", x: 0.18, y: 0.26, onClick: () => jumpTo("reflection"), thumbnail: "/articles/reflection-notes-icon.jpg", badgeText: REFLECTION_TEXT },
-    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.13, externalLink: QIYU_AS_HUMAN_CARD.externalLink, badgeText: REFLECTION_TEXT },
+    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.13, externalLink: QIYU_AS_HUMAN_CARD.externalLink },
   ];
-  const hoveredMatrixCardBadgeText = matrixCards.find((c) => c.title === matrixHoveredCard)?.badgeText;
+  const hoveredMatrixCard = matrixCards.find((c) => c.title === matrixHoveredCard);
+  // externalLink tiles already get their own labeled cursor from the site's
+  // native CSS (a[target="_blank"], styles.css) — showing this badge too
+  // would stack two "status" labels at the same point. Only one may show at
+  // a time, so an externalLink hover suppresses this built-in one entirely
+  // rather than layering both.
+  const hoveredMatrixCardBadgeText = hoveredMatrixCard?.externalLink ? undefined : hoveredMatrixCard?.badgeText;
 
   return (
     <div ref={outerRef} className="relative w-full" style={{ height: `${SCROLL_STOPS.length * 100}vh` }}>
@@ -985,7 +1014,7 @@ export function QuadrantSection({
               viewBox={`0 0 ${W} ${H}`}
               style={{ opacity: matrixCursorActive ? matrixOpacity : 0, transition: `opacity ${matrixEntering ? TRANSITION_MS : EXIT_DURATION_MS}ms` }}
             >
-              <CursorCrosshairMarks cursorPos={matrixCursorPos} W={W} H={H} edge={EDGE} active={!!matrixHoveredCard} clipToQuadrant showMarker={false} />
+              <CursorCrosshairMarks cursorPos={matrixCursorPos} W={W} H={H} edge={EDGE} active={!!matrixHoveredCard && !hoveredMatrixCard?.externalLink} clipToQuadrant showMarker={false} />
             </svg>
           )}
 
@@ -1066,7 +1095,11 @@ export function QuadrantSection({
             const sharedProps = {
               onMouseEnter: () => setMatrixHoveredCard(c.title),
               onMouseLeave: () => setMatrixHoveredCard(null),
-              className: "absolute flex flex-col items-center gap-3 bg-transparent border-0 cursor-pointer",
+              // externalLink tiles deliberately skip cursor-pointer — the
+              // native a[target="_blank"] cursor rule (styles.css) is the
+              // only cursor status that should show on them, not this
+              // generic one stacked on top of it.
+              className: `absolute flex flex-col items-center gap-3 bg-transparent border-0${c.externalLink ? "" : " cursor-pointer"}`,
               style: {
                 left: `${c.x * 100}%`,
                 top: `${c.y * 100}%`,
@@ -1117,14 +1150,14 @@ export function QuadrantSection({
               workTab={workTab}
               setWorkTab={setWorkTab}
               reflectionTab={reflectionTab}
-              setReflectionTab={setReflectionTab}
+              setReflectionTab={changeReflectionTab}
               setReflectionScrollProgress={setReflectionScrollProgress}
               W={W}
               H={H}
               hLine={hLine}
               vLine={vLine}
               onCardClick={onCardClick}
-              onDescriptionCard={setDescriptionCard}
+              onDescriptionCard={openDescriptionCard}
               onBackgroundClick={() => jumpTo("center")}
               onNavigateHHI={() => jumpTo("hhi")}
               contentRect={quadrantContentRect}
@@ -1226,7 +1259,7 @@ export function QuadrantSection({
           image={descriptionCard.thumbnail}
           video={descriptionCard.video}
           gallery={descriptionCard.gallery}
-          onClose={() => setDescriptionCard(null)}
+          onClose={closeDescriptionCard}
         />
       )}
     </div>
