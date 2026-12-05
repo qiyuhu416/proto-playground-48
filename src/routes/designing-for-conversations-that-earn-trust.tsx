@@ -62,7 +62,8 @@ const outcomes = [
     text: "A literature-informed conversational framework exploring how AI might act in someone's best interest while navigating conflicting human interests.",
     src: A + "fall-p09-literature-informed-framework.png",
     alt: "Literature-informed conversational framework",
-    caption: "Team framework. My literature work fed into it; Mai Lee built the final decision-tree spreadsheet.",
+    caption:
+      "Team framework. My literature work fed into it; Mai Lee built the final decision-tree spreadsheet.",
     flow: ["Acknowledge instruction", "Evaluate outcome", "Show affiliation", "Ask to reconfirm"],
   },
   {
@@ -152,9 +153,9 @@ function ArticleComponent() {
                 <ExternalLink href="https://www.maileechang.com/">Dr. Mai Lee Chang</ExternalLink>.
               </p>
               <p>
-                As an independent researcher, I worked with Dr. Chang and the team from research question formation
-                and theoretical exploration to study design, field research, and qualitative
-                analysis.
+                As an independent researcher, I worked with Dr. Chang and the team from research
+                question formation and theoretical exploration to study design, field research, and
+                qualitative analysis.
               </p>
               <p className="mb-0 text-sm italic text-muted-foreground">
                 The research remains unpublished. The examples below come from my desktop research,
@@ -188,12 +189,33 @@ function ArticleComponent() {
         </Eyebrow>
         <Highlights
           rows={[
-            { highlight: "Research question formation", evidence: "I reframed “what is affiliation?” into “how do affiliation behaviors change trust?”" },
-            { highlight: "Literature synthesis", evidence: "I synthesized six affiliation goals and mapped how authority shifts as health changes" },
-            { highlight: "Operationalization", evidence: "I turned the literature into a conversational framework the team could test" },
-            { highlight: "Experimental reasoning", evidence: "I worked out what breaks when you flip the independent variable" },
-            { highlight: "Field research", evidence: "I co-ran storyboard speed dating and interviews with older adults" },
-            { highlight: "Research philosophy", evidence: "I learned that humans don't really work like decision trees" },
+            {
+              highlight: "Research question formation",
+              evidence:
+                "I reframed “what is affiliation?” into “how do affiliation behaviors change trust?”",
+            },
+            {
+              highlight: "Literature synthesis",
+              evidence:
+                "I synthesized six affiliation goals and mapped how authority shifts as health changes",
+            },
+            {
+              highlight: "Operationalization",
+              evidence:
+                "I turned the literature into a conversational framework the team could test",
+            },
+            {
+              highlight: "Experimental reasoning",
+              evidence: "I worked out what breaks when you flip the independent variable",
+            },
+            {
+              highlight: "Field research",
+              evidence: "I co-ran storyboard speed dating and interviews with older adults",
+            },
+            {
+              highlight: "Research philosophy",
+              evidence: "I learned that humans don't really work like decision trees",
+            },
           ]}
         />
 
@@ -235,7 +257,9 @@ function ArticleComponent() {
         <QuestionEvolution />
 
         {/* 05 · What we did in the field */}
-        <ArticleHeading2 id={sectionId("What I did in the field")}>What I did in the field</ArticleHeading2>
+        <ArticleHeading2 id={sectionId("What I did in the field")}>
+          What I did in the field
+        </ArticleHeading2>
         <p>
           Each scenario became a storyboard at two levels of bot involvement, so people could react
           to what the bot does, not to the idea of a bot.
@@ -246,9 +270,9 @@ function ArticleComponent() {
           caption="One scenario, two paths: should the bot tell the kid? I traced short- and long-term effects of each."
         />
         <p>
-          I took turns with Mai Lee interviewing older adults at a senior center. Each session combined
-          personal stories, storyboard speed dating and a short survey. The proposed trust study
-          above is a proposal, not part of this fieldwork.
+          I took turns with Mai Lee interviewing older adults at a senior center. Each session
+          combined personal stories, storyboard speed dating and a short survey. The proposed trust
+          study above is a proposal, not part of this fieldwork.
         </p>
         <ZoomImage
           src={A + "spring-p08-memory-impairment-scenarios.png"}
@@ -257,7 +281,9 @@ function ArticleComponent() {
         />
 
         {/* 06 · What changed in my thinking — the payoff */}
-        <ArticleHeading2 id={sectionId("What changed in my thinking")}>What changed in my thinking</ArticleHeading2>
+        <ArticleHeading2 id={sectionId("What changed in my thinking")}>
+          What changed in my thinking
+        </ArticleHeading2>
         <ArticleLead>Humans don't really work like decision trees.</ArticleLead>
         <TreeVsContext />
         <p>
@@ -271,9 +297,86 @@ function ArticleComponent() {
         </p>
         <p>And some human factors should stay human.</p>
 
+        {/* 05 · Things I'm still thinking about */}
+        <ArticleHeading2 id={sectionId("Things I'm still thinking about")}>
+          Things I'm still thinking about
+        </ArticleHeading2>
+
+        {/* TODO: rework later — two open-question blocks ("Who should we actually study?" and "What people say they would do v.s. what they actually do.")
+        <ArticleHeading3>Who should we actually study?</ArticleHeading3>
+        <p>
+          We considered participant groups based on their closeness to the research problem,
+          availability, and what we could learn from them. Depending on who we talked to, the
+          interview format and questions would also need to change.
+        </p>
+        <ParticipantsTable />
+
+        <ArticleHeading3>What people say they would do v.s. what they actually do.</ArticleHeading3>
+        <p>
+          When studying older adults with memory loss, even the way we collect qualitative data
+          needs to be reconsidered. Inspired by Prof. <ExternalLink href="https://nikmartelaro.com/">Nik Martelaro</ExternalLink>'s work, I explored how
+          technologies already embedded in people's daily lives, such as messaging apps, might
+          support data collection.
+        </p>
+        */}
+
+        <ArticleHeading3>Limitations in HCI research by human researchers</ArticleHeading3>
+        <p>
+          After the interviews, I affinity-clustered participants' responses across scenarios,
+          together with <ExternalLink href="https://www.maileechang.com/">Mai Lee</ExternalLink> and
+          another co-author.
+        </p>
+        <p>
+          About a year later, I was reflecting on this analysis with Mai Lee @Apple Park, Cupertino:
+        </p>
+        <Conversation
+          turns={[
+            {
+              who: "Me",
+              side: "left",
+              text: "Affinity clustering was such a common method I was taught in school for qualitative research. But could it be biased? It's so manual, there is so much data—what if there were some really good insights we all overlooked?",
+            },
+            {
+              who: "Mai Lee",
+              side: "right",
+              text: "Yes that every research method has limitations, so understanding those constraints is important.",
+            },
+          ]}
+        />
+        <p>
+          Mai Lee also reminded me that affinity clustering was just a tool to help us humans
+          debrief, notice patterns, and point toward new directions.
+        </p>
+        <p>
+          Now in year of 2026, I see AI as a research tool. I even saw that FigJam has an AI
+          clustering feature.
+        </p>
+        <p>
+          But that conversation with Mai Lee made me think{" "}
+          <HighlightedText>
+            maybe the point of affinity clustering isn't the cluster itself. Maybe the point is the
+            conversation humans have while clustering.
+          </HighlightedText>
+        </p>
+        <p>
+          If AI can cluster 500 sticky notes in seconds, that was great but I don't necessarily want
+          it to skip the part where researchers argue, remember something a participant said,
+          question a theme, and realize, "wait, maybe this means something else."
+        </p>
+
+        <p>
+          <Bold>Research about humans:</Bold> Designing human-AI interaction still starts with
+          understanding human-human interaction.
+        </p>
+        <p>
+          <Bold>Research by humans:</Bold> Maybe AI can help us see what we overlooked, but humans
+          do the meaning-making.
+        </p>
+        <p>Humans are interesting.</p>
+
         {/* 04 · From question to knowledge */}
         <ArticleHeading2 id={sectionId("From question to knowledge")}>
-          Challenges & Solutions
+          Detailed Research Process
         </ArticleHeading2>
         <Accordion
           keepMounted
@@ -297,7 +400,9 @@ function ArticleComponent() {
                       Read research on how older adult–child relationships change across ages and
                       marital statuses, and built the authority shift map from it.
                     </li>
-                    <li>Synthesized six possible goals of affiliation and tested how they overlap.</li>
+                    <li>
+                      Synthesized six possible goals of affiliation and tested how they overlap.
+                    </li>
                   </ul>
                   {/* TODO: add the actual paper titles you read here. */}
 
@@ -323,10 +428,10 @@ function ArticleComponent() {
 
                   <Insight>A framework helps us diverge. But when should we converge?</Insight>
                   <Body>
-                    I found that having a framework helped the team brainstorm more comprehensively—for
-                    example, by exploring scenarios first and then possible interactions within each
-                    scenario. But being comprehensive and making progress are not always the same
-                    thing. Brainstorming also needs convergence in time.
+                    I found that having a framework helped the team brainstorm more
+                    comprehensively—for example, by exploring scenarios first and then possible
+                    interactions within each scenario. But being comprehensive and making progress
+                    are not always the same thing. Brainstorming also needs convergence in time.
                   </Body>
                   <ZoomImage
                     src={A + "spring-p03-brainstorming-affinity-map.png"}
@@ -341,7 +446,9 @@ function ArticleComponent() {
               title: "Conceptual Modeling",
               children: (
                 <>
-                  <Insight>Understanding one human relationship helps us design HCI better.</Insight>
+                  <Insight>
+                    Understanding one human relationship helps us design HCI better.
+                  </Insight>
                   <Body>
                     When exploring when AI should shift its affiliation from older adults to
                     caregivers, I looked into literature about how relationships between older
@@ -393,7 +500,9 @@ function ArticleComponent() {
                     behaviors, like the framework in Research Outcomes.
                   </Body>
 
-                  <Insight>Does changing affiliation mean we have to explicitly tell the human?</Insight>
+                  <Insight>
+                    Does changing affiliation mean we have to explicitly tell the human?
+                  </Insight>
                   <Body>
                     As an older adult's memory worsens, AI might need to change its affiliation. But
                     changing how AI acts and communicating that change are two different design
@@ -441,8 +550,8 @@ function ArticleComponent() {
                   </FigureRow>
                   <Body>
                     I needed scenarios realistic enough for people to relate to, but controlled
-                    enough to understand what was influencing their responses.
-                    Adding more contextual variables doesn't necessarily make a study better.
+                    enough to understand what was influencing their responses. Adding more
+                    contextual variables doesn't necessarily make a study better.
                   </Body>
                   <ZoomImage
                     src={A + "fall-p08-comparison-variables.png"}
@@ -452,9 +561,9 @@ function ArticleComponent() {
 
                   <Insight>Are we measuring what we think we are measuring?</Insight>
                   <Body>
-                    When I changed who the bot was affiliated with, the decision tree I had
-                    drafted no longer applied. This made me question whether I had defined “trust”
-                    precisely enough.
+                    When I changed who the bot was affiliated with, the decision tree I had drafted
+                    no longer applied. This made me question whether I had defined “trust” precisely
+                    enough.
                   </Body>
                   <ZoomImage
                     src={A + "fall-p09-impact-tree.png"}
@@ -465,8 +574,8 @@ function ArticleComponent() {
                   <Body>
                     If the bot's response doesn't feel genuine, would participants trust it less
                     because of its affiliation behavior, or simply because it sounds like a machine?
-                    I started thinking about what else might influence the variable I was trying
-                    to measure.
+                    I started thinking about what else might influence the variable I was trying to
+                    measure.
                   </Body>
                   <Panel kind="callout" className="mb-block">
                     <p className="m-0 text-base leading-7">
@@ -485,9 +594,8 @@ function ArticleComponent() {
                     <ExternalLink href="https://dl.acm.org/doi/10.1145/1240624.1240704">
                       Research through Design
                     </ExternalLink>
-                    , I proposed using
-                    storyboards to move the conversation away from “What should the chatbot screen
-                    look like?” toward “What role should the bot play here?”
+                    , I proposed using storyboards to move the conversation away from “What should
+                    the chatbot screen look like?” toward “What role should the bot play here?”
                   </Body>
                   <StudyStructure />
                 </>
@@ -539,82 +647,6 @@ function ArticleComponent() {
             },
           ]}
         />
-
-        {/* 05 · Things I'm still thinking about */}
-        <ArticleHeading2 id={sectionId("Things I'm still thinking about")}>
-          Things I'm still thinking about
-        </ArticleHeading2>
-
-        {/* TODO: rework later — two open-question blocks ("Who should we actually study?" and "What people say they would do v.s. what they actually do.")
-        <ArticleHeading3>Who should we actually study?</ArticleHeading3>
-        <p>
-          We considered participant groups based on their closeness to the research problem,
-          availability, and what we could learn from them. Depending on who we talked to, the
-          interview format and questions would also need to change.
-        </p>
-        <ParticipantsTable />
-
-        <ArticleHeading3>What people say they would do v.s. what they actually do.</ArticleHeading3>
-        <p>
-          When studying older adults with memory loss, even the way we collect qualitative data
-          needs to be reconsidered. Inspired by Prof. <ExternalLink href="https://nikmartelaro.com/">Nik Martelaro</ExternalLink>'s work, I explored how
-          technologies already embedded in people's daily lives, such as messaging apps, might
-          support data collection.
-        </p>
-        */}
-
-        <ArticleHeading3>Limitations in HCI research by human researchers</ArticleHeading3>
-        <p>
-          After the interviews, I affinity-clustered participants' responses across scenarios, together
-          with <ExternalLink href="https://www.maileechang.com/">Mai Lee</ExternalLink> and another co-author.
-        </p>
-        <p>
-          About a year later, I was reflecting on this analysis with Mai Lee @Apple Park, Cupertino:
-        </p>
-        <Conversation
-          turns={[
-            {
-              who: "Me",
-              side: "left",
-              text: "Affinity clustering was such a common method I was taught in school for qualitative research. But could it be biased? It's so manual, there is so much data—what if there were some really good insights we all overlooked?",
-            },
-            {
-              who: "Mai Lee",
-              side: "right",
-              text: "Yes that every research method has limitations, so understanding those constraints is important.",
-            },
-          ]}
-        />
-        <p>
-          Mai Lee also reminded me that affinity clustering was just a tool to help us humans
-          debrief, notice patterns, and point toward new directions.
-        </p>
-        <p>
-          Now in year of 2026, I see AI as a research tool. I even saw that FigJam has an AI
-          clustering feature.
-        </p>
-        <p>
-          But that conversation with Mai Lee made me think{" "}
-          <HighlightedText>
-            maybe the point of affinity clustering isn't the cluster itself. Maybe the point is the
-            conversation humans have while clustering.
-          </HighlightedText>
-        </p>
-        <p>
-          If AI can cluster 500 sticky notes in seconds, that was great but I don't necessarily want
-          it to skip the part where researchers argue, remember something a participant said,
-          question a theme, and realize, "wait, maybe this means something else."
-        </p>
-
-        <p>
-          <Bold>Research about humans:</Bold> Designing human-AI interaction still starts with
-          understanding human-human interaction.
-        </p>
-        <p>
-          <Bold>Research by humans:</Bold> Maybe AI can help us see what we overlooked, but humans
-          do the meaning-making.
-        </p>
-        <p>Humans are interesting.</p>
 
         {/* floating table-of-contents pill; only H2/H3 of this article (accordion sub-titles are h4, skipped) */}
         <DynamicIslandTOC visible selector=".type-v2 h2, .type-v2 h3, .type-v2 h4" />
