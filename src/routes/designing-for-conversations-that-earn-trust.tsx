@@ -36,6 +36,8 @@ import {
   TreeVsContext,
   ClusterComparison,
   Conversation,
+  StoryboardComparison,
+  Highlights,
 } from "@/components/AiCaringVisuals";
 
 export const Route = createFileRoute("/designing-for-conversations-that-earn-trust")({
@@ -61,8 +63,7 @@ const outcomes = [
     text: "A literature-informed conversational framework exploring how AI might act in someone's best interest while navigating conflicting human interests.",
     src: A + "fall-p09-literature-informed-framework.png",
     alt: "Literature-informed conversational framework",
-    caption:
-      "My literature-informed conceptual exploration contributed to our collaborative framework development. The final decision-tree spreadsheet was created by Mai.",
+    caption: "Team framework. My literature work fed into it; Mai built the final decision-tree spreadsheet.",
     flow: ["Acknowledge instruction", "Evaluate outcome", "Show affiliation", "Ask to reconfirm"],
   },
   {
@@ -71,7 +72,7 @@ const outcomes = [
     text: "I mapped how decision-making authority may shift from older adults to caregivers as health conditions and care needs change.",
     src: A + "spring-p05-authority-shift-map.png",
     alt: "Authority shift map",
-    caption: "Individual literature synthesis and conceptual mapping.",
+    caption: "Individual work: literature synthesis and conceptual mapping.",
   },
   {
     id: "study",
@@ -79,7 +80,7 @@ const outcomes = [
     text: "I proposed a study design to explore how changes in AI affiliation might impact human-AI trust.",
     src: A + "spring-p09-proposed-trust-study.png",
     alt: "Proposed trust study design",
-    caption: "Individual exploratory study-design proposal, not the implemented field study.",
+    caption: "Proposal, individual work. Not the implemented field study.",
   },
 ];
 
@@ -127,13 +128,15 @@ function ArticleComponent() {
           </ArticleLead>
         </div>
 
+        {/* TODO: verify the interview count before featuring it. This page said 15+ here but "10+" in the field-research accordion.
         <StatRow
           stats={[
-            { n: "5", label: "Scenarios" },
+            { n: "8", label: "Month" },
             { n: "10+", label: "Storyboards" },
             { n: "15+", label: "Older adults interviewed" },
           ]}
         />
+        */}
 
         {/* 02 · Context */}
         <ContextBox
@@ -150,7 +153,7 @@ function ArticleComponent() {
                 <ExternalLink href="https://www.maileechang.com/">Dr. Mai Lee Chang</ExternalLink>.
               </p>
               <p>
-                Over 8 months, I worked with Dr. Chang and the team from research question formation
+                As an independent researcher, I worked with Dr. Chang and the team from research question formation
                 and theoretical exploration to study design, field research, and qualitative
                 analysis.
               </p>
@@ -180,6 +183,81 @@ function ArticleComponent() {
             ),
           }))}
         />
+
+        <Eyebrow as="p" className="mb-tight mt-block">
+          At a glance
+        </Eyebrow>
+        <Highlights
+          rows={[
+            { highlight: "Research question formation", evidence: "Evolution from defining affiliation to investigating its impact" },
+            { highlight: "Literature synthesis", evidence: "Six affiliation goals and the authority shift map" },
+            { highlight: "Operationalization", evidence: "Literature-informed conversational framework" },
+            { highlight: "Experimental reasoning", evidence: "Problems when flipping the independent variable" },
+            { highlight: "Field research", evidence: "Storyboard speed dating and interviews" },
+            { highlight: "Research philosophy", evidence: "Humans don't really work like decision trees" },
+          ]}
+        />
+
+        {/* 04 · How "being on someone's side" became studyable */}
+        <ArticleHeading2 id={sectionId("How being on someone's side became studyable")}>
+          How “being on someone's side” became studyable
+        </ArticleHeading2>
+        <ArticleLead>
+          The idea was too broad to study. We needed specific bot behaviors we could vary.
+        </ArticleLead>
+        <p>Through literature review, I explored six possible goals of affiliation.</p>
+        <AffiliationGoals />
+        <p>
+          Defining affiliation as “doing what is moral” opened up even more questions. It was
+          difficult to translate into concrete conversational behaviors. So we built a
+          literature-informed conversational framework (above): acknowledge the instruction,
+          evaluate the outcome, show affiliation, ask to reconfirm.
+        </p>
+        <p>
+          Along the way, the research question moved from understanding what affiliation is to
+          understanding what it does:
+        </p>
+        <QuestionEvolution />
+
+        {/* 05 · What we did in the field */}
+        <ArticleHeading2 id={sectionId("What we did in the field")}>What we did in the field</ArticleHeading2>
+        <p>
+          Each scenario became a storyboard at two levels of bot involvement, so people could react
+          to what the bot does, not to the idea of a bot.
+        </p>
+        <StoryboardComparison
+          scenario={
+            <>
+              <span className="font-semibold">Scenario:</span> an older adult had a fall.{" "}
+              <span className="font-semibold">Question:</span> should the bot tell their kids?
+            </>
+          }
+          levels={[
+            { label: "Lower involvement", text: "The bot checks with the older adult first, then lets them decide who to tell." },
+            { label: "Higher involvement", text: "The bot tells the kids on the older adult's behalf and explains why." },
+          ]}
+        />
+        <p>
+          I took turns with Mai interviewing older adults at a senior center. Each session combined
+          personal stories, storyboard speed dating and a short survey. The proposed trust study
+          above is a proposal, not part of this fieldwork.
+        </p>
+        <InterviewProtocol />
+
+        {/* 06 · What changed in my thinking — the payoff */}
+        <ArticleHeading2 id={sectionId("What changed in my thinking")}>What changed in my thinking</ArticleHeading2>
+        <ArticleLead>Humans don't really work like decision trees.</ArticleLead>
+        <TreeVsContext />
+        <p>
+          As a researcher, I thought my job was to find common themes and turn them into a decision
+          tree. But every human story had nuance.
+        </p>
+        <p>
+          Maybe the more interesting research question is not how to find more comprehensive rules,
+          but how AI might understand what makes an interaction appropriate for{" "}
+          <HighlightedText>this particular human, in this particular moment.</HighlightedText>
+        </p>
+        <p>And some human factors should stay human.</p>
 
         {/* 04 · From question to knowledge */}
         <ArticleHeading2 id={sectionId("From question to knowledge")}>
@@ -225,11 +303,6 @@ function ArticleComponent() {
                     alt="Collaborative brainstorming map"
                     caption="Collaborative brainstorming, not participant-data analysis."
                   />
-                  <Body>
-                    Converging meant moving from understanding what affiliation is to understanding
-                    what it does. Our research question changed along the way:
-                  </Body>
-                  <QuestionEvolution />
                 </>
               ),
             },
@@ -469,19 +542,6 @@ function ArticleComponent() {
           support data collection.
         </p>
         */}
-
-        <ArticleHeading3>Humans don't really work like decision trees</ArticleHeading3>
-        <TreeVsContext />
-        <p>
-          As a researcher, I thought my job was to find common themes and turn them into a decision
-          tree. But every human story had nuance.
-        </p>
-        <p>
-          Maybe the more interesting research question is not how to find more comprehensive rules,
-          but how AI might understand what makes an interaction appropriate for{" "}
-          <HighlightedText>this particular human, in this particular moment.</HighlightedText>
-        </p>
-        <p>And some human factors should stay human.</p>
 
         <ArticleHeading3>Limitations in HCI research by human researchers</ArticleHeading3>
         <p>
