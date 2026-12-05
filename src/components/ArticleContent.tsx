@@ -16,7 +16,7 @@ export const ArticleContent = ({ children, typeScale = "v2" }: ArticleContentPro
   return (
     <div className="mx-auto px-6 md:px-8 py-12 md:py-16">
       <div
-        className={`${typeScale === "v2" ? "type-v2 " : ""}mx-auto max-w-3xl font-overusedGrotesk text-lg leading-8 text-foreground [&>p]:mb-8 [&_strong]:bg-[hsl(25,90%,80%)] [&_strong]:rounded-highlight [&_strong]:px-0.5 [&_strong]:font-medium [&_strong]:no-underline`}
+        className={`${typeScale === "v2" ? "type-v2 " : ""}mx-auto max-w-3xl text-lg leading-8 text-foreground [&>p]:mb-8 [&_strong]:bg-highlight [&_strong]:rounded-highlight [&_strong]:px-0.5 [&_strong]:font-medium [&_strong]:no-underline`}
       >
         {children}
       </div>
@@ -25,7 +25,7 @@ export const ArticleContent = ({ children, typeScale = "v2" }: ArticleContentPro
 }
 
 export const ArticleTitle = ({ children }: { children: React.ReactNode }) => (
-  <h1 className="text-5xl md:text-5xl font-medium mb-12 font-calendas tracking-tight text-foreground">
+  <h1 className="text-5xl md:text-5xl font-medium mb-12 tracking-tight text-foreground">
     {children}
   </h1>
 )
@@ -37,13 +37,13 @@ export const ArticleParagraph = ({ children }: { children: React.ReactNode }) =>
 )
 
 export const ArticleHeading2 = ({ children, id }: { children: React.ReactNode; id?: string }) => (
-  <h2 id={id} className="article-h2 text-3xl font-medium mt-30 mb-8 font-calendas tracking-tight text-foreground">
+  <h2 id={id} className="article-h2 text-3xl font-medium mt-30 mb-8 tracking-tight text-foreground">
     {children}
   </h2>
 )
 
 export const ArticleHeading3 = ({ children, id }: { children: React.ReactNode; id?: string }) => (
-  <h3 id={id} className="article-h3 text-lg font-semibold mt-12 mb-6 font-overusedGrotesk text-foreground">
+  <h3 id={id} className="article-h3 text-lg font-semibold mt-12 mb-6 text-foreground">
     {children}
   </h3>
 )
@@ -57,11 +57,23 @@ export const HighlightedText = ({ children }: { children: React.ReactNode }) => 
   <TextHighlighter
     triggerType="auto"
     direction="ltr"
-    highlightColor="hsl(25, 90%, 80%)"
+    highlightColor="var(--highlight)"
     className="inline rounded-highlight px-0.5"
   >
     {children}
   </TextHighlighter>
+)
+
+/** Link to an external site: opens in a new tab, underlined, same hover as the other article links. */
+export const ExternalLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="underline underline-offset-4 hover:text-muted-foreground"
+  >
+    {children}
+  </a>
 )
 
 export const Bold = ({ children }: { children: React.ReactNode }) => (

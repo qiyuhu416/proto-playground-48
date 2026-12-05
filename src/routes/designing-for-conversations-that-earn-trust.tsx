@@ -11,6 +11,7 @@ import {
   ContextBox,
   Bold,
   ArticleLead,
+  ExternalLink,
 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Eyebrow, Panel } from "@/components/system";
@@ -114,6 +115,7 @@ function ArticleComponent() {
           src={A + "fall-p04-bot-roles.png"}
           alt="Bot roles: different affiliation goals and levels of autonomy"
           caption="Different affiliation goals and levels of autonomy."
+          imageClassName="max-w-[60%]"
         />
         <div className="mb-block">
           <Eyebrow as="p" className="mb-tight">
@@ -138,8 +140,14 @@ function ArticleComponent() {
           summary={
             <>
               <p>
-                This was a research project at the AI-CARING Institute, where I worked under the
-                guidance of Prof. John Zimmerman and Dr. Mai Lee Chang.
+                This was a research project at the{" "}
+                <ExternalLink href="https://ai-caring.org/">AI-CARING Institute</ExternalLink>,
+                where I worked under the guidance of{" "}
+                <ExternalLink href="https://hcii.cmu.edu/people/john-zimmerman">
+                  Prof. John Zimmerman
+                </ExternalLink>{" "}
+                and{" "}
+                <ExternalLink href="https://www.maileechang.com/">Dr. Mai Lee Chang</ExternalLink>.
               </p>
               <p>
                 Over 8 months, I worked with Dr. Chang and the team from research question formation
@@ -162,9 +170,7 @@ function ArticleComponent() {
             id: o.id,
             content: (
               <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 font-overusedGrotesk text-lg font-semibold leading-7 text-foreground">
-                  {o.title}
-                </p>
+                <p className="m-0 text-lg font-semibold leading-7 text-foreground">{o.title}</p>
                 <p className="m-0 text-muted-foreground">{o.text}</p>
                 <ZoomImage src={o.src} alt={o.alt} caption={o.caption} className="my-0" />
                 {o.flow && (
@@ -187,7 +193,7 @@ function ArticleComponent() {
               title: "Literature Review & Stakeholder Mapping",
               children: (
                 <>
-                  <Insight>Not every human error comes from a human.</Insight>
+                  <Insight>Care coordination breaks down because of the system.</Insight>
                   <Body>
                     Before this project, what I knew about eldercare mostly came from personal
                     experience. Through literature review, I realized that breakdowns in care
@@ -203,7 +209,7 @@ function ArticleComponent() {
                     <ZoomImage
                       src={A + "spring-p06-care-coordination-blueprint.png"}
                       alt="Care coordination service blueprint"
-                      caption="Care coordination service blueprint, created with Yi — relationships between stakeholders, information and activities."
+                      caption="Care coordination service blueprint — relationships between stakeholders, information and activities."
                     />
                   </FigureRow>
 
@@ -218,12 +224,11 @@ function ArticleComponent() {
                     src={A + "spring-p03-brainstorming-affinity-map.png"}
                     alt="Collaborative brainstorming map"
                     caption="Collaborative brainstorming, not participant-data analysis."
-                    className="my-6"
                   />
-
-                  <Insight>
-                    Understanding what affiliation is v.s. understanding what it does.
-                  </Insight>
+                  <Body>
+                    Converging meant moving from understanding what affiliation is to understanding
+                    what it does. Our research question changed along the way:
+                  </Body>
                   <QuestionEvolution />
                 </>
               ),
@@ -233,7 +238,7 @@ function ArticleComponent() {
               title: "Conceptual Modeling",
               children: (
                 <>
-                  <Insight>The literature doesn't necessarily have to be about AI.</Insight>
+                  <Insight>Understanding one human relationship helps us design HCI better.</Insight>
                   <Body>
                     When exploring when AI should shift its affiliation from older adults to
                     caregivers, I looked into literature about how relationships between older
@@ -264,7 +269,7 @@ function ArticleComponent() {
                     className="my-6"
                   />
 
-                  <Insight>What does it actually mean to be on someone's side?</Insight>
+                  <Insight>Exclusive v.s. non-exclusive affiliation goals.</Insight>
                   <Body>
                     Through literature review, I explored six possible goals of affiliation.
                     Initially, I thought these six aspects were mutually exclusive. Then I started
@@ -295,9 +300,7 @@ function ArticleComponent() {
                     behaviors, like the framework in Research Outcomes.
                   </Body>
 
-                  <Insight>
-                    Does changing affiliation mean we have to explicitly tell the human?
-                  </Insight>
+                  <Insight>Does changing affiliation mean we have to explicitly tell the human?</Insight>
                   <Body>
                     As an older adult's memory worsens, AI might need to change its affiliation. But
                     changing how AI acts and communicating that change are two different design
@@ -385,7 +388,11 @@ function ArticleComponent() {
 
                   <Insight>Why storyboards as the medium?</Insight>
                   <Body>
-                    Inspired by Prof. John Zimmerman's work on Research through Design, we used
+                    Inspired by Prof. John Zimmerman's work on{" "}
+                    <ExternalLink href="https://dl.acm.org/doi/10.1145/1240624.1240704">
+                      Research through Design
+                    </ExternalLink>
+                    , we used
                     storyboards to move the conversation away from “What should the chatbot screen
                     look like?” toward “What role should the bot play here?”
                   </Body>
@@ -445,6 +452,7 @@ function ArticleComponent() {
           Things I'm still thinking about
         </ArticleHeading2>
 
+        {/* TODO: rework later — two open-question blocks ("Who should we actually study?" and "What people say they would do v.s. what they actually do.")
         <ArticleHeading3>Who should we actually study?</ArticleHeading3>
         <p>
           We considered participant groups based on their closeness to the research problem,
@@ -456,10 +464,11 @@ function ArticleComponent() {
         <ArticleHeading3>What people say they would do v.s. what they actually do.</ArticleHeading3>
         <p>
           When studying older adults with memory loss, even the way we collect qualitative data
-          needs to be reconsidered. Inspired by Prof. Nik Martelaro's work, I explored how
+          needs to be reconsidered. Inspired by Prof. <ExternalLink href="https://nikmartelaro.com/">Nik Martelaro</ExternalLink>'s work, I explored how
           technologies already embedded in people's daily lives, such as messaging apps, might
           support data collection.
         </p>
+        */}
 
         <ArticleHeading3>Humans don't really work like decision trees</ArticleHeading3>
         <TreeVsContext />
@@ -476,7 +485,7 @@ function ArticleComponent() {
 
         <ArticleHeading3>Limitations in HCI research by human researchers</ArticleHeading3>
         <p>
-          After the interviews, we (Mai Lee, another co-author, and I) affinity-clustered
+          After the interviews, we (<ExternalLink href="https://www.maileechang.com/">Mai Lee</ExternalLink>, another co-author, and I) affinity-clustered
           participants' responses to look for patterns across scenarios.
         </p>
         <p>

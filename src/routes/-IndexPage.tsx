@@ -706,7 +706,7 @@ export function Index() {
           section). Only "work" and "center" sit on the real scroll timeline;
           hhi/help-others/reflection are click-only (see QuadrantSection's own
           top-of-file comment), and "overview" is hidden entirely. */}
-      <QuadrantSection onCardClick={handleCardClick} workArticles={MATRIX_ARTICLES} />
+      <QuadrantSection onCardClick={handleCardClick} selectedSlug={selectedCard} workArticles={MATRIX_ARTICLES} />
 
       {/* 4 Pillar sections - hidden for now; Overview is the last section.
       {PILLARS.map((pillar) => (

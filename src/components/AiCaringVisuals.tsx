@@ -22,11 +22,14 @@ export const ZoomImage = ({
   alt,
   caption,
   className,
+  imageClassName,
 }: {
   src: string;
   alt: string;
   caption?: ReactNode;
   className?: string;
+  /** size the picture itself (e.g. "max-w-[60%]") without changing its frame */
+  imageClassName?: string;
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -50,7 +53,7 @@ export const ZoomImage = ({
           alt={alt}
           loading="lazy"
           draggable={false}
-          className="mx-auto block h-auto max-h-[60vh] w-full object-contain"
+          className={cn("mx-auto block h-auto max-h-[60vh] w-full object-contain", imageClassName)}
         />
       </button>
       {caption && (
@@ -241,9 +244,7 @@ export const StatRow = ({ stats }: { stats: { n: string; label: string }[] }) =>
   <div className="my-block grid grid-cols-3 divide-x divide-border text-center">
     {stats.map((s) => (
       <div key={s.label} className="px-2">
-        <div className="font-calendas text-5xl font-medium tracking-tight text-foreground">
-          {s.n}
-        </div>
+        <div className=" text-5xl font-medium tracking-tight text-foreground">{s.n}</div>
         <div className="mt-2 text-sm leading-5 text-muted-foreground">{s.label}</div>
       </div>
     ))}
@@ -268,16 +269,16 @@ const EVOLUTION = [
 ];
 
 export const QuestionEvolution = () => (
-  <div className="my-block flex flex-col items-stretch gap-3 md:flex-row md:items-stretch">
+  <div className="my-block flex flex-col items-stretch gap-3">
     {EVOLUTION.map((e, i) => (
-      <div key={e.when} className="flex flex-1 flex-col items-center gap-3 md:flex-row">
-        <Panel kind="card" className="h-full w-full flex-1">
-          <Eyebrow as="p" className="mb-2">
+      <div key={e.when} className="flex flex-col items-center gap-3">
+        <Panel kind="card" className={cn("w-full", i === EVOLUTION.length - 1 && EMPH)}>
+          <Eyebrow as="p" className="mb-tight">
             {e.when}
           </Eyebrow>
-          <p className="m-0 text-sm leading-5">{e.q}</p>
+          <p className="m-0 text-base leading-6">{e.q}</p>
         </Panel>
-        {i < EVOLUTION.length - 1 && <Arrow />}
+        {i < EVOLUTION.length - 1 && <ArrowDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
       </div>
     ))}
   </div>
