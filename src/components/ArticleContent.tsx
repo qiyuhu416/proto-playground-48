@@ -64,6 +64,18 @@ export const HighlightedText = ({ children }: { children: React.ReactNode }) => 
   </TextHighlighter>
 )
 
+/** Link to an external site: opens in a new tab, underlined, same hover as the other article links. */
+export const ExternalLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="underline underline-offset-4 hover:text-muted-foreground"
+  >
+    {children}
+  </a>
+)
+
 export const Bold = ({ children }: { children: React.ReactNode }) => (
   <span className="font-bold">{children}</span>
 )
