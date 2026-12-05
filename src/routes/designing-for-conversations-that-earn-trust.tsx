@@ -36,7 +36,6 @@ import {
   TreeVsContext,
   ClusterComparison,
   Conversation,
-  StoryboardComparison,
   Highlights,
 } from "@/components/AiCaringVisuals";
 
@@ -63,7 +62,7 @@ const outcomes = [
     text: "A literature-informed conversational framework exploring how AI might act in someone's best interest while navigating conflicting human interests.",
     src: A + "fall-p09-literature-informed-framework.png",
     alt: "Literature-informed conversational framework",
-    caption: "Team framework. My literature work fed into it; Mai built the final decision-tree spreadsheet.",
+    caption: "Team framework. My literature work fed into it; Mai Lee built the final decision-tree spreadsheet.",
     flow: ["Acknowledge instruction", "Evaluate outcome", "Show affiliation", "Ask to reconfirm"],
   },
   {
@@ -189,12 +188,12 @@ function ArticleComponent() {
         </Eyebrow>
         <Highlights
           rows={[
-            { highlight: "Research question formation", evidence: "Evolution from defining affiliation to investigating its impact" },
-            { highlight: "Literature synthesis", evidence: "Six affiliation goals and the authority shift map" },
-            { highlight: "Operationalization", evidence: "Literature-informed conversational framework" },
-            { highlight: "Experimental reasoning", evidence: "Problems when flipping the independent variable" },
-            { highlight: "Field research", evidence: "Storyboard speed dating and interviews" },
-            { highlight: "Research philosophy", evidence: "Humans don't really work like decision trees" },
+            { highlight: "Research question formation", evidence: "I reframed “what is affiliation?” into “how do affiliation behaviors change trust?”" },
+            { highlight: "Literature synthesis", evidence: "I synthesized six affiliation goals and mapped how authority shifts as health changes" },
+            { highlight: "Operationalization", evidence: "I turned the literature into a conversational framework the team could test" },
+            { highlight: "Experimental reasoning", evidence: "I worked out what breaks when you flip the independent variable" },
+            { highlight: "Field research", evidence: "I co-ran storyboard speed dating and interviews with older adults" },
+            { highlight: "Research philosophy", evidence: "I learned that humans don't really work like decision trees" },
           ]}
         />
 
@@ -203,15 +202,31 @@ function ArticleComponent() {
           How “being on someone's side” became studyable
         </ArticleHeading2>
         <ArticleLead>
-          The idea was too broad to study. We needed specific bot behaviors we could vary.
+          The idea was too broad to study. I needed specific bot behaviors that could be varied.
         </ArticleLead>
-        <p>Through literature review, I explored six possible goals of affiliation.</p>
-        <AffiliationGoals />
+        <p>
+          I started from how people show they are “on someone's side” in everyday conversation, and
+          sorted what I found into scenarios, behaviors and responses.
+        </p>
+        <ZoomImage
+          src={A + "fall-p03-affiliation-behavior-synthesis.png"}
+          alt="Affiliation synthesis: scenario to behavior to response"
+          caption="My early synthesis: from scenarios to affiliation behaviors to responses."
+        />
+        <p>
+          Then I tested what “doing what is moral” would mean for one scenario, depending on who the
+          bot is affiliated with and the older adult's health.
+        </p>
+        <ZoomImage
+          src={A + "fall-p07-affiliation-goals-model.png"}
+          alt="Affiliation by elder health: follow instructions, informed preferences, or a contract"
+          caption="Same scenario, different affiliation and health condition, different expected behavior."
+        />
         <p>
           Defining affiliation as “doing what is moral” opened up even more questions. It was
-          difficult to translate into concrete conversational behaviors. So we built a
+          difficult to translate into concrete conversational behaviors. So I drafted a
           literature-informed conversational framework (above): acknowledge the instruction,
-          evaluate the outcome, show affiliation, ask to reconfirm.
+          evaluate the outcome, show affiliation, ask to reconfirm. The team built on it.
         </p>
         <p>
           Along the way, the research question moved from understanding what affiliation is to
@@ -220,29 +235,26 @@ function ArticleComponent() {
         <QuestionEvolution />
 
         {/* 05 · What we did in the field */}
-        <ArticleHeading2 id={sectionId("What we did in the field")}>What we did in the field</ArticleHeading2>
+        <ArticleHeading2 id={sectionId("What I did in the field")}>What I did in the field</ArticleHeading2>
         <p>
           Each scenario became a storyboard at two levels of bot involvement, so people could react
           to what the bot does, not to the idea of a bot.
         </p>
-        <StoryboardComparison
-          scenario={
-            <>
-              <span className="font-semibold">Scenario:</span> an older adult had a fall.{" "}
-              <span className="font-semibold">Question:</span> should the bot tell their kids?
-            </>
-          }
-          levels={[
-            { label: "Lower involvement", text: "The bot checks with the older adult first, then lets them decide who to tell." },
-            { label: "Higher involvement", text: "The bot tells the kids on the older adult's behalf and explains why." },
-          ]}
+        <ZoomImage
+          src={A + "fall-p09-impact-tree.png"}
+          alt="Impact tree for the scenario: should the bot tell the kid?"
+          caption="One scenario, two paths: should the bot tell the kid? I traced short- and long-term effects of each."
         />
         <p>
-          I took turns with Mai interviewing older adults at a senior center. Each session combined
+          I took turns with Mai Lee interviewing older adults at a senior center. Each session combined
           personal stories, storyboard speed dating and a short survey. The proposed trust study
           above is a proposal, not part of this fieldwork.
         </p>
-        <InterviewProtocol />
+        <ZoomImage
+          src={A + "spring-p08-memory-impairment-scenarios.png"}
+          alt="Scenarios for memory impairment worsening, organized by area of daily life"
+          caption="Scenarios I drew from, grouped by area of daily life."
+        />
 
         {/* 06 · What changed in my thinking — the payoff */}
         <ArticleHeading2 id={sectionId("What changed in my thinking")}>What changed in my thinking</ArticleHeading2>
@@ -271,6 +283,24 @@ function ArticleComponent() {
               title: "Literature Review & Stakeholder Mapping",
               children: (
                 <>
+                  <Insight>What I did in the literature review</Insight>
+                  <ul className="mb-paragraph list-disc space-y-2 pl-5 text-base leading-[26px] md:text-lg md:leading-[30px]">
+                    <li>
+                      Read care-coordination literature and mapped caregiver needs, pain points and
+                      the stakeholder relationships.
+                    </li>
+                    <li>
+                      Read psychology and conversation-analysis literature on affiliation (for
+                      example Heritage, 2002) and synthesized affiliation behaviors by scenario.
+                    </li>
+                    <li>
+                      Read research on how older adult–child relationships change across ages and
+                      marital statuses, and built the authority shift map from it.
+                    </li>
+                    <li>Synthesized six possible goals of affiliation and tested how they overlap.</li>
+                  </ul>
+                  {/* TODO: add the actual paper titles you read here. */}
+
                   <Insight>Care coordination breaks down because of the system.</Insight>
                   <Body>
                     Before this project, what I knew about eldercare mostly came from personal
@@ -293,7 +323,7 @@ function ArticleComponent() {
 
                   <Insight>A framework helps us diverge. But when should we converge?</Insight>
                   <Body>
-                    I found that having a framework helped us brainstorm more comprehensively—for
+                    I found that having a framework helped the team brainstorm more comprehensively—for
                     example, by exploring scenarios first and then possible interactions within each
                     scenario. But being comprehensive and making progress are not always the same
                     thing. Brainstorming also needs convergence in time.
@@ -330,12 +360,6 @@ function ArticleComponent() {
                     affiliation. But do we necessarily want AI to behave the same way?
                   </Body>
                   <ZoomImage
-                    src={A + "fall-p03-affiliation-behavior-synthesis.png"}
-                    alt="Scenario-dependent affiliation behaviors"
-                    caption="My visual synthesis of scenario-dependent affiliation behaviors from psychology and social interaction literature."
-                    className="my-6"
-                  />
-                  <ZoomImage
                     src={A + "fall-p03-literature-review.png"}
                     alt="Literature review notes"
                     caption="Supporting artifact: literature review."
@@ -348,13 +372,9 @@ function ArticleComponent() {
                     Initially, I thought these six aspects were mutually exclusive. Then I started
                     wondering whether some of them actually encompassed others.
                   </Body>
-                  <AffiliationGoals />
-                  <ZoomImage
-                    src={A + "fall-p07-affiliation-goals-model.png"}
-                    alt="Relationships between goals of affiliation"
-                    caption="My attempt to understand relationships between different goals of affiliation."
-                    className="my-6"
-                  />
+                  <p className="m-0 text-sm text-muted-foreground">
+                    See my goals-of-affiliation model in the section above.
+                  </p>
 
                   <Insight>
                     A concept can be theoretically interesting but too broad to operationalize.
@@ -364,12 +384,12 @@ function ArticleComponent() {
                     was difficult to translate into concrete conversational behaviors.
                   </Body>
                   <Body>
-                    We eventually narrowed our working definition to{" "}
+                    I narrowed the working definition to{" "}
                     <HighlightedText>
                       affiliation = acting in the best interest of the individual the bot is
                       affiliated with.
                     </HighlightedText>{" "}
-                    This gave us a more concrete starting point for developing conversational
+                    This gave the team a more concrete starting point for developing conversational
                     behaviors, like the framework in Research Outcomes.
                   </Body>
 
@@ -407,7 +427,7 @@ function ArticleComponent() {
                     I initially created five scenarios and drafted decision trees based on my
                     understanding of affiliation behaviors. They helped with group brainstorming,
                     but I realized that many of my decisions were still based on my own assumptions.
-                    That was why we needed to go back to the literature.
+                    That was why I went back to the literature.
                   </Body>
                   <FigureRow>
                     <ZoomImage
@@ -420,8 +440,8 @@ function ArticleComponent() {
                     />
                   </FigureRow>
                   <Body>
-                    We needed scenarios that were realistic enough for humans to relate to, but
-                    controlled enough for us to understand what was influencing their responses.
+                    I needed scenarios realistic enough for people to relate to, but controlled
+                    enough to understand what was influencing their responses.
                     Adding more contextual variables doesn't necessarily make a study better.
                   </Body>
                   <ZoomImage
@@ -432,8 +452,8 @@ function ArticleComponent() {
 
                   <Insight>Are we measuring what we think we are measuring?</Insight>
                   <Body>
-                    When we changed who the bot was affiliated with, the decision tree we had
-                    drafted no longer applied. This made me question whether we had defined “trust”
+                    When I changed who the bot was affiliated with, the decision tree I had
+                    drafted no longer applied. This made me question whether I had defined “trust”
                     precisely enough.
                   </Body>
                   <ZoomImage
@@ -445,7 +465,7 @@ function ArticleComponent() {
                   <Body>
                     If the bot's response doesn't feel genuine, would participants trust it less
                     because of its affiliation behavior, or simply because it sounds like a machine?
-                    I started thinking about what else might influence the variable we were trying
+                    I started thinking about what else might influence the variable I was trying
                     to measure.
                   </Body>
                   <Panel kind="callout" className="mb-block">
@@ -465,7 +485,7 @@ function ArticleComponent() {
                     <ExternalLink href="https://dl.acm.org/doi/10.1145/1240624.1240704">
                       Research through Design
                     </ExternalLink>
-                    , we used
+                    , I proposed using
                     storyboards to move the conversation away from “What should the chatbot screen
                     look like?” toward “What role should the bot play here?”
                   </Body>
@@ -481,7 +501,7 @@ function ArticleComponent() {
                   <Insight>Talking to real humans @ Vintage Center was my favorite part.</Insight>
                   <Body>
                     I got a badge that said “special visitor,” an assigned room at the senior
-                    center, and took turns with Mai interviewing 10+ older adults.
+                    center, and took turns with Mai Lee interviewing 10+ older adults.
                   </Body>
                   <InterviewProtocol />
 
@@ -505,7 +525,7 @@ function ArticleComponent() {
                 <>
                   <Insight>Finding common themes v.s. understanding individual humans.</Insight>
                   <Body>
-                    After the interviews, Mai, another co-author, and I affinity-clustered
+                    After the interviews, Mai Lee, another co-author, and I affinity-clustered
                     participant responses to look for patterns across scenarios.
                   </Body>
                   <AffinityFlow />
@@ -545,8 +565,8 @@ function ArticleComponent() {
 
         <ArticleHeading3>Limitations in HCI research by human researchers</ArticleHeading3>
         <p>
-          After the interviews, we (<ExternalLink href="https://www.maileechang.com/">Mai Lee</ExternalLink>, another co-author, and I) affinity-clustered
-          participants' responses to look for patterns across scenarios.
+          After the interviews, I affinity-clustered participants' responses across scenarios, together
+          with <ExternalLink href="https://www.maileechang.com/">Mai Lee</ExternalLink> and another co-author.
         </p>
         <p>
           About a year later, I was reflecting on this analysis with Mai Lee @Apple Park, Cupertino:

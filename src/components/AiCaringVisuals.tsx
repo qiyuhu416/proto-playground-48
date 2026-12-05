@@ -563,7 +563,7 @@ export const AffinityFlow = () => (
       <Arrow />
       <div className="text-center">
         <div className="rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
-          Mai · me · co-author
+          Mai Lee · me · co-author
         </div>
         <p className="m-0 mt-2 text-sm font-medium">Collaborative interpretation</p>
       </div>
@@ -587,19 +587,10 @@ const Side = ({
 }) => (
   <Panel kind={accent ? "callout" : "card"} className="flex flex-col">
     <Eyebrow as="p">{tag}</Eyebrow>
-    <p className="m-0 mb-6 mt-3 text-base font-semibold leading-6">{title}</p>
+    {title ? <p className="m-0 mb-6 mt-3 text-base font-semibold leading-6">{title}</p> : <div className="mb-6" />}
     <div className="flex flex-1 items-center justify-center [&_figure]:my-0">{children}</div>
   </Panel>
 );
-
-// Five factors spaced evenly around the person (pentagon), so no labels collide.
-const FACTORS: { label: string; x: number; y: number; anchor: "left" | "center" | "right" }[] = [
-  { label: "values", x: 50, y: 6, anchor: "center" },
-  { label: "health", x: 72, y: 36, anchor: "right" },
-  { label: "relationships", x: 72, y: 90, anchor: "right" },
-  { label: "personal history", x: 28, y: 90, anchor: "left" },
-  { label: "current circumstances", x: 28, y: 36, anchor: "left" },
-];
 
 export const TreeVsContext = () => (
   <div className="my-block grid gap-4 md:grid-cols-2">
@@ -609,51 +600,10 @@ export const TreeVsContext = () => (
         alt="Early scenario decision tree"
       />
     </Side>
-    <Side accent tag="What I now wonder about" title="What matters to this human, right now?">
-      <div className="relative mx-auto h-64 w-full max-w-[340px]">
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full text-border-strong"
-          aria-hidden
-        >
-          {FACTORS.map((f) => (
-            <line
-              key={f.label}
-              x1="50"
-              y1="50"
-              x2={f.x}
-              y2={f.y}
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeDasharray="3 3"
-              vectorEffect="non-scaling-stroke"
-            />
-          ))}
-        </svg>
-        {FACTORS.map((f) => (
-          <span
-            key={f.label}
-            className={cn(
-              "absolute -translate-y-1/2 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-xs",
-              f.anchor === "center" && "-translate-x-1/2",
-            )}
-            style={{
-              top: `${f.y}%`,
-              ...(f.anchor === "left"
-                ? { left: 0 }
-                : f.anchor === "right"
-                  ? { right: 0 }
-                  : { left: "50%" }),
-            }}
-          >
-            {f.label}
-          </span>
-        ))}
-        <div className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-center text-sm font-semibold leading-4 text-primary-foreground">
-          This human
-        </div>
-      </div>
+    <Side accent tag="What I now ask" title="">
+      <p className="m-0 text-2xl font-medium leading-9 tracking-tight text-foreground">
+        What matters to this person, in this situation?
+      </p>
     </Side>
   </div>
 );
@@ -717,30 +667,6 @@ export const Conversation = ({
 
 /* ---------- main-scroll additions ---------- */
 
-/** One scenario, two levels of bot involvement, side by side. Illustrative sketch until the real storyboard frames are added. */
-export const StoryboardComparison = ({
-  scenario,
-  levels,
-}: {
-  scenario: ReactNode;
-  levels: { label: string; text: ReactNode }[];
-}) => (
-  <div className="my-block">
-    <p className="mb-related text-base">{scenario}</p>
-    <div className="grid gap-4 md:grid-cols-2">
-      {levels.map((l, i) => (
-        <Panel key={l.label} kind="card" className={cn(i === levels.length - 1 && EMPH)}>
-          <Eyebrow as="p" className="mb-tight">
-            {l.label}
-          </Eyebrow>
-          <p className="m-0 text-base leading-6">{l.text}</p>
-        </Panel>
-      ))}
-    </div>
-    <Illustrative>Illustrative sketch of the contrast. Not an actual storyboard frame.</Illustrative>
-  </div>
-);
-
 /** Two-column "highlight / evidence" index of the case study. */
 export const Highlights = ({ rows }: { rows: { highlight: string; evidence: string }[] }) => (
   <div className="my-block overflow-x-auto rounded-xl border border-border">
@@ -748,7 +674,7 @@ export const Highlights = ({ rows }: { rows: { highlight: string; evidence: stri
       <thead>
         <tr className="bg-muted/50">
           <th className="px-4 py-3 text-sm font-medium text-muted-foreground">Highlight</th>
-          <th className="px-4 py-3 text-sm font-medium text-muted-foreground">Evidence</th>
+          <th className="px-4 py-3 text-sm font-medium text-muted-foreground">My contribution & learning</th>
         </tr>
       </thead>
       <tbody>
