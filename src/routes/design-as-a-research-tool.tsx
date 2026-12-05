@@ -106,7 +106,7 @@ function CaseStudyComponent() {
                 shortLabel: "Understand",
                 children: (
                   <>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
                       <div>
                         <img
                           src="/articles/slz-survey-poster.png"
@@ -125,7 +125,7 @@ function CaseStudyComponent() {
                         />
                         <p className="text-xs text-subtle-foreground mt-2 text-center">On-site Observation</p>
                       </div>
-                      <div>
+                      <div className="md:col-span-2">
                         <img
                           src="/articles/slz-intercept-interviews.png"
                           alt="Researchers conducting intercept interviews with drivers"

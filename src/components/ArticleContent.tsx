@@ -8,13 +8,15 @@ import { Media } from "@/components/system/Media";
 import { Carousel } from "@/components/system/Carousel";
 interface ArticleContentProps {
   children: React.ReactNode
+  /** Type scale + spacing tokens (see .type-v2 in styles.css). "v2" is the default; "v1" keeps the old values. */
+  typeScale?: "v1" | "v2"
 }
 
-export const ArticleContent = ({ children }: ArticleContentProps) => {
+export const ArticleContent = ({ children, typeScale = "v2" }: ArticleContentProps) => {
   return (
     <div className="mx-auto px-6 md:px-8 py-12 md:py-16">
       <div
-        className={`mx-auto max-w-3xl font-overusedGrotesk text-lg leading-8 text-foreground [&>p]:mb-8 [&_strong]:bg-[hsl(25,90%,80%)] [&_strong]:rounded-highlight [&_strong]:px-0.5 [&_strong]:font-medium [&_strong]:no-underline`}
+        className={`${typeScale === "v2" ? "type-v2 " : ""}mx-auto max-w-3xl font-overusedGrotesk text-lg leading-8 text-foreground [&>p]:mb-8 [&_strong]:bg-[hsl(25,90%,80%)] [&_strong]:rounded-highlight [&_strong]:px-0.5 [&_strong]:font-medium [&_strong]:no-underline`}
       >
         {children}
       </div>
@@ -29,21 +31,26 @@ export const ArticleTitle = ({ children }: { children: React.ReactNode }) => (
 )
 
 export const ArticleParagraph = ({ children }: { children: React.ReactNode }) => (
-  <p className="whitespace-break-spaces mb-8 text-base md:text-lg leading-8">
+  <p className="article-p whitespace-break-spaces mb-8 text-base md:text-lg leading-8">
     {children}
   </p>
 )
 
 export const ArticleHeading2 = ({ children, id }: { children: React.ReactNode; id?: string }) => (
-  <h2 id={id} className="text-3xl font-medium mt-30 mb-8 font-calendas tracking-tight text-foreground">
+  <h2 id={id} className="article-h2 text-3xl font-medium mt-30 mb-8 font-calendas tracking-tight text-foreground">
     {children}
   </h2>
 )
 
 export const ArticleHeading3 = ({ children, id }: { children: React.ReactNode; id?: string }) => (
-  <h3 id={id} className="text-2xl font-semibold mt-12 mb-6 font-overusedGrotesk text-foreground">
+  <h3 id={id} className="article-h3 text-lg font-semibold mt-12 mb-6 font-overusedGrotesk text-foreground">
     {children}
   </h3>
+)
+
+/** Lead sentence that opens a block (proposed style: 20/28 medium). */
+export const ArticleLead = ({ children }: { children: React.ReactNode }) => (
+  <p className="article-lead mb-6 text-xl font-medium leading-7 text-foreground">{children}</p>
 )
 
 export const HighlightedText = ({ children }: { children: React.ReactNode }) => (
@@ -70,7 +77,7 @@ interface ContextBoxProps {
 
 export const ContextBox = ({ summary, role, duration, team }: ContextBoxProps) => (
   <Panel kind="context-box" className="my-8">
-    <div className="mb-6 text-foreground">
+    <div className="context-summary mb-6 text-foreground">
       {summary}
     </div>
     {(role || duration || team) && (
@@ -175,12 +182,12 @@ export const OutcomeSection = ({ id, tabs, title = "Outcome", variant = "carouse
               aspectRatio={aspectRatio}
               caption={caption}
             />
-            {tab.children && <div className="mt-4 space-y-4 text-base leading-7">{tab.children}</div>}
+            {tab.children && <div className="mt-6 space-y-6 text-base leading-7">{tab.children}</div>}
           </>
         ) : (
           // text-only slide: same width as a media slide, content in a card
           <Panel kind="card">
-            <div className="space-y-4 text-base leading-7">
+            <div className="space-y-6 text-base leading-7">
               <Bold>{tab.title}</Bold>
               {tab.subtitle && <p className="text-sm text-muted-foreground">{tab.subtitle}</p>}
               {tab.description && <p>{tab.description}</p>}
