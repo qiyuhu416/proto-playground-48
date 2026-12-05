@@ -2,6 +2,7 @@ import { useState, useEffect, ReactNode, useMemo } from "react";
 import { motion, AnimatePresence, Transition } from "motion/react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MODAL_FULL_SCROLL } from "@/lib/modalScroll";
 
 // --- Types ---
 
@@ -31,7 +32,14 @@ function CircleProgress({ percentage }: { percentage: number }) {
 
   return (
     <svg width={size} height={size} className="-rotate-90 shrink-0">
-      <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--muted)" strokeWidth={strokeWidth} />
+      <circle
+        cx={size / 2}
+        cy={size / 2}
+        r={radius}
+        fill="none"
+        stroke="var(--muted)"
+        strokeWidth={strokeWidth}
+      />
       <motion.circle
         cx={size / 2}
         cy={size / 2}
@@ -68,6 +76,8 @@ export function DynamicIslandTOC({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isExpanded, setIsExpanded] = useState(false);
   const [progress, setProgress] = useState(0);
+  // The pill only slides up once the modal has grown to full width (same scroll point).
+  const [modalIsFull, setModalIsFull] = useState(false);
 
   // 1. DOM Scanning Strategy
   useEffect(() => {
@@ -134,6 +144,7 @@ export function DynamicIslandTOC({
       }
 
       setActiveId(currentActiveId);
+      setModalIsFull(window.scrollY > MODAL_FULL_SCROLL);
 
       const total = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0);
@@ -163,7 +174,7 @@ export function DynamicIslandTOC({
 
       {/* Backdrop Blur Overlay */}
       <AnimatePresence>
-        {isExpanded && (
+        {isExpanded && modalIsFull && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -175,139 +186,163 @@ export function DynamicIslandTOC({
         )}
       </AnimatePresence>
 
-      {/* Dynamic Island Wrapper */}
-      <motion.div
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="fixed bottom-[30px] left-1/2 z-[9999] flex -translate-x-1/2 flex-col items-center"
-      >
-        <motion.div
-          onClick={() => {
-            if (!isExpanded) setIsExpanded(true);
-          }}
-          initial={false}
-          animate={{
-            width: isExpanded ? 340 : 280,
-            height: isExpanded ? 400 : 52,
-            borderRadius: isExpanded ? 24 : 26,
-          }}
-          transition={islandTransition}
-          style={{ cursor: isExpanded ? "default" : "pointer" }}
-          className="relative overflow-hidden border border-foreground/10 bg-background text-foreground shadow-2xl"
-        >
-          {/* CLOSED PILL CONTENT */}
+      {/* Dynamic Island Wrapper — slides up from the bottom once the modal is full width */}
+      <AnimatePresence>
+        {modalIsFull && (
           <motion.div
-            initial={false}
+            key="toc-island"
+            // Starts fully below the screen edge (200% of its own height > the 30px
+            // bottom gap + pill) so the rise is always visible, and waits ~250ms for
+            // the modal's own grow animation (300ms) to be underway.
+            initial={{ y: "250%", opacity: 0 }}
             animate={{
-              opacity: isExpanded ? 0 : 1,
-              scale: isExpanded ? 0.95 : 1,
-              filter: isExpanded ? "blur(4px)" : "blur(0px)",
+              y: 0,
+              opacity: 1,
+              transition: { type: "spring", stiffness: 220, damping: 24, delay: 0.25 },
             }}
-            transition={{ ...islandTransition, delay: isExpanded ? 0 : 0.1 }}
-            className={cn("absolute inset-0 flex items-center gap-4 px-4 sm:px-5", isExpanded && "pointer-events-none")}
+            exit={{ y: "250%", opacity: 0, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } }}
+            className="fixed bottom-[30px] left-1/2 z-[9999] flex -translate-x-1/2 flex-col items-center"
           >
-            <div className="h-2 w-2 shrink-0 rounded-full bg-foreground" />
-
-            <div className="relative flex h-full flex-1 items-center overflow-hidden text-left">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={activeId || "empty"}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="block w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium text-foreground"
-                >
-                  {activeHeading?.text || "Contents"}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-
-            <CircleProgress percentage={progress} />
-          </motion.div>
-
-          {/* EXPANDED MENU CONTENT */}
-          <motion.div
-            initial={false}
-            animate={{
-              opacity: isExpanded ? 1 : 0,
-              scale: isExpanded ? 1 : 1.05,
-            }}
-            transition={{ ...islandTransition, delay: isExpanded ? 0.1 : 0 }}
-            className={cn("absolute inset-0 flex flex-col", !isExpanded && "pointer-events-none")}
-          >
-            <div className="flex shrink-0 items-center justify-between px-6 pb-3 pt-5">
-              <span className="text-xs font-semibold text-muted-foreground">
-                Table of contents
-              </span>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsExpanded(false);
+            <motion.div
+              onClick={() => {
+                if (!isExpanded) setIsExpanded(true);
+              }}
+              initial={false}
+              animate={{
+                width: isExpanded ? 340 : 280,
+                height: isExpanded ? 400 : 52,
+                borderRadius: isExpanded ? 24 : 26,
+              }}
+              transition={islandTransition}
+              style={{ cursor: isExpanded ? "default" : "pointer" }}
+              className="relative overflow-hidden border border-foreground/10 bg-background text-foreground shadow-2xl"
+            >
+              {/* CLOSED PILL CONTENT */}
+              <motion.div
+                initial={false}
+                animate={{
+                  opacity: isExpanded ? 0 : 1,
+                  scale: isExpanded ? 0.95 : 1,
+                  filter: isExpanded ? "blur(4px)" : "blur(0px)",
                 }}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                transition={{ ...islandTransition, delay: isExpanded ? 0 : 0.1 }}
+                className={cn(
+                  "absolute inset-0 flex items-center gap-4 px-4 sm:px-5",
+                  isExpanded && "pointer-events-none",
+                )}
               >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+                <div className="h-2 w-2 shrink-0 rounded-full bg-foreground" />
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4" data-lenis-prevent="true">
-              <div className="flex flex-col gap-0.5">
-                {headings.map((h) => {
-                  const isActive = activeId === h.id;
-                  const isHovered = hoveredId === h.id;
-
-                  const indentLevel = Math.max(0, h.level - minLevel);
-                  const paddingLeft = indentLevel * 14 + 12;
-
-                  return (
-                    <button
-                      key={h.id}
-                      onMouseEnter={() => setHoveredId(h.id)}
-                      onMouseLeave={() => setHoveredId(null)}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        const scrollToHeading = () => {
-                          const yOffset = -80;
-                          const y = h.element.getBoundingClientRect().top + window.scrollY + yOffset;
-                          window.scrollTo({ top: y, behavior: "smooth" });
-                        };
-                        // Heading inside a closed accordion: open it first, then scroll once it has grown.
-                        if (h.element.closest("[inert]")) {
-                          window.dispatchEvent(new CustomEvent("toc:reveal", { detail: h.element }));
-                          setTimeout(scrollToHeading, 350);
-                        } else {
-                          scrollToHeading();
-                        }
-                        setIsExpanded(false);
-                      }}
-                      style={{ paddingLeft: `${paddingLeft}px` }}
-                      className={cn(
-                        "group flex w-full shrink-0 cursor-pointer items-center rounded-lg border-none py-2 pr-3 text-left text-sm transition-all duration-300 ease-out",
-                        isActive && "bg-foreground/10 font-medium text-foreground",
-                        !isActive && isHovered && "bg-foreground/5 text-foreground/85",
-                        !isActive && !isHovered && "bg-transparent text-foreground/45",
-                      )}
+                <div className="relative flex h-full flex-1 items-center overflow-hidden text-left">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={activeId || "empty"}
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -15 }}
+                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      className="block w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium text-foreground"
                     >
-                      <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap transition-transform duration-300 group-hover:translate-x-1">
-                        {h.text}
-                      </span>
+                      {activeHeading?.text || "Contents"}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
 
-                      <motion.div
-                        initial={false}
-                        animate={{ scale: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="ml-3 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                <CircleProgress percentage={progress} />
+              </motion.div>
+
+              {/* EXPANDED MENU CONTENT */}
+              <motion.div
+                initial={false}
+                animate={{
+                  opacity: isExpanded ? 1 : 0,
+                  scale: isExpanded ? 1 : 1.05,
+                }}
+                transition={{ ...islandTransition, delay: isExpanded ? 0.1 : 0 }}
+                className={cn(
+                  "absolute inset-0 flex flex-col",
+                  !isExpanded && "pointer-events-none",
+                )}
+              >
+                <div className="flex shrink-0 items-center justify-between px-6 pb-3 pt-5">
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    Table of contents
+                  </span>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsExpanded(false);
+                    }}
+                    className="text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div
+                  className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4"
+                  data-lenis-prevent="true"
+                >
+                  <div className="flex flex-col gap-0.5">
+                    {headings.map((h) => {
+                      const isActive = activeId === h.id;
+                      const isHovered = hoveredId === h.id;
+
+                      const indentLevel = Math.max(0, h.level - minLevel);
+                      const paddingLeft = indentLevel * 14 + 12;
+
+                      return (
+                        <button
+                          key={h.id}
+                          onMouseEnter={() => setHoveredId(h.id)}
+                          onMouseLeave={() => setHoveredId(null)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            const scrollToHeading = () => {
+                              const yOffset = -80;
+                              const y =
+                                h.element.getBoundingClientRect().top + window.scrollY + yOffset;
+                              window.scrollTo({ top: y, behavior: "smooth" });
+                            };
+                            // Heading inside a closed accordion: open it first, then scroll once it has grown.
+                            if (h.element.closest("[inert]")) {
+                              window.dispatchEvent(
+                                new CustomEvent("toc:reveal", { detail: h.element }),
+                              );
+                              setTimeout(scrollToHeading, 350);
+                            } else {
+                              scrollToHeading();
+                            }
+                            setIsExpanded(false);
+                          }}
+                          style={{ paddingLeft: `${paddingLeft}px` }}
+                          className={cn(
+                            "group flex w-full shrink-0 cursor-pointer items-center rounded-lg border-none py-2 pr-3 text-left text-sm transition-all duration-300 ease-out",
+                            isActive && "bg-foreground/10 font-medium text-foreground",
+                            !isActive && isHovered && "bg-foreground/5 text-foreground/85",
+                            !isActive && !isHovered && "bg-transparent text-foreground/45",
+                          )}
+                        >
+                          <span className="flex-1 overflow-hidden text-ellipsis whitespace-nowrap transition-transform duration-300 group-hover:translate-x-1">
+                            {h.text}
+                          </span>
+
+                          <motion.div
+                            initial={false}
+                            animate={{ scale: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
+                            transition={{ duration: 0.3, ease: "easeOut" }}
+                            className="ml-3 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground"
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

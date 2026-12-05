@@ -57,7 +57,7 @@ export function AccordionItem({ title, stage, children, defaultOpen = false, kee
       >
         <span className="flex flex-col items-start gap-1">
           {stage && <Eyebrow>{stage}</Eyebrow>}
-          <span className="accordion-title font-overusedGrotesk text-lg font-semibold leading-7 text-foreground">
+          <span className="accordion-title text-lg font-semibold leading-7 text-foreground">
             {title}
           </span>
         </span>
@@ -103,7 +103,7 @@ export function AccordionItem({ title, stage, children, defaultOpen = false, kee
 
 /** Sub-title inside accordion content (v2: ArticleLead style, 20/28 medium; the accordion title is ArticleHeading3). */
 export const AccordionSubtitle = ({ children }: { children: ReactNode }) => (
-  <h4 className="accordion-subtitle mb-related mt-section font-overusedGrotesk text-lg font-semibold leading-7 text-foreground first:mt-0">
+  <h4 className="accordion-subtitle mb-related mt-section text-lg font-semibold leading-7 text-foreground first:mt-0">
     {children}
   </h4>
 );

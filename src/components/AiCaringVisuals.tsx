@@ -241,7 +241,7 @@ export const StatRow = ({ stats }: { stats: { n: string; label: string }[] }) =>
   <div className="my-block grid grid-cols-3 divide-x divide-border text-center">
     {stats.map((s) => (
       <div key={s.label} className="px-2">
-        <div className="font-calendas text-5xl font-medium tracking-tight text-foreground">
+        <div className=" text-5xl font-medium tracking-tight text-foreground">
           {s.n}
         </div>
         <div className="mt-2 text-sm leading-5 text-muted-foreground">{s.label}</div>

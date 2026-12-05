@@ -162,7 +162,7 @@ function ArticleComponent() {
             id: o.id,
             content: (
               <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 font-overusedGrotesk text-lg font-semibold leading-7 text-foreground">
+                <p className="m-0 text-lg font-semibold leading-7 text-foreground">
                   {o.title}
                 </p>
                 <p className="m-0 text-muted-foreground">{o.text}</p>
@@ -445,6 +445,7 @@ function ArticleComponent() {
           Things I'm still thinking about
         </ArticleHeading2>
 
+        {/* TODO: rework later — two open-question blocks ("Who should we actually study?" and "What people say they would do v.s. what they actually do.")
         <ArticleHeading3>Who should we actually study?</ArticleHeading3>
         <p>
           We considered participant groups based on their closeness to the research problem,
@@ -460,6 +461,7 @@ function ArticleComponent() {
           technologies already embedded in people's daily lives, such as messaging apps, might
           support data collection.
         </p>
+        */}
 
         <ArticleHeading3>Humans don't really work like decision trees</ArticleHeading3>
         <TreeVsContext />

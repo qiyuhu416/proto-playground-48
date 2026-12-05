@@ -91,7 +91,7 @@ export const TextHighlighter = forwardRef<
         amount: 0.1,
       },
       className,
-      highlightColor = "hsl(25, 90%, 80%)",
+      highlightColor = "var(--highlight)",
       direction = "ltr",
       ...props
     },
