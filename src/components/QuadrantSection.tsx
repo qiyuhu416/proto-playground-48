@@ -252,9 +252,12 @@ function cardsForQuadrantTab(quadrant: QuadrantId, tab: "others" | "self", workA
 
 export function QuadrantSection({
   onCardClick,
+  selectedSlug = null,
   workArticles,
 }: {
   onCardClick: (slug: string) => void;
+  /** The case study currently open in the page's modal (if any). Lets this component put its slug in the URL while open and take it off on close. */
+  selectedSlug?: string | null;
   workArticles: MatrixArticle[];
 }) {
   const outerRef = useRef<HTMLDivElement>(null);
@@ -467,6 +470,25 @@ export function QuadrantSection({
     setDescriptionCard(card);
     syncUrl(heldStop, { card, reflectionList: reflectionTab === "list" });
   };
+  // A case-study card (one with its own page) opens a modal owned by the page,
+  // not here — so the URL is updated here around it: "/understand-others/<slug>"
+  // while it is open, back to the quadrant path when it closes.
+  const openSlugCard = (slug: string) => {
+    // A card that links out to another site opens a new tab, not the modal: leave the URL alone.
+    const target = activeCards.find((c) => c.slug === slug);
+    if (!target?.externalLink) {
+      syncUrl(heldStop, { card: { slug } as DestinationCard, reflectionList: reflectionTab === "list" });
+    }
+    onCardClick(slug);
+  };
+  const prevSelectedSlug = useRef<string | null>(selectedSlug);
+  useEffect(() => {
+    if (prevSelectedSlug.current && !selectedSlug) {
+      syncUrl(heldStop, { reflectionList: reflectionTab === "list" });
+    }
+    prevSelectedSlug.current = selectedSlug;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSlug]);
   const closeDescriptionCard = () => {
     setDescriptionCard(null);
     syncUrl(heldStop, { reflectionList: reflectionTab === "list" });
@@ -1156,7 +1178,7 @@ export function QuadrantSection({
               H={H}
               hLine={hLine}
               vLine={vLine}
-              onCardClick={onCardClick}
+              onCardClick={openSlugCard}
               onDescriptionCard={openDescriptionCard}
               onBackgroundClick={() => jumpTo("center")}
               onNavigateHHI={() => jumpTo("hhi")}
