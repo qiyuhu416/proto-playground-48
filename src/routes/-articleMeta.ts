@@ -69,7 +69,7 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     title: "Conversation Design for Human-AI Trust",
     thumbnail: "/articles/conversation-trust-icon.svg",
     thumbnailSize: "small",
-    sections: ["Designing the relationship", "Trust can be scripted", "Trust means knowing your limits", "What this means for designers"],
+    sections: ["Human-human-human-AI interaction", "Research Outcomes", "From question to knowledge", "Things I'm still thinking about"],
   },
   "proactive": {
     title: "Proactive",

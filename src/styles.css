@@ -58,6 +58,14 @@
 }
 
 @theme {
+  /* Spacing: six semantic gaps (4px base). Use these, not raw numbers: my-block, mb-paragraph, mt-section ... */
+  --spacing-tight: 8px;      /* label to title */
+  --spacing-related: 16px;   /* sub-title to text, caption, items of one group */
+  --spacing-paragraph: 24px; /* between paragraphs and inside a block */
+  --spacing-block: 40px;     /* figures, diagrams, callouts, panels */
+  --spacing-section: 64px;   /* between H3 groups, before accordion sub-titles */
+  --spacing-chapter: 120px;  /* before each H2 */
+
   /* Elevation */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06);
   --shadow-md: 0 2px 4px rgb(0 0 0 / 0.05), 0 8px 16px rgb(0 0 0 / 0.08);
@@ -168,3 +176,32 @@ img {
   margin-right: auto;
 }
 
+
+/* ==========================================================================
+   Article type scale (default for every <ArticleContent>; typeScale="v1" opts out)
+   H2 32/40 · H3 22/30 · body 18/30 (16/26 mobile) · measure 680px.
+   Gaps use the six semantic spacing tokens (tight / related / paragraph / block / section / chapter).
+   ========================================================================== */
+.type-v2 { font-size: 16px; line-height: 26px; }
+@media (min-width: 768px) { .type-v2 { font-size: 18px; line-height: 30px; } }
+.type-v2 > p, .type-v2 .article-p { font-size: inherit; line-height: inherit; margin-bottom: var(--spacing-paragraph); }
+.type-v2 > p, .type-v2 > h2, .type-v2 > h3, .type-v2 > .article-p, .type-v2 > .article-lead { max-width: 680px; }
+.type-v2 .article-h2 { font-size: 32px; line-height: 40px; margin-top: var(--spacing-chapter); margin-bottom: var(--spacing-paragraph); }
+.type-v2 .article-h3 { font-size: 22px; line-height: 30px; margin-top: var(--spacing-section); margin-bottom: var(--spacing-related); }
+.type-v2 .article-lead { margin-bottom: var(--spacing-paragraph); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Context box (type-v2): paragraphs of the summary and the disclaimer note */
+.type-v2 .context-summary > p + p { margin-top: var(--spacing-related); }
+.type-v2 .context-summary > p:last-child:not(:first-child) { line-height: 22px; }
+
+/* Accordion (type-v2): clear 3-step hierarchy. Title = ArticleHeading3 (22/30 semibold),
+   sub-title = ArticleLead (20/28 medium), body = 18/30 regular. More air between an open item and the next title. */
+.type-v2 .accordion-title { font-size: 22px; line-height: 30px; }
+.type-v2 .accordion-subtitle { font-size: 20px; line-height: 28px; font-weight: 500; }
+.type-v2 [data-accordion-header] { padding-top: var(--spacing-paragraph); }
+.type-v2 [data-accordion-header][aria-expanded="false"] { padding-bottom: var(--spacing-paragraph); }
+.type-v2 .accordion-body { padding-bottom: var(--spacing-block); }

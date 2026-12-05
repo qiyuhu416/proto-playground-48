@@ -64,7 +64,7 @@ export function Media({
         <img src={src} alt={alt} className={frame} style={style} draggable={false} />
       )}
       {caption && (
-        <figcaption className="mt-3 text-sm leading-5 text-muted-foreground">
+        <figcaption className="mt-4 text-sm leading-5 text-muted-foreground">
           {caption}
         </figcaption>
       )}

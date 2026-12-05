@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
 import { HighlightedText, OutcomeSection, ProcessSection, ContextBox } from "@/components/ArticleContent";
+import { AccordionSubtitle } from "@/components/Accordion";
 
 import { ModalLayout, Panel, Section } from "@/components/system";
 export const Route = createFileRoute("/google-cloud")({
@@ -103,29 +104,29 @@ function CaseStudyComponent() {
                 shortLabel: "Understand",
                 children: (
                   <>
-                    <h4 className="mt-6 mb-6 text-base font-semibold">Research Methodology</h4>
+                    <AccordionSubtitle>Research Methodology</AccordionSubtitle>
 
-                    <div className="grid md:grid-cols-3 gap-4 mb-8">
+                    <div className="grid md:grid-cols-2 gap-4 mb-8">
                       <Panel kind="card">
-                        <h5 className="text-sm font-semibold text-foreground mb-3">Semi-Structured Interviews</h5>
-                        <p className="text-xs text-muted-foreground mb-2">N=8 startup CTOs, CEOs, and Founders</p>
-                        <p className="text-xs text-muted-foreground">
-                          Finding: Leaders evaluate solutions through business fit, integration compatibility, and cost predictability—not feature lists. Users also want to understand WHY an AI recommends something, not just receive the recommendation.
+                        <h5 className="text-base font-semibold text-foreground mb-2">Semi-Structured Interviews</h5>
+                        <p className="text-sm text-muted-foreground mb-2">N=8 startup CTOs, CEOs, and Founders</p>
+                        <p className="text-sm text-muted-foreground">
+                          Finding: Leaders judge by business fit, integration and cost predictability, not feature lists.
                         </p>
                       </Panel>
 
                       <Panel kind="card">
-                        <h5 className="text-sm font-semibold text-foreground mb-3">Competitive Analysis</h5>
-                        <p className="text-xs text-muted-foreground mb-2">AWS & Azure UX patterns</p>
-                        <p className="text-xs text-muted-foreground">
+                        <h5 className="text-base font-semibold text-foreground mb-2">Competitive Analysis</h5>
+                        <p className="text-sm text-muted-foreground mb-2">AWS & Azure UX patterns</p>
+                        <p className="text-sm text-muted-foreground">
                           Finding: Comparing similar products requires switching between multiple pages and reading dense documentation.
                         </p>
                       </Panel>
 
-                      <Panel kind="card">
-                        <h5 className="text-sm font-semibold text-foreground mb-3">Literature Review</h5>
-                        <p className="text-xs text-muted-foreground mb-2">Behavioral science research</p>
-                        <p className="text-xs text-muted-foreground">
+                      <Panel kind="card" className="md:col-span-2">
+                        <h5 className="text-base font-semibold text-foreground mb-2">Literature Review</h5>
+                        <p className="text-sm text-muted-foreground mb-2">Behavioral science research</p>
+                        <p className="text-sm text-muted-foreground">
                           Finding: Clear product positioning and social proof (customer testimonials, case studies) drive adoption.
                         </p>
                       </Panel>

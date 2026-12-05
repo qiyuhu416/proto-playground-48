@@ -119,6 +119,8 @@ export function DynamicIslandTOC({
     const handleScroll = () => {
       let currentActiveId: string | null = null;
       for (const heading of headings) {
+        // Skip headings inside a closed accordion (kept mounted but inert).
+        if (heading.element.closest("[inert]")) continue;
         const top = heading.element.getBoundingClientRect().top;
         if (top <= 120) {
           currentActiveId = heading.id;
@@ -236,8 +238,8 @@ export function DynamicIslandTOC({
             className={cn("absolute inset-0 flex flex-col", !isExpanded && "pointer-events-none")}
           >
             <div className="flex shrink-0 items-center justify-between px-6 pb-3 pt-5">
-              <span className="text-xs font-semibold tracking-[0.08em] text-muted-foreground">
-                TABLE OF CONTENTS
+              <span className="text-xs font-semibold text-muted-foreground">
+                Table of contents
               </span>
               <button
                 onClick={(e) => {
@@ -266,9 +268,18 @@ export function DynamicIslandTOC({
                       onMouseLeave={() => setHoveredId(null)}
                       onClick={(e) => {
                         e.stopPropagation();
-                        const yOffset = -80;
-                        const y = h.element.getBoundingClientRect().top + window.scrollY + yOffset;
-                        window.scrollTo({ top: y, behavior: "smooth" });
+                        const scrollToHeading = () => {
+                          const yOffset = -80;
+                          const y = h.element.getBoundingClientRect().top + window.scrollY + yOffset;
+                          window.scrollTo({ top: y, behavior: "smooth" });
+                        };
+                        // Heading inside a closed accordion: open it first, then scroll once it has grown.
+                        if (h.element.closest("[inert]")) {
+                          window.dispatchEvent(new CustomEvent("toc:reveal", { detail: h.element }));
+                          setTimeout(scrollToHeading, 350);
+                        } else {
+                          scrollToHeading();
+                        }
                         setIsExpanded(false);
                       }}
                       style={{ paddingLeft: `${paddingLeft}px` }}
