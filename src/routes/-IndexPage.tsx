@@ -324,6 +324,9 @@ const SEGMENTS: Record<GapId, SegmentDef> = {
   "others-loop":  { src: "/articles/diagram-others-loop.png",  x1: 1350, y1: 58, x2: 1469, y2: 540 },
 };
 
+// The "me" circle, cropped from the same drawing (same method as SEGMENTS above)
+const ME_CIRCLE: SegmentDef = { src: "/articles/diagram-me-circle.png", x1: 215, y1: 165, x2: 510, y2: 395 };
+
 // SVG hit-area geometry calibrated to new 1507×572 image
 // Arc geometry: elliptical (rx ≠ ry) because the drawing is wider than tall
 const mex = 195, otx = 1190;
@@ -337,9 +340,11 @@ const GAP_TO_PILLAR: Record<GapId, string> = {
   "top":         "04",
 };
 
-export function HandDrawnDiagram({ onHover }: { onHover: (gap: GapId | null) => void }) {
-  const [hovered, setHovered] = useState<GapId | null>(null);
-  const enter = (g: GapId) => () => { setHovered(g); onHover(g); };
+export type HeroHover = GapId | "me";
+
+export function HandDrawnDiagram({ onHover }: { onHover: (target: HeroHover | null) => void }) {
+  const [hovered, setHovered] = useState<HeroHover | null>(null);
+  const enter = (g: HeroHover) => () => { setHovered(g); onHover(g); };
   const leave = () => { setHovered(null); onHover(null); };
   const click = (g: GapId) => () => {
     const el = document.getElementById(`pillar-${GAP_TO_PILLAR[g]}`);
@@ -347,6 +352,7 @@ export function HandDrawnDiagram({ onHover }: { onHover: (gap: GapId | null) => 
   };
 
   const visible = (gap: GapId) => hovered === gap;
+  const meHovered = hovered === "me";
 
   return (
     <div className="relative block mx-auto w-full max-w-2xl">
@@ -402,6 +408,22 @@ export function HandDrawnDiagram({ onHover }: { onHover: (gap: GapId | null) => 
         );
       })}
 
+      {/* "me" circle goes dark on hover, like the lines do */}
+      <img
+        src={ME_CIRCLE.src}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute"
+        style={{
+          left: `${((ME_CIRCLE.x1 / DIAGRAM_W) * 100).toFixed(2)}%`,
+          top: `${((ME_CIRCLE.y1 / DIAGRAM_H) * 100).toFixed(2)}%`,
+          width: `${(((ME_CIRCLE.x2 - ME_CIRCLE.x1) / DIAGRAM_W) * 100).toFixed(2)}%`,
+          height: `${(((ME_CIRCLE.y2 - ME_CIRCLE.y1) / DIAGRAM_H) * 100).toFixed(2)}%`,
+          opacity: meHovered ? 1 : 0,
+          transition: "opacity 160ms",
+        }}
+      />
+
       {/* SVG hit areas + annotations */}
       <svg
         viewBox={`0 0 ${DIAGRAM_W} ${DIAGRAM_H}`}
@@ -410,6 +432,18 @@ export function HandDrawnDiagram({ onHover }: { onHover: (gap: GapId | null) => 
         fill="none"
         style={{ pointerEvents: "none" }}
       >
+        {/* "me" circle — hover swaps the whole caption for the one about Qiyu */}
+        <ellipse
+          cx={365}
+          cy={272}
+          rx={150}
+          ry={115}
+          fill="transparent"
+          style={{ pointerEvents: "all", cursor: "default" }}
+          onMouseEnter={enter("me")}
+          onMouseLeave={leave}
+        />
+
         {/* Hit areas */}
         {(["me-loop", "top", "others-loop", "bottom"] as GapId[]).map((gap) => {
           const h = { stroke: "transparent", strokeWidth: 100, fill: "none",
@@ -638,9 +672,18 @@ export const MATRIX_ARTICLES: MatrixArticle[] = [
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
+/** A phrase in the figure caption that lights up while its diagram line is hovered. */
+function CaptionMark({ on, children }: { on: boolean; children: React.ReactNode }) {
+  return (
+    <span className="transition-colors duration-150" style={on ? { color: "var(--foreground)" } : undefined}>
+      {children}
+    </span>
+  );
+}
+
 export function Index() {
   const navigate = useNavigate();
-  const [heroGap, setHeroGap] = useState<GapId | null>(null);
+  const [heroGap, setHeroGap] = useState<HeroHover | null>(null);
   const [selectedCard, setSelectedCard] = useState<string | null>(null);
 
   const findCard = (slug: string): PillarCard | undefined => {
@@ -683,13 +726,28 @@ export function Index() {
           <div className="flex justify-center w-full scale-[0.84] origin-top">
             <HandDrawnDiagram onHover={setHeroGap} />
           </div>
-          {/* Figure caption, left-aligned under the diagram. Hovering a line of the diagram
-              swaps it for that line's own tag (see HERO_CONTENT). */}
+          {/* Figure caption, left-aligned under the diagram.
+              - Hovering the "me" circle swaps it for a line about Qiyu.
+              - Hovering a line of the diagram keeps the caption and highlights the matching
+                phrase dark and fades the rest (line 1 → behavior, 2 → AI interpretation, 3 → response, 4 → cognition). */}
           <div className="relative mx-auto mt-12 w-full max-w-[40rem] min-h-[20px]">
-            <p className={`tag-style text-sm md:text-base leading-relaxed ${heroGap ? "text-center" : "text-left"}`}>
-              {heroGap
-                ? HERO_CONTENT[heroGap].tag
-                : "Figure 1. Qiyu’s conceptualization of self–others interaction, where “others = AI” opens up design opportunities in AI interpretation and response (lines 2, 3) to shape human cognition and behavior (line 4, 1)"}
+            <p
+              className={`tag-style text-sm md:text-base leading-relaxed transition-colors duration-150 ${heroGap === "me" ? "text-center" : "text-left"}`}
+              // While a line is hovered, the whole caption fades back and only its phrase stays dark.
+              style={heroGap && heroGap !== "me" ? { color: "color-mix(in oklch, var(--foreground) 30%, transparent)" } : undefined}
+            >
+              {heroGap === "me" ? (
+                "Qiyu builds and studies AI interactions that help people notice what they’ve overlooked and make sense of it for themselves."
+              ) : (
+                <>
+                  Figure 1. Qiyu’s conceptualization of self–others interaction, where “others = AI”
+                  opens up design opportunities in{" "}
+                  <CaptionMark on={heroGap === "others-loop"}>AI interpretation</CaptionMark> and{" "}
+                  <CaptionMark on={heroGap === "bottom"}>response</CaptionMark> (lines 2, 3) to shape
+                  human <CaptionMark on={heroGap === "me-loop"}>cognition</CaptionMark> and{" "}
+                  <CaptionMark on={heroGap === "top"}>behavior</CaptionMark> (line 4, 1)
+                </>
+              )}
             </p>
           </div>
         </div>

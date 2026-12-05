@@ -483,17 +483,17 @@ const STAGES = [
 ];
 
 export const InterviewProtocol = () => (
-  <div className="my-block flex flex-col items-stretch gap-3 md:flex-row md:items-stretch">
+  <div className="my-block flex flex-col items-stretch gap-3">
     {STAGES.map((s, i) => (
-      <div key={s.t} className="flex flex-1 flex-col items-center gap-3 md:flex-row">
-        <Panel kind="card" className="h-full w-full flex-1">
-          <Eyebrow as="p" className="mb-1">
-            0{i + 1}
+      <div key={s.t} className="flex flex-col items-center gap-3">
+        <Panel kind="card" className="w-full">
+          <Eyebrow as="p" className="mb-tight">
+            Step {i + 1}
           </Eyebrow>
           <p className="m-0 mb-1 text-base font-semibold leading-6">{s.t}</p>
-          <p className="m-0 text-sm leading-5 text-muted-foreground">{s.d}</p>
+          <p className="m-0 text-base leading-6 text-muted-foreground">{s.d}</p>
         </Panel>
-        {i < STAGES.length - 1 && <Arrow />}
+        {i < STAGES.length - 1 && <ArrowDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
       </div>
     ))}
   </div>
@@ -712,5 +712,53 @@ export const Conversation = ({
         </div>
       </div>
     ))}
+  </div>
+);
+
+/* ---------- main-scroll additions ---------- */
+
+/** One scenario, two levels of bot involvement, side by side. Illustrative sketch until the real storyboard frames are added. */
+export const StoryboardComparison = ({
+  scenario,
+  levels,
+}: {
+  scenario: ReactNode;
+  levels: { label: string; text: ReactNode }[];
+}) => (
+  <div className="my-block">
+    <p className="mb-related text-base">{scenario}</p>
+    <div className="grid gap-4 md:grid-cols-2">
+      {levels.map((l, i) => (
+        <Panel key={l.label} kind="card" className={cn(i === levels.length - 1 && EMPH)}>
+          <Eyebrow as="p" className="mb-tight">
+            {l.label}
+          </Eyebrow>
+          <p className="m-0 text-base leading-6">{l.text}</p>
+        </Panel>
+      ))}
+    </div>
+    <Illustrative>Illustrative sketch of the contrast. Not an actual storyboard frame.</Illustrative>
+  </div>
+);
+
+/** Two-column "highlight / evidence" index of the case study. */
+export const Highlights = ({ rows }: { rows: { highlight: string; evidence: string }[] }) => (
+  <div className="my-block overflow-x-auto rounded-xl border border-border">
+    <table className="w-full border-collapse text-left text-base">
+      <thead>
+        <tr className="bg-muted/50">
+          <th className="px-4 py-3 text-sm font-medium text-muted-foreground">Highlight</th>
+          <th className="px-4 py-3 text-sm font-medium text-muted-foreground">Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.highlight} className="border-t border-border align-top">
+            <td className="px-4 py-3 font-semibold">{r.highlight}</td>
+            <td className="px-4 py-3 text-muted-foreground">{r.evidence}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   </div>
 );

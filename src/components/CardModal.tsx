@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Carousel, Media, ModalLayout, Section } from "@/components/system";
+import { MODAL_FULL_SCROLL } from "@/lib/modalScroll";
 
 // The modal every card click in the quadrant system opens into. One
 // component, not duplicated per place a card can be clicked, so a future
@@ -125,7 +126,7 @@ export function CardModal({
                   if (!iframe?.contentWindow) return;
                   const handleScroll = () => {
                     const scrolled = iframe.contentWindow?.scrollY || iframe.contentDocument?.documentElement.scrollTop || 0;
-                    setIsFull(scrolled > 30);
+                    setIsFull(scrolled > MODAL_FULL_SCROLL);
                   };
                   iframe.contentWindow.addEventListener("scroll", handleScroll, { passive: true });
                   iframe.contentDocument?.addEventListener("scroll", handleScroll, { passive: true });
