@@ -14,6 +14,7 @@ import { Route as LandingRouteImport } from './routes/_landing'
 import { Route as A2uiGenerativeRouteImport } from './routes/a2ui-generative'
 import { Route as CallOutTheElephantInTheRoomRouteImport } from './routes/call-out-the-elephant-in-the-room'
 import { Route as ClaudeCodeResearchRouteImport } from './routes/claude-code-research'
+import { Route as CutToTheChaseRouteImport } from './routes/cut-to-the-chase'
 import { Route as DesignAsAResearchToolRouteImport } from './routes/design-as-a-research-tool'
 import { Route as DesigningForConversationsThatEarnTrustRouteImport } from './routes/designing-for-conversations-that-earn-trust'
 import { Route as DesigningNextGenAiProductsRouteImport } from './routes/designing-next-gen-ai-products'
@@ -67,6 +68,11 @@ const CallOutTheElephantInTheRoomRoute =
 const ClaudeCodeResearchRoute = ClaudeCodeResearchRouteImport.update({
   id: '/claude-code-research',
   path: '/claude-code-research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CutToTheChaseRoute = CutToTheChaseRouteImport.update({
+  id: '/cut-to-the-chase',
+  path: '/cut-to-the-chase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignAsAResearchToolRoute = DesignAsAResearchToolRouteImport.update({
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/a2ui-generative': typeof A2uiGenerativeRoute
   '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
+  '/cut-to-the-chase': typeof CutToTheChaseRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/a2ui-generative': typeof A2uiGenerativeRoute
   '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
+  '/cut-to-the-chase': typeof CutToTheChaseRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
@@ -301,6 +309,7 @@ export interface FileRoutesById {
   '/a2ui-generative': typeof A2uiGenerativeRoute
   '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
+  '/cut-to-the-chase': typeof CutToTheChaseRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
@@ -339,6 +348,7 @@ export interface FileRouteTypes {
     | '/a2ui-generative'
     | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
+    | '/cut-to-the-chase'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
@@ -373,6 +383,7 @@ export interface FileRouteTypes {
     | '/a2ui-generative'
     | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
+    | '/cut-to-the-chase'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
@@ -409,6 +420,7 @@ export interface FileRouteTypes {
     | '/a2ui-generative'
     | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
+    | '/cut-to-the-chase'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
@@ -446,6 +458,7 @@ export interface RootRouteChildren {
   A2uiGenerativeRoute: typeof A2uiGenerativeRoute
   CallOutTheElephantInTheRoomRoute: typeof CallOutTheElephantInTheRoomRoute
   ClaudeCodeResearchRoute: typeof ClaudeCodeResearchRoute
+  CutToTheChaseRoute: typeof CutToTheChaseRoute
   DesignAsAResearchToolRoute: typeof DesignAsAResearchToolRoute
   DesigningForConversationsThatEarnTrustRoute: typeof DesigningForConversationsThatEarnTrustRoute
   DesigningNextGenAiProductsRoute: typeof DesigningNextGenAiProductsRoute
@@ -500,6 +513,13 @@ declare module '@tanstack/react-router' {
       path: '/claude-code-research'
       fullPath: '/claude-code-research'
       preLoaderRoute: typeof ClaudeCodeResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cut-to-the-chase': {
+      id: '/cut-to-the-chase'
+      path: '/cut-to-the-chase'
+      fullPath: '/cut-to-the-chase'
+      preLoaderRoute: typeof CutToTheChaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design-as-a-research-tool': {
@@ -803,6 +823,7 @@ const rootRouteChildren: RootRouteChildren = {
   A2uiGenerativeRoute: A2uiGenerativeRoute,
   CallOutTheElephantInTheRoomRoute: CallOutTheElephantInTheRoomRoute,
   ClaudeCodeResearchRoute: ClaudeCodeResearchRoute,
+  CutToTheChaseRoute: CutToTheChaseRoute,
   DesignAsAResearchToolRoute: DesignAsAResearchToolRoute,
   DesigningForConversationsThatEarnTrustRoute:
     DesigningForConversationsThatEarnTrustRoute,

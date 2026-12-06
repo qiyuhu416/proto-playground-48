@@ -264,8 +264,8 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
     x: 0.9, y: 0.59,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 78%",
-    symbol: "</>",
-    externalLink: "https://www.figma.com/deck/XrETQCua0LT0bqdg8POEw5/Untitled?node-id=1-103&t=hHlDkVSRk3YmBUV9-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
+    thumbnail: "/articles/cut-to-the-chase/mind-map-goals.png",
+    slug: "cut-to-the-chase",
   },
   {
     title: "Don't Answer Me",

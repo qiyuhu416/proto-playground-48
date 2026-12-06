@@ -10,7 +10,6 @@ import {
   OutcomeSection,
   ContextBox,
   ExternalLink,
-  ProblemQuestion,
 } from "@/components/ArticleContent";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { Media } from "@/components/system";
@@ -78,6 +77,7 @@ function CollectionComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
+        question={{ text: "What assumptions are hidden inside the chatbot interactions we take for granted?" }}
         title={ARTICLE_META["reimagining-the-chatbot"].title}
         meta="Collection · Design System"
         heroImage="/articles/chatbot-thumb.png"
@@ -86,9 +86,6 @@ function CollectionComponent() {
 
       <ArticleContent>
 
-          <ProblemQuestion>
-            What assumptions are hidden inside the chatbot interactions we take for granted?
-          </ProblemQuestion>
 
         {/* 1 · Context — the cover + this box are one section */}
         <ContextBox

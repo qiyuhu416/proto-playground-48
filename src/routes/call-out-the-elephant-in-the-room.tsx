@@ -9,7 +9,6 @@ import {
   ArticleHeading3,
   ArticleLead,
   ContextBox,
-  ProblemQuestion,
 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Panel } from "@/components/system";
@@ -96,6 +95,7 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
+        question={{ text: "Could I build something that lets two people say what they want in the same situation before either person hears the other’s answer?" }}
         title={ARTICLE_META["call-out-the-elephant-in-the-room"].title}
         meta="Between Us · Independent iOS prototype · 2026"
         heroContent={
@@ -109,10 +109,6 @@ function ArticleComponent() {
       />
 
       <ArticleContent>
-        <ProblemQuestion>
-          Could I build something that lets two people say what they want in the same situation
-          before either person hears the other’s answer?
-        </ProblemQuestion>
 
         <ContextBox
           summary={

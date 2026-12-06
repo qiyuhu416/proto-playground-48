@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { ArticleContent, ArticleHeading2, ArticleHeading3, ContextBox, ProblemQuestion} from "@/components/ArticleContent";
+import { ArticleContent, ArticleHeading2, ArticleHeading3, ContextBox} from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Panel } from "@/components/system";
 import { Body, StatRow } from "@/components/AiCaringVisuals";
@@ -41,14 +41,12 @@ function ArticleComponent() {
       {/* TODO: hero visual. Use an original schematic or cleared project imagery:
           left, a virtual agent gives an instruction in an escape room; right, a robot makes a brief sound in a group. */}
       <ArticleHeader
+        question={{ label: "Research question", text: "What makes an agent's contribution make sense in the moment?" }}
         title={ARTICLE_META["how-robots-join-the-conversation"].title}
         meta="Cornell University · Human–Robot Interaction · February 2022–May 2023"
       />
 
       <ArticleContent>
-        <ProblemQuestion label="Research question">
-          What makes an agent's contribution make sense in the moment?
-        </ProblemQuestion>
 
         <ContextBox
           summary={

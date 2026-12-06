@@ -116,6 +116,13 @@ const PILLARS: Pillar[] = [
         accent: "bg-gradient-to-br from-muted to-border",
       },
       {
+        slug: "cut-to-the-chase",
+        title: "Cut to the Chase",
+        meta: "Personal AI OS · Independent",
+        accent: "bg-gradient-to-br from-muted to-border",
+        thumbnail: "/articles/aios-thumb.png",
+      },
+      {
         slug: "call-out-the-elephant-in-the-room",
         title: "Call Out the Elephant in the Room",
         meta: "Between Us · Independent iOS prototype",

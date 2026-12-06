@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { HighlightedText, OutcomeSection, ProcessSection, ContextBox, ProblemQuestion } from "@/components/ArticleContent";
+import { HighlightedText, OutcomeSection, ProcessSection, ContextBox } from "@/components/ArticleContent";
 import { AccordionSubtitle } from "@/components/Accordion";
 
 import { ModalLayout, Panel, Section } from "@/components/system";
@@ -54,6 +54,7 @@ function CaseStudyComponent() {
       toc
       cover={
         <ArticleHeader
+          question={{ text: "How might we help startup leaders tell similar Google Cloud products apart and find the one that fits their business?" }}
           title={ARTICLE_META["google-cloud"].title}
           meta="0→1 Product Launch"
           heroImage="/articles/google-cloud-hero.png"
@@ -62,9 +63,6 @@ function CaseStudyComponent() {
       }
     >
           <Section>
-          <ProblemQuestion>
-            How might we help startup leaders tell similar Google Cloud products apart and find the one that fits their business?
-          </ProblemQuestion>
           <ContextBox
             summary={
               <>

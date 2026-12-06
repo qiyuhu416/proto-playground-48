@@ -12,7 +12,6 @@ import {
   Bold,
   ArticleLead,
   ExternalLink,
-  ProblemQuestion,
 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Eyebrow, Panel } from "@/components/system";
@@ -87,16 +86,13 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
+        question={{ label: "Research question", text: "How do affiliation behaviors impact users' trust, satisfaction, and willingness to use the bot?" }}
         title={ARTICLE_META["designing-for-conversations-that-earn-trust"].title}
         meta="Bot for Multi-Stakeholder Eldercare"
         heroContent={<StakeholderMap bare />}
       />
 
       <ArticleContent>
-        <ProblemQuestion label="Research question">
-          How do affiliation behaviors impact users' trust, satisfaction, and willingness to use the
-          bot?
-        </ProblemQuestion>
 
         {/* 02 · Context */}
         <ContextBox
