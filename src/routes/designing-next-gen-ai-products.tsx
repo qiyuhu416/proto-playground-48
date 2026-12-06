@@ -129,7 +129,7 @@ function TriggerDemo({ mode, kicker, description, dialogue, mechanism, economics
     <div>
       {/* Kicker + description */}
       <div className="mb-4">
-        <Eyebrow size="2xs" className="text-neutral-400">{kicker}</Eyebrow>
+        <Eyebrow className="text-neutral-400">{kicker}</Eyebrow>
         <p className="text-sm text-neutral-500 mt-0.5">{description}</p>
       </div>
 
@@ -140,7 +140,7 @@ function TriggerDemo({ mode, kicker, description, dialogue, mechanism, economics
             ? 'border-neutral-300 ring-3 ring-foreground/5'
             : 'border-border opacity-55'
         }`}>
-          {mode === 'leave' && <Eyebrow as="div" size="2xs" className="text-neutral-400 mb-1">Field A</Eyebrow>}
+          {mode === 'leave' && <Eyebrow as="div" className="text-neutral-400 mb-1">Field A</Eyebrow>}
           <p className="text-sm font-mono text-neutral-800 min-h-[20px] leading-relaxed">
             <HighlightedTextRenderer text={text} pattern={highlight} />
             {activeField === 'A' && <span className="border-r-2 border-neutral-700 animate-pulse ml-px"> </span>}
@@ -152,7 +152,7 @@ function TriggerDemo({ mode, kicker, description, dialogue, mechanism, economics
               ? 'border-neutral-300 ring-3 ring-foreground/5'
               : 'border-border opacity-55'
           }`}>
-            <Eyebrow as="div" size="2xs" className="text-neutral-400 mb-1">Field B</Eyebrow>
+            <Eyebrow as="div" className="text-neutral-400 mb-1">Field B</Eyebrow>
             <p className="text-sm font-mono text-neutral-400 min-h-[20px]">
               {activeField === 'B' && <span className="border-r-2 border-neutral-700 animate-pulse"> </span>}
             </p>
@@ -170,7 +170,7 @@ function TriggerDemo({ mode, kicker, description, dialogue, mechanism, economics
 
       {/* Mechanism indicator */}
       <div className="border-t border-neutral-100 pt-3 mb-4">
-        <Eyebrow as="div" size="2xs" className="text-neutral-300 mb-2">Trigger mechanism</Eyebrow>
+        <Eyebrow as="div" className="text-neutral-300 mb-2">Trigger mechanism</Eyebrow>
         {mechanism.kind === 'tick' && (
           <div className="flex items-center gap-2">
             <div className="flex gap-1">
@@ -204,7 +204,7 @@ function TriggerDemo({ mode, kicker, description, dialogue, mechanism, economics
 
       {/* Economics */}
       <div className="border-t border-neutral-100 pt-3">
-        <Eyebrow as="div" size="2xs" className="text-neutral-300 mb-2">Cost estimate</Eyebrow>
+        <Eyebrow as="div" className="text-neutral-300 mb-2">Cost estimate</Eyebrow>
         <div className="grid grid-cols-3 gap-3 text-xs">
           <div><div className="text-neutral-400 mb-0.5">Calls / min</div><div className="font-mono text-neutral-700">{economics.callsPerMin}</div></div>
           <div><div className="text-neutral-400 mb-0.5">Cost / call</div><div className="font-mono text-neutral-700">{economics.costPerCall}</div></div>

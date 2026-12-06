@@ -189,6 +189,10 @@ export interface DestinationCard {
   y: number; // 0-1 fraction of container height
   thumbnail?: string;
   comingSoon?: boolean;
+  /** Card size: "small" (default; image or symbol in a 60%-width tile) or "large" (tile fills the card width). */
+  size?: "small" | "large";
+  /** Shown in the card tile in place of a thumbnail: text such as "</>", or "speech" for a speech-bubble icon. */
+  symbol?: string;
   slug?: string; // if present, routed through onCardClick (existing article modal)
   // Overrides the auto-derived (slugified-title) id this card uses for its
   // own deep link (e.g. "/understand-others/assumptions-to-break" instead
@@ -234,26 +238,68 @@ export interface DestinationCard {
 }
 
 export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
-  // {
-  //   title: "Throw It at the Wall",
-  //   x: 0.52, y: 0.6,
-  //   thumbnail: "/articles/affinity-clustering-wall-thumb.png",
-  //   description:
-  //     "I know I have many AI stuffs, but technology is NEVER the only solution when it comes to solving human problems. I am trying to solve the problem of ”what's on my mind“ by using 2 walls in my place. /n Wall 1 is the Affinity Clustering Wall, where I jot down things I observed/ do/ think and cluster them. Wall 2 is much less organized, I just stick whatever ideas I have so I won't lose them (e.g. What if my trash bag could resize itself based on how much trash I have）",
-  // },
+  {
+    title: "AI affiliation in eldercare",
+    subtitle: "AI-CARING",
+    x: 0.38, y: 0.3,
+    size: "large",
+    yAxisLabel: "N(human) > 2",
+    xAxisLabel: "DISCOMFORT LEVEL: 16%",
+    thumbnail: "/articles/conversation-trust-icon.svg",
+    slug: "designing-for-conversations-that-earn-trust",
+  },
+  {
+    title: "Reimagine the Chatbot",
+    subtitle: "Apple",
+    x: 0.2, y: 0.69,
+    yAxisLabel: "N(human) = 1",
+    xAxisLabel: "DISCOMFORT LEVEL: 14%",
+    size: "large",
+    thumbnail: "/articles/chatbot-thumb.png",
+    slug: "reimagining-the-chatbot",
+  },
   {
     title: "Cut to the Chase",
-    subtitle: "Rational v.s. Irrational Self",
-    x: 0.50, y: 0.65,
+    subtitle: "My AIOS",
+    x: 0.9, y: 0.59,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 78%",
-    thumbnail: "/articles/aios-thumb.png",
-    externalLink: "https://www.figma.com/deck/XrETQCua0LT0bqdg8POEw5/Untitled?node-id=1-103&t=hHlDkVSRk3YmBUV9-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
+    thumbnail: "/articles/cut-to-the-chase/mind-map-goals.png",
+    slug: "cut-to-the-chase",
+  },
+  {
+    title: "Don't Answer Me",
+    subtitle: "Claude Code Skill",
+    x: 0.78, y: 0.59,
+    comingSoon: true,
+    yAxisLabel: "N(human) = 1",
+    xAxisLabel: "DISCOMFORT LEVEL: 32%",
+    symbol: "</>",
+    description:
+      "Challenge: Every time I asked Claude Code to fix something, I'd get a working patch — but I wasn't actually learning anything. I was just collecting fixes.\n\nBoundary I broke: the default AI-coding contract is ask → fix → move on, no memory of it afterward. I rebuilt that into a real teaching loop instead — a \"teach me\" mode that explains the thinking process (not just the fix), logs each exchange to a persistent memory file, and a /reflect skill that quizzes me on past sessions later. The AI isn't just doing the work anymore; it's keeping score on what I've actually retained.\n\nImpact: understanding compounds instead of evaporating. Patches used to disappear the moment the terminal scrolled past them — now every \"teach me\" question becomes something I can get re-quizzed on days later, so the knowledge actually sticks instead of just the code.",
+  },
+  {
+    title: "How Robots Join the Conversation",
+    symbol: "speech",
+    subtitle: "Cornell · Human–Robot Interaction",
+    slug: "how-robots-join-the-conversation",
+    x: 0.56, y: 0.34,
+  },
+  {
+    title: "Call Out the Elephant",
+    subtitle: "Independent",
+    x: 0.6, y: 0.63,
+    size: "large",
+    yAxisLabel: "N(human) = 2",
+    xAxisLabel: "DISCOMFORT LEVEL: 90%",
+    thumbnail: "/articles/between-us-reveal-gap.jpg",
+    slug: "call-out-the-elephant-in-the-room",
   },
   {
     title: "Ask Harsh Questions",
-    subtitle: "Extra Deep Self-Reflection",
-    x: 0.72, y: 0.65,
+    subtitle: "Independent · Inquiry app",
+    x: 0.885, y: 0.78,
+    comingSoon: true,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 84%",
     // TODO: video — recording at ~/Desktop/Screen Recording 2026-11-12 at
@@ -263,28 +309,6 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
     // once the file's been moved somewhere reachable and processed.
     description:
       "I built this one (I call it Inquiry) because I kept noticing AI tools jump to conclusions about what I \"really mean\" way too fast — one message in, and it's already confidently handing my own motive back to me. So the whole thing is built around one rule: AI can help me dig into what actually matters to me, through my own writing, but I'M still the one who decides what that writing means. Not the AI.\n\nThe hard part: what I actually need almost never shows up as one clean sentence. It shows up in repeated words, specific moments, the choices I keep making, contradictions I don't notice, the times I quietly change my mind. Just asking \"what do you really want\" gets me an idealized answer back. Having AI announce my \"hidden motive\" shuts the investigation down too early. And normal chat makes it worse — my own thinking gets fragmented across a dozen back-and-forth messages, so I can never actually see how my understanding developed, or go back and revise something I said three messages ago.\n\nSo instead: it's a document, not a chat. I write wherever, revise whenever, connect ideas without following some rigid question list — AI only steps in when I actually ask it to review. Feedback shows up right next to whatever it's about (highlight a passage, get a question on that passage; general stuff shows up inline in the doc), so I can always trace exactly what my own words triggered.\n\nThe AI acts less like an oracle and more like a good qualitative interviewer. It notices patterns, connections, and tensions I've actually written — then asks about whichever one is most unresolved, instead of getting more \"confident\" about who I secretly am. And every earlier answer stays editable — changing one can reshape the rounds that came after it, because that's actually how understanding yourself works. The first answer was never supposed to be the final one.\n\nWhat's actually in it:\n– a big free-write space, no form fields\n– AI review only on-demand, never uninvited\n– visible commentary before every follow-up, so I know WHY it's asking\n– passage-specific + general questions, both living right in the doc\n– consistent multiple-choice / multi-select / free-text response formats\n– color coding so AI feedback, my active answers, and my regular writing never blur together\n– completed answers collapse into footnoted sentences (typed ones stay exactly as I wrote them)\n– footnotes + a Back button to reopen any past round\n– editable past answers that can regenerate later rounds, old version kept around\n– later rounds stay progressive — finished questions show up even while the rest is still generating\n\nEnd goal: a writing space where AI makes my own patterns easier to actually see — and every round leaves me with a better question to sit with, not a more confident answer about who I am.",
-  },
-  // Moved here from "Augment Capability" (MATRIX_ARTICLES, index.tsx) — same
-  // slug, so it still opens through the normal onCardClick -> CardModal
-  // path, just reachable from this tab now instead of that one.
-  {
-    title: "AI= messsenger/ mediator/ caregiver..?",
-    subtitle: "AI Caring Inst.",
-    x: 0.16, y: 0.30,
-    yAxisLabel: "N(human) > 2",
-    xAxisLabel: "DISCOMFORT LEVEL: 16%",
-    thumbnail: "/articles/conversation-trust-icon.svg",
-    slug: "designing-for-conversations-that-earn-trust",
-  },
-  {
-    title: "Don't answer me",
-    subtitle: "Claude Code Skill",
-    x: 0.32, y: 0.65,
-    yAxisLabel: "N(human) = 1",
-    xAxisLabel: "DISCOMFORT LEVEL: 32%",
-    thumbnail: "/articles/teach-me-skill.jpg",
-    description:
-      "Challenge: Every time I asked Claude Code to fix something, I'd get a working patch — but I wasn't actually learning anything. I was just collecting fixes.\n\nBoundary I broke: the default AI-coding contract is ask → fix → move on, no memory of it afterward. I rebuilt that into a real teaching loop instead — a \"teach me\" mode that explains the thinking process (not just the fix), logs each exchange to a persistent memory file, and a /reflect skill that quizzes me on past sessions later. The AI isn't just doing the work anymore; it's keeping score on what I've actually retained.\n\nImpact: understanding compounds instead of evaporating. Patches used to disappear the moment the terminal scrolled past them — now every \"teach me\" question becomes something I can get re-quizzed on days later, so the knowledge actually sticks instead of just the code.",
   },
 ];
 

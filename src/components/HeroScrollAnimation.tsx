@@ -212,7 +212,7 @@ export function HeroScrollAnimation() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-base text-foreground hover:underline md:text-lg"
           >
-            <span className="inline-block size-3 rounded-full bg-red-400" />
+            <span aria-hidden className="block shrink-0 grow-0 rounded-full bg-red-400" style={{ width: 12, height: 12, minWidth: 12 }} />
             {link.label}
           </a>
         ))}

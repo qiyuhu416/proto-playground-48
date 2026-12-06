@@ -12,13 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as LandingRouteImport } from './routes/_landing'
 import { Route as A2uiGenerativeRouteImport } from './routes/a2ui-generative'
+import { Route as CallOutTheElephantInTheRoomRouteImport } from './routes/call-out-the-elephant-in-the-room'
 import { Route as ClaudeCodeResearchRouteImport } from './routes/claude-code-research'
+import { Route as CutToTheChaseRouteImport } from './routes/cut-to-the-chase'
 import { Route as DesignAsAResearchToolRouteImport } from './routes/design-as-a-research-tool'
 import { Route as DesigningForConversationsThatEarnTrustRouteImport } from './routes/designing-for-conversations-that-earn-trust'
 import { Route as DesigningNextGenAiProductsRouteImport } from './routes/designing-next-gen-ai-products'
 import { Route as GoogleCloudRouteImport } from './routes/google-cloud'
 import { Route as HahaRouteImport } from './routes/haha'
 import { Route as HelloHumansRouteImport } from './routes/hello-humans'
+import { Route as HowRobotsJoinTheConversationRouteImport } from './routes/how-robots-join-the-conversation'
 import { Route as HumanAiResearchRouteImport } from './routes/human-ai-research'
 import { Route as ListenRouteImport } from './routes/listen'
 import { Route as MakingDesignFunRouteImport } from './routes/making-design-fun'
@@ -40,6 +43,7 @@ import { Route as LandingInspireOthersCardRouteImport } from './routes/_landing.
 import { Route as LandingUnderstandMyselfCardRouteImport } from './routes/_landing.understand-myself.$card'
 import { Route as LandingUnderstandOthersCardRouteImport } from './routes/_landing.understand-others.$card'
 import { Route as LandingUnderstandMyselfReflectionNotesListRouteImport } from './routes/_landing.understand-myself.reflection-notes.list'
+import { Route as LandingUnderstandMyselfReflectionNotesListNoteRouteImport } from './routes/_landing.understand-myself.reflection-notes.list.$note'
 
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
@@ -55,9 +59,20 @@ const A2uiGenerativeRoute = A2uiGenerativeRouteImport.update({
   path: '/a2ui-generative',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CallOutTheElephantInTheRoomRoute =
+  CallOutTheElephantInTheRoomRouteImport.update({
+    id: '/call-out-the-elephant-in-the-room',
+    path: '/call-out-the-elephant-in-the-room',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ClaudeCodeResearchRoute = ClaudeCodeResearchRouteImport.update({
   id: '/claude-code-research',
   path: '/claude-code-research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CutToTheChaseRoute = CutToTheChaseRouteImport.update({
+  id: '/cut-to-the-chase',
+  path: '/cut-to-the-chase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignAsAResearchToolRoute = DesignAsAResearchToolRouteImport.update({
@@ -92,6 +107,12 @@ const HelloHumansRoute = HelloHumansRouteImport.update({
   path: '/hello-humans',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowRobotsJoinTheConversationRoute =
+  HowRobotsJoinTheConversationRouteImport.update({
+    id: '/how-robots-join-the-conversation',
+    path: '/how-robots-join-the-conversation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HumanAiResearchRoute = HumanAiResearchRouteImport.update({
   id: '/human-ai-research',
   path: '/human-ai-research',
@@ -202,18 +223,27 @@ const LandingUnderstandMyselfReflectionNotesListRoute =
     path: '/reflection-notes/list',
     getParentRoute: () => LandingUnderstandMyselfRoute,
   } as any)
+const LandingUnderstandMyselfReflectionNotesListNoteRoute =
+  LandingUnderstandMyselfReflectionNotesListNoteRouteImport.update({
+    id: '/$note',
+    path: '/$note',
+    getParentRoute: () => LandingUnderstandMyselfReflectionNotesListRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/$slug': typeof SlugRoute
   '/': typeof LandingIndexRoute
   '/a2ui-generative': typeof A2uiGenerativeRoute
+  '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
+  '/cut-to-the-chase': typeof CutToTheChaseRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
+  '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
@@ -233,18 +263,22 @@ export interface FileRoutesByFullPath {
   '/inspire-others/$card': typeof LandingInspireOthersCardRoute
   '/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
   '/understand-others/$card': typeof LandingUnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
+  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
+  '/understand-myself/reflection-notes/list/$note': typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
 }
 export interface FileRoutesByTo {
   '/$slug': typeof SlugRoute
   '/a2ui-generative': typeof A2uiGenerativeRoute
+  '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
+  '/cut-to-the-chase': typeof CutToTheChaseRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
+  '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
@@ -265,20 +299,24 @@ export interface FileRoutesByTo {
   '/inspire-others/$card': typeof LandingInspireOthersCardRoute
   '/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
   '/understand-others/$card': typeof LandingUnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
+  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
+  '/understand-myself/reflection-notes/list/$note': typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/$slug': typeof SlugRoute
   '/_landing': typeof LandingRouteWithChildren
   '/a2ui-generative': typeof A2uiGenerativeRoute
+  '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
+  '/cut-to-the-chase': typeof CutToTheChaseRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
+  '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
@@ -299,7 +337,8 @@ export interface FileRoutesById {
   '/_landing/inspire-others/$card': typeof LandingInspireOthersCardRoute
   '/_landing/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
   '/_landing/understand-others/$card': typeof LandingUnderstandOthersCardRoute
-  '/_landing/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
+  '/_landing/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
+  '/_landing/understand-myself/reflection-notes/list/$note': typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -307,13 +346,16 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/'
     | '/a2ui-generative'
+    | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
+    | '/cut-to-the-chase'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
+    | '/how-robots-join-the-conversation'
     | '/human-ai-research'
     | '/listen'
     | '/making-design-fun'
@@ -334,17 +376,21 @@ export interface FileRouteTypes {
     | '/understand-myself/$card'
     | '/understand-others/$card'
     | '/understand-myself/reflection-notes/list'
+    | '/understand-myself/reflection-notes/list/$note'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$slug'
     | '/a2ui-generative'
+    | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
+    | '/cut-to-the-chase'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
+    | '/how-robots-join-the-conversation'
     | '/human-ai-research'
     | '/listen'
     | '/making-design-fun'
@@ -366,18 +412,22 @@ export interface FileRouteTypes {
     | '/understand-myself/$card'
     | '/understand-others/$card'
     | '/understand-myself/reflection-notes/list'
+    | '/understand-myself/reflection-notes/list/$note'
   id:
     | '__root__'
     | '/$slug'
     | '/_landing'
     | '/a2ui-generative'
+    | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
+    | '/cut-to-the-chase'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
+    | '/how-robots-join-the-conversation'
     | '/human-ai-research'
     | '/listen'
     | '/making-design-fun'
@@ -399,19 +449,23 @@ export interface FileRouteTypes {
     | '/_landing/understand-myself/$card'
     | '/_landing/understand-others/$card'
     | '/_landing/understand-myself/reflection-notes/list'
+    | '/_landing/understand-myself/reflection-notes/list/$note'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   SlugRoute: typeof SlugRoute
   LandingRoute: typeof LandingRouteWithChildren
   A2uiGenerativeRoute: typeof A2uiGenerativeRoute
+  CallOutTheElephantInTheRoomRoute: typeof CallOutTheElephantInTheRoomRoute
   ClaudeCodeResearchRoute: typeof ClaudeCodeResearchRoute
+  CutToTheChaseRoute: typeof CutToTheChaseRoute
   DesignAsAResearchToolRoute: typeof DesignAsAResearchToolRoute
   DesigningForConversationsThatEarnTrustRoute: typeof DesigningForConversationsThatEarnTrustRoute
   DesigningNextGenAiProductsRoute: typeof DesigningNextGenAiProductsRoute
   GoogleCloudRoute: typeof GoogleCloudRoute
   HahaRoute: typeof HahaRoute
   HelloHumansRoute: typeof HelloHumansRoute
+  HowRobotsJoinTheConversationRoute: typeof HowRobotsJoinTheConversationRoute
   HumanAiResearchRoute: typeof HumanAiResearchRoute
   ListenRoute: typeof ListenRoute
   MakingDesignFunRoute: typeof MakingDesignFunRoute
@@ -447,11 +501,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof A2uiGenerativeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/call-out-the-elephant-in-the-room': {
+      id: '/call-out-the-elephant-in-the-room'
+      path: '/call-out-the-elephant-in-the-room'
+      fullPath: '/call-out-the-elephant-in-the-room'
+      preLoaderRoute: typeof CallOutTheElephantInTheRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/claude-code-research': {
       id: '/claude-code-research'
       path: '/claude-code-research'
       fullPath: '/claude-code-research'
       preLoaderRoute: typeof ClaudeCodeResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cut-to-the-chase': {
+      id: '/cut-to-the-chase'
+      path: '/cut-to-the-chase'
+      fullPath: '/cut-to-the-chase'
+      preLoaderRoute: typeof CutToTheChaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design-as-a-research-tool': {
@@ -494,6 +562,13 @@ declare module '@tanstack/react-router' {
       path: '/hello-humans'
       fullPath: '/hello-humans'
       preLoaderRoute: typeof HelloHumansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-robots-join-the-conversation': {
+      id: '/how-robots-join-the-conversation'
+      path: '/how-robots-join-the-conversation'
+      fullPath: '/how-robots-join-the-conversation'
+      preLoaderRoute: typeof HowRobotsJoinTheConversationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/human-ai-research': {
@@ -643,6 +718,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingUnderstandMyselfReflectionNotesListRouteImport
       parentRoute: typeof LandingUnderstandMyselfRoute
     }
+    '/_landing/understand-myself/reflection-notes/list/$note': {
+      id: '/_landing/understand-myself/reflection-notes/list/$note'
+      path: '/$note'
+      fullPath: '/understand-myself/reflection-notes/list/$note'
+      preLoaderRoute: typeof LandingUnderstandMyselfReflectionNotesListNoteRouteImport
+      parentRoute: typeof LandingUnderstandMyselfReflectionNotesListRoute
+    }
   }
 }
 
@@ -668,16 +750,31 @@ const LandingInspireOthersRouteChildren: LandingInspireOthersRouteChildren = {
 const LandingInspireOthersRouteWithChildren =
   LandingInspireOthersRoute._addFileChildren(LandingInspireOthersRouteChildren)
 
+interface LandingUnderstandMyselfReflectionNotesListRouteChildren {
+  LandingUnderstandMyselfReflectionNotesListNoteRoute: typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
+}
+
+const LandingUnderstandMyselfReflectionNotesListRouteChildren: LandingUnderstandMyselfReflectionNotesListRouteChildren =
+  {
+    LandingUnderstandMyselfReflectionNotesListNoteRoute:
+      LandingUnderstandMyselfReflectionNotesListNoteRoute,
+  }
+
+const LandingUnderstandMyselfReflectionNotesListRouteWithChildren =
+  LandingUnderstandMyselfReflectionNotesListRoute._addFileChildren(
+    LandingUnderstandMyselfReflectionNotesListRouteChildren,
+  )
+
 interface LandingUnderstandMyselfRouteChildren {
   LandingUnderstandMyselfCardRoute: typeof LandingUnderstandMyselfCardRoute
-  LandingUnderstandMyselfReflectionNotesListRoute: typeof LandingUnderstandMyselfReflectionNotesListRoute
+  LandingUnderstandMyselfReflectionNotesListRoute: typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
 }
 
 const LandingUnderstandMyselfRouteChildren: LandingUnderstandMyselfRouteChildren =
   {
     LandingUnderstandMyselfCardRoute: LandingUnderstandMyselfCardRoute,
     LandingUnderstandMyselfReflectionNotesListRoute:
-      LandingUnderstandMyselfReflectionNotesListRoute,
+      LandingUnderstandMyselfReflectionNotesListRouteWithChildren,
   }
 
 const LandingUnderstandMyselfRouteWithChildren =
@@ -724,7 +821,9 @@ const rootRouteChildren: RootRouteChildren = {
   SlugRoute: SlugRoute,
   LandingRoute: LandingRouteWithChildren,
   A2uiGenerativeRoute: A2uiGenerativeRoute,
+  CallOutTheElephantInTheRoomRoute: CallOutTheElephantInTheRoomRoute,
   ClaudeCodeResearchRoute: ClaudeCodeResearchRoute,
+  CutToTheChaseRoute: CutToTheChaseRoute,
   DesignAsAResearchToolRoute: DesignAsAResearchToolRoute,
   DesigningForConversationsThatEarnTrustRoute:
     DesigningForConversationsThatEarnTrustRoute,
@@ -732,6 +831,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoogleCloudRoute: GoogleCloudRoute,
   HahaRoute: HahaRoute,
   HelloHumansRoute: HelloHumansRoute,
+  HowRobotsJoinTheConversationRoute: HowRobotsJoinTheConversationRoute,
   HumanAiResearchRoute: HumanAiResearchRoute,
   ListenRoute: ListenRoute,
   MakingDesignFunRoute: MakingDesignFunRoute,

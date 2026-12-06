@@ -23,14 +23,12 @@ import {
   StakeholderMap,
   StatRow,
   QuestionEvolution,
-  RelationshipFlow,
   AffiliationGoals,
   TrustKinds,
   ParticipantsTable,
   DecisionTable,
   SayVsDo,
   RecallVsContext,
-  StudyStructure,
   InterviewProtocol,
   AffinityFlow,
   TreeVsContext,
@@ -88,55 +86,13 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
+        question={{ label: "Research question", text: "How do affiliation behaviors impact users' trust, satisfaction, and willingness to use the bot?" }}
         title={ARTICLE_META["designing-for-conversations-that-earn-trust"].title}
         meta="Bot for Multi-Stakeholder Eldercare"
         heroContent={<StakeholderMap bare />}
       />
 
       <ArticleContent>
-        {/* 01 · Research problem — title, content and image as one block */}
-        <ArticleHeading2 id={sectionId("Human-human-human-AI interaction")}>
-          Human-human-human-AI interaction
-        </ArticleHeading2>
-        <p>
-          An older adult might not want to tell their caregiver everything, while that same
-          information could be important to their care.
-        </p>
-        <p>
-          If a bot enters this dynamic—and potentially knows information from all sides—
-          <HighlightedText>who should it be affiliated with?</HighlightedText> And should that
-          affiliation change as the older adult's health condition changes?
-        </p>
-        <p>
-          If the bot is a messenger, we might expect it to follow instructions. But if the bot is a
-          consultant, we might expect it to exercise more judgment. Before designing how AI should
-          talk, maybe we need to figure out what relationship we want it to have with humans.
-        </p>
-        <ZoomImage
-          src={A + "fall-p04-bot-roles.png"}
-          alt="Bot roles: different affiliation goals and levels of autonomy"
-          caption="Different affiliation goals and levels of autonomy."
-          imageClassName="max-w-[60%]"
-        />
-        <div className="mb-block">
-          <Eyebrow as="p" className="mb-tight">
-            Research question
-          </Eyebrow>
-          <ArticleLead>
-            How do affiliation behaviors impact users' trust, satisfaction, and willingness to use
-            the bot?
-          </ArticleLead>
-        </div>
-
-        {/* TODO: verify the interview count before featuring it. This page said 15+ here but "10+" in the field-research accordion.
-        <StatRow
-          stats={[
-            { n: "8", label: "Month" },
-            { n: "10+", label: "Storyboards" },
-            { n: "15+", label: "Older adults interviewed" },
-          ]}
-        />
-        */}
 
         {/* 02 · Context */}
         <ContextBox
@@ -165,6 +121,41 @@ function ArticleComponent() {
             </>
           }
         />
+        {/* 01 · Research problem — title, content and image as one block */}
+        <ArticleHeading2 id={sectionId("Human-human-human-AI interaction")}>
+          Human-human-human-AI interaction
+        </ArticleHeading2>
+        <p>
+          An older adult might not want to tell their caregiver everything, while that same
+          information could be important to their care.
+        </p>
+        <p>
+          If a bot enters this dynamic—and potentially knows information from all sides—
+          <HighlightedText>who should it be affiliated with?</HighlightedText> And should that
+          affiliation change as the older adult's health condition changes?
+        </p>
+        <p>
+          If the bot is a messenger, we might expect it to follow instructions. But if the bot is a
+          consultant, we might expect it to exercise more judgment. Before designing how AI should
+          talk, maybe we need to figure out what relationship we want it to have with humans.
+        </p>
+        <ZoomImage
+          src={A + "fall-p04-bot-roles.png"}
+          alt="Bot roles: different affiliation goals and levels of autonomy"
+          caption="Different affiliation goals and levels of autonomy."
+          imageClassName="max-w-[60%]"
+        />
+
+        {/* TODO: verify the interview count before featuring it. This page said 15+ here but "10+" in the field-research accordion.
+        <StatRow
+          stats={[
+            { n: "8", label: "Month" },
+            { n: "10+", label: "Storyboards" },
+            { n: "15+", label: "Older adults interviewed" },
+          ]}
+        />
+        */}
+
         {/* 03 · Research outcomes */}
         <ArticleHeading2 id={sectionId("Research Outcomes")}>Individual Outcomes</ArticleHeading2>
         <Carousel
@@ -455,7 +446,6 @@ function ArticleComponent() {
                     adults and their children change across ages and marital statuses. Sometimes
                     understanding one type of human relationship helps us design another.
                   </Body>
-                  <RelationshipFlow />
                   <p className="m-0 text-xs text-muted-foreground">
                     See the authority shift map in Research Outcomes above.
                   </p>
@@ -597,7 +587,11 @@ function ArticleComponent() {
                     , I proposed using storyboards to move the conversation away from “What should
                     the chatbot screen look like?” toward “What role should the bot play here?”
                   </Body>
-                  <StudyStructure />
+                  <ZoomImage
+                    src={A + "spring-p09-proposed-trust-study.png"}
+                    alt="My diagram of the proposed trust study: trust measured at four points, before and after the bot's affiliation changes"
+                    caption="My diagram of the proposed study: trust is measured (T1–T4) before and after the bot's affiliation changes, and the difference is the impact of the change."
+                  />
                 </>
               ),
             },

@@ -89,7 +89,7 @@ function ProactiveDemo() {
       {/* Left: controls */}
       <div className="shrink-0 w-44 flex flex-col gap-4">
         <div>
-          <Eyebrow as="p" size="2xs" className="text-neutral-400 mb-2">Trigger type</Eyebrow>
+          <Eyebrow as="p" className="text-neutral-400 mb-2">Trigger type</Eyebrow>
           <div className="flex flex-col gap-1">
             {(["behavioral", "idle", "contextual"] as TriggerType[]).map((t) => (
               <button
@@ -107,7 +107,7 @@ function ProactiveDemo() {
         </div>
 
         <div>
-          <Eyebrow as="p" size="2xs" className="text-neutral-400 mb-2">{cfg.paramLabel}</Eyebrow>
+          <Eyebrow as="p" className="text-neutral-400 mb-2">{cfg.paramLabel}</Eyebrow>
           <div className="flex flex-col gap-1">
             {cfg.paramOptions.map((opt, i) => (
               <button
@@ -124,7 +124,7 @@ function ProactiveDemo() {
         </div>
 
         <div>
-          <Eyebrow as="p" size="2xs" className="text-neutral-400 mb-2">Simulate</Eyebrow>
+          <Eyebrow as="p" className="text-neutral-400 mb-2">Simulate</Eyebrow>
           <div className="flex flex-col gap-1">
             {([["hidden", "Page loads"], ["bubble", "Trigger fires"], ["open", "Chat opens"]] as [ChatState, string][]).map(([s, label]) => (
               <button

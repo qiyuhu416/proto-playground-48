@@ -67,7 +67,7 @@ export function SiteNav({ active, theme = "light", headerProps }: SiteNavProps) 
         <div className="flex-1 flex justify-end">
           <Link
             to="/"
-            className={`hidden md:block text-sm font-medium ${dark ? "text-white" : "text-foreground"}`}
+            className={`hidden md:block text-sm font-semibold ${dark ? "text-white" : "text-foreground"}`}
           >
             Qiyu
           </Link>

@@ -23,6 +23,7 @@ function CaseStudyComponent() {
   return (
     <ArticleLayout cover>
         <ArticleHeader
+          question={{ text: "Why were drivers ignoring a service built to help them, and what would actually change their behavior?" }}
           title={ARTICLE_META["design-as-a-research-tool"].title}
           meta="Case Study"
           heroImage="/articles/design-research-hero.jpg"
@@ -30,6 +31,7 @@ function CaseStudyComponent() {
         />
 
         <ArticleContent>
+
 
           <ContextBox
             summary={

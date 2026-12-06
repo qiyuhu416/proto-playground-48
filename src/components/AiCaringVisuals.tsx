@@ -210,7 +210,7 @@ export const StakeholderMap = ({ bare = false }: { bare?: boolean }) => {
             style={{ left: `${n.x}%`, top: `${n.y}%` }}
           >
             <Box className="shadow-sm">
-              <span className="block font-medium">{n.label}</span>
+              <span className="block font-semibold">{n.label}</span>
               <span className="block text-xs text-muted-foreground">{n.sub}</span>
             </Box>
           </div>
@@ -357,8 +357,8 @@ export const ParticipantsTable = () => (
     <table className="w-full border-collapse text-left text-sm">
       <thead>
         <tr className="bg-muted/50">
-          <th className="px-4 py-3 font-medium">Potential participants</th>
-          <th className="px-4 py-3 font-medium text-muted-foreground">Perspective</th>
+          <th className="px-4 py-3 font-semibold">Potential participants</th>
+          <th className="px-4 py-3 font-semibold text-muted-foreground">Perspective</th>
         </tr>
       </thead>
       <tbody>
@@ -395,11 +395,11 @@ export const DecisionTable = () => (
         <thead>
           <tr className="bg-muted/50">
             {["Elder preference", "Health status", "Distance"].map((h) => (
-              <th key={h} className="border-b-2 border-primary px-4 py-3 font-medium">
+              <th key={h} className="border-b-2 border-primary px-4 py-3 font-semibold">
                 {h}
               </th>
             ))}
-            <th className="px-4 py-3 font-medium text-muted-foreground">Bot response</th>
+            <th className="px-4 py-3 font-semibold text-muted-foreground">Bot response</th>
           </tr>
         </thead>
         <tbody>
@@ -549,7 +549,7 @@ export const AffinityFlow = () => (
     >
       <div className="text-center">
         <Scatter />
-        <p className="m-0 mt-2 text-sm font-medium">Individual observations</p>
+        <p className="m-0 mt-2 text-sm font-semibold">Individual observations</p>
       </div>
       <Arrow />
       <div className="text-center">
@@ -558,14 +558,14 @@ export const AffinityFlow = () => (
           <Cluster colorIdx={1} n={3} />
           <Cluster colorIdx={2} n={4} />
         </div>
-        <p className="m-0 mt-2 text-sm font-medium">Affinity clusters</p>
+        <p className="m-0 mt-2 text-sm font-semibold">Affinity clusters</p>
       </div>
       <Arrow />
       <div className="text-center">
         <div className="rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
           Mai Lee · me · co-author
         </div>
-        <p className="m-0 mt-2 text-sm font-medium">Collaborative interpretation</p>
+        <p className="m-0 mt-2 text-sm font-semibold">Collaborative interpretation</p>
       </div>
     </Panel>
     <Illustrative>Illustrative sticky notes — not actual research data.</Illustrative>
@@ -673,8 +673,8 @@ export const Highlights = ({ rows }: { rows: { highlight: string; evidence: stri
     <table className="w-full border-collapse text-left text-base">
       <thead>
         <tr className="bg-muted/50">
-          <th className="px-4 py-3 text-sm font-medium text-muted-foreground">Highlight</th>
-          <th className="px-4 py-3 text-sm font-medium text-muted-foreground">My contribution & learning</th>
+          <th className="px-4 py-3 text-sm font-semibold text-muted-foreground">Highlight</th>
+          <th className="px-4 py-3 text-sm font-semibold text-muted-foreground">My contribution & learning</th>
         </tr>
       </thead>
       <tbody>

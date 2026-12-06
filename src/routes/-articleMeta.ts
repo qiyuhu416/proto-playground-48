@@ -23,6 +23,18 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     thumbnailSize: "medium",
     sections: ["Designing the relationship", "Designing the feeling", "Where to NOT use AI", "Three core lessons"],
   },
+  "cut-to-the-chase": {
+    title: "Cut to the Chase",
+    sections: ["Why am I here, doing what I am doing?", "Five commands", "How it works", "What should the AI do, and what stays mine?", "Things I'm still thinking about"],
+  },
+  "call-out-the-elephant-in-the-room": {
+    title: "Call Out the Elephant in the Room",
+    sections: ["What are we both quietly assuming?", "How it works", "Challenges & Solutions", "Things I'm still thinking about"],
+  },
+  "how-robots-join-the-conversation": {
+    title: "How Robots Join the Conversation",
+    sections: ["Individual Outcomes", "Challenges & Solutions", "Things I'm still thinking about"],
+  },
   "reimagining-the-chatbot": {
     title: "A Collection of Reimagining the Chatbot",
     thumbnail: "/articles/chatbot-thumb.png",

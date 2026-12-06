@@ -5,6 +5,7 @@ import { QuadrantDestinationView } from "@/components/QuadrantDestinationView";
 import { LinkedInBadge, OVERVIEW_TEXT, MATRIX_TEXT, SELF_UNDERSTANDING_TEXT, HHI_TEXT, HELP_OTHERS_TEXT, REFLECTION_TEXT } from "@/components/LinkedInBadge";
 import { CursorCrosshairMarks } from "@/components/CursorCrosshair";
 import { CardModal } from "@/components/CardModal";
+import { REFLECTIONS, reflectionSlug, reflectionToCard } from "@/data/reflections";
 import { CursorPill } from "@/components/system";
 import {
   BRACKET,
@@ -234,10 +235,27 @@ function Dot({ style }: { style?: CSSProperties }) {
 // `activeCards` render below and the deep-link resolver (initial-jump
 // effect), so a card id found in a URL is guaranteed to be one a user could
 // actually click to on-screen, not a second, divergent copy of the logic.
+// Articles shown at the larger "large" card size on the Augment Human Capability tab.
+const HIGHLIGHT_ARTICLE_SLUGS = ["google-cloud", "physical-ai"];
+
 function cardsForQuadrantTab(quadrant: QuadrantId, tab: "others" | "self", workArticles: MatrixArticle[]): DestinationCard[] {
   if (quadrant === "work") {
     return tab === "others"
-      ? workArticles.map((a) => ({ title: a.title, subtitle: a.company, x: a.x, y: 1 - a.y, thumbnail: a.thumbnail, slug: a.slug, yAxisLabel: a.pillarTheme, xAxisLabel: a.workType?.toUpperCase() }))
+      ? [
+          ...workArticles.map((a): DestinationCard => ({
+            title: a.title,
+            subtitle: a.company,
+            x: a.x,
+            // Keep big cards clear of the tab pill at the top of the page.
+            y: HIGHLIGHT_ARTICLE_SLUGS.includes(a.slug) ? Math.max(1 - a.y, 0.4) : 1 - a.y,
+            thumbnail: a.thumbnail,
+            slug: a.slug,
+            yAxisLabel: a.pillarTheme,
+            xAxisLabel: a.workType?.toUpperCase(),
+            size: HIGHLIGHT_ARTICLE_SLUGS.includes(a.slug) ? "large" : undefined,
+          })),
+          { title: "Play to Transform", subtitle: "CMU", x: 0.55, y: 0.74, comingSoon: true },
+        ]
       : SELF_UNDERSTANDING_CARDS;
   }
   if (quadrant === "hhi") return HHI_CARDS;
@@ -264,7 +282,7 @@ export function QuadrantSection({
   const containerRef = useRef<HTMLDivElement>(null);
   const clickSettleTimerRef = useRef<number | null>(null);
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
-  const [workTab, setWorkTab] = useState<"others" | "self">("others");
+  const [workTab, setWorkTab] = useState<"others" | "self">("self");
   // Lifted up here (not local to QuadrantDestinationView) for the same
   // reason workTab is — this component needs to know which sub-tab is
   // active to hide the vertical bracket line while List is open (see the
@@ -458,14 +476,18 @@ export function QuadrantSection({
     let path = "/";
     if (stop !== "center" && stop !== "overview") {
       path = `/${QUADRANT_SLUGS[stop]}`;
-      if (stop === "reflection") path += `/reflection-notes${opts.reflectionList ? "/list" : ""}`;
+      if (stop === "reflection") {
+        path += `/reflection-notes${opts.reflectionList ? "/list" : ""}`;
+        // An open note adds its own id: ".../reflection-notes/list/<note-slug>"
+        if (opts.card && opts.reflectionList) path += `/${cardLinkId(opts.card)}`;
+      }
       else if (opts.card) path += `/${cardLinkId(opts.card)}`;
     }
     if (window.location.pathname !== path) navigate({ to: path as "/", replace: true, resetScroll: false });
   };
 
   // Opening a card adds its id to the path ("/grow-myself/cut-to-the-chase");
-  // closing it takes it off again. Reflection notes aren't individually linkable.
+  // closing it takes it off again. A reflection note adds its own id after "/list".
   const openDescriptionCard = (card: DestinationCard) => {
     setDescriptionCard(card);
     syncUrl(heldStop, { card, reflectionList: reflectionTab === "list" });
@@ -552,7 +574,7 @@ export function QuadrantSection({
   useEffect(() => {
     if (initialJumpDone.current || W === 0 || H === 0) return;
     initialJumpDone.current = true;
-    const [rawSlug, rawCard, rawSub] = window.location.pathname.replace(/^\/+/, "").split("/").filter(Boolean);
+    const [rawSlug, rawCard, rawSub, rawNote] = window.location.pathname.replace(/^\/+/, "").split("/").filter(Boolean);
     // "understand-myself" has 2 cards — "Qiyu as Human" and "Reflection
     // Notes" — and Reflection Notes itself has 2 tabs (Journal/book, List;
     // ".../reflection-notes/list" reaches List, bare ".../reflection-notes"
@@ -584,14 +606,14 @@ export function QuadrantSection({
     // Only "work" has 2 tabs with different card sets — find which one (if
     // either) actually contains the requested card before deciding the tab,
     // instead of assuming "others" and missing anything from "self".
-    let tab: "others" | "self" | undefined = target === "work" ? "others" : undefined;
+    let tab: "others" | "self" | undefined = target === "work" ? "self" : undefined;
     let matchedCard: DestinationCard | undefined;
     if (cardSlug) {
       if (target === "work") {
-        matchedCard = cardsForQuadrantTab("work", "others", workArticles).find((c) => cardLinkId(c) === cardSlug);
+        matchedCard = cardsForQuadrantTab("work", "self", workArticles).find((c) => cardLinkId(c) === cardSlug);
         if (!matchedCard) {
-          matchedCard = cardsForQuadrantTab("work", "self", workArticles).find((c) => cardLinkId(c) === cardSlug);
-          if (matchedCard) tab = "self";
+          matchedCard = cardsForQuadrantTab("work", "others", workArticles).find((c) => cardLinkId(c) === cardSlug);
+          if (matchedCard) tab = "others";
         }
       } else {
         matchedCard = cardsForQuadrantTab(target, "others", workArticles).find((c) => cardLinkId(c) === cardSlug);
@@ -606,7 +628,14 @@ export function QuadrantSection({
     if (target === "reflection" && reflectionNotesTab === "list") {
       setReflectionTab("list");
     }
-    if (matchedCard?.externalLink && !matchedCard.description) {
+    // ".../reflection-notes/list/<note-slug>" also opens that one note's modal.
+    const matchedNote =
+      target === "reflection" && reflectionNotesTab === "list" && rawNote
+        ? REFLECTIONS.find((n) => reflectionSlug(n) === rawNote)
+        : undefined;
+    if (matchedNote) {
+      setDescriptionCard(reflectionToCard(matchedNote));
+    } else if (matchedCard?.externalLink && !matchedCard.description) {
       window.location.replace(matchedCard.externalLink);
     } else if (matchedCard?.slug) {
       onCardClick(matchedCard.slug);
@@ -871,7 +900,7 @@ export function QuadrantSection({
     onClick?: () => void;
     externalLink?: string;
   }[] = [
-    { title: "Work", x: 0.57, y: 0.17, onClick: () => jumpTo("work", "others"), thumbnail: "/articles/work-icon.jpg", badgeText: MATRIX_TEXT },
+    { title: "Work", x: 0.57, y: 0.17, onClick: () => jumpTo("work", "self"), thumbnail: "/articles/work-icon.jpg", badgeText: MATRIX_TEXT },
     { title: "Tech for Self-understanding", x: 0.77, y: 0.23, onClick: () => jumpTo("work", "self"), thumbnail: "/articles/self-understanding-icon.jpg", badgeText: SELF_UNDERSTANDING_TEXT },
     { title: "Human-Human Interaction Prototypes", x: 0.28, y: 0.68, onClick: () => jumpTo("hhi"), thumbnail: "/articles/hhi-icon.jpg", badgeText: HHI_TEXT },
     { title: "Life as UX Design", x: 0.68, y: 0.65, onClick: () => jumpTo("help-others"), thumbnail: "/articles/help-others-icon.jpg", badgeText: HELP_OTHERS_TEXT },
@@ -1010,7 +1039,7 @@ export function QuadrantSection({
             const y = e.clientY - rect.top;
             const quadrant: MatrixQuadrant = y < H / 2 ? (x < W / 2 ? "top-left" : "top-right") : x < W / 2 ? "bottom-left" : "bottom-right";
             if (quadrant === "top-left") jumpTo("reflection");
-            else if (quadrant === "top-right") jumpTo("work", "others");
+            else if (quadrant === "top-right") jumpTo("work", "self");
             else if (quadrant === "bottom-left") jumpTo("hhi");
             else jumpTo("help-others");
           }}

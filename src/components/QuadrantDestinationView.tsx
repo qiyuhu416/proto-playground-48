@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   AXIS_LABELS,
@@ -206,16 +207,16 @@ export function QuadrantDestinationView({
         // however that shared value changes.
         <div className="absolute flex items-center rounded-full bg-muted p-1 text-sm" style={{ top: BADGE_POSITION.top, left: "50%", transform: "translate(-50%, -50%)" }}>
           <button
+            onClick={() => setWorkTab("self")}
+            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "self" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
+          >
+            Question Human Rules
+          </button>
+          <button
             onClick={() => setWorkTab("others")}
             className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "others" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
           >
             Augment Human Capability
-          </button>
-          <button
-            onClick={() => setWorkTab("self")}
-            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "self" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
-          >
-            Break Human Rules
           </button>
         </div>
       )}
@@ -289,7 +290,7 @@ export function QuadrantDestinationView({
             ))}
           </LayeredStack>
           <span
-            className="absolute text-2xs font-semibold uppercase tracking-[0.15em] text-neutral-400 pointer-events-none"
+            className="absolute text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400 pointer-events-none"
             style={{
               left: `${FUN_PILE_CENTER.x * 100}%`,
               top: `calc(${FUN_PILE_CENTER.y * 100}% + ${FUN_TILE_SIZE} / 2 + 16px)`,
@@ -307,7 +308,7 @@ export function QuadrantDestinationView({
           currently is" on that axis rather than a fixed caption. */}
       {!isReflection && vSubLabel && (
         <span
-          className={`absolute text-2xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverY ? "text-destructive" : "text-neutral-400"}`}
+          className={`absolute text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverY ? "text-destructive" : "text-neutral-400"}`}
           style={{ left: vSubX, top: cursorPos.y, writingMode: "vertical-rl", transform: "translate(-50%, -50%) rotate(180deg)" }}
         >
           {vSubLabel}
@@ -315,7 +316,7 @@ export function QuadrantDestinationView({
       )}
       {!isReflection && hSubLabel && (
         <span
-          className={`absolute text-2xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverX ? "text-destructive" : "text-neutral-400"}`}
+          className={`absolute text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverX ? "text-destructive" : "text-neutral-400"}`}
           style={{ left: cursorPos.x, top: hSubY, transform: "translate(-50%, -50%)" }}
         >
           {hSubLabel}
@@ -353,7 +354,7 @@ function SpinningQuoteTile({ text }: { text: string }) {
           {chars.map((char, i) => (
             <span
               key={i}
-              className="absolute inset-1.5 select-none text-center text-2xs text-white"
+              className="absolute inset-1.5 select-none text-center text-xs text-white"
               style={{ transform: `rotate(${(360 / chars.length) * i}deg)`, transformOrigin: "50% 50%" }}
             >
               {char === " " ? " " : char}
@@ -455,9 +456,13 @@ function DestinationCards({
                     <span className="text-white text-xs italic leading-snug text-center">“{card.quote}”</span>
                   </span>
                 ) : (
-                  <span className="relative w-full aspect-square rounded-3xl bg-muted transition-shadow hover:shadow-md flex items-center justify-center p-[10%] overflow-hidden">
-                    {card.thumbnail && (
-                      <img src={card.thumbnail} alt={card.title} className="w-full h-full object-cover" />
+                  <span className={`relative aspect-square rounded-3xl bg-muted transition-shadow hover:shadow-md flex items-center justify-center p-[10%] overflow-hidden ${card.size === "large" ? "w-full" : "w-3/5"}`}>
+                    {card.symbol ? (
+                      <span aria-hidden className="font-mono text-2xl font-medium tracking-tight text-foreground">
+                        {card.symbol === "speech" ? <MessageCircle className="h-7 w-7" strokeWidth={1.75} /> : card.symbol}
+                      </span>
+                    ) : (
+                      card.thumbnail && <img src={card.thumbnail} alt={card.title} className="w-full h-full object-cover" />
                     )}
                     {/* With a thumbnail, it shows normally at rest — "Coming
                         soon" only reveals on hover, as an overlay (plain CSS
@@ -469,8 +474,8 @@ function DestinationCards({
                         always visible instead of hidden until hover. */}
                     {card.comingSoon && (
                       <span
-                        className={`absolute inset-0 flex items-center justify-center bg-muted/90 text-2xs uppercase tracking-widest text-neutral-400 transition-opacity ${
-                          card.thumbnail ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+                        className={`absolute inset-0 flex items-center justify-center bg-muted/90 text-xs uppercase tracking-widest text-neutral-400 transition-opacity ${
+                          card.thumbnail || card.symbol ? "opacity-0 group-hover:opacity-100" : "opacity-100"
                         }`}
                       >
                         Coming soon
@@ -479,12 +484,12 @@ function DestinationCards({
                   </span>
                 )}
                 <span>
-                  <span className="block text-sm font-semibold text-foreground">{card.title}</span>
-                  {card.subtitle && <span className="block text-neutral-500 text-xs mt-0.5">{card.subtitle}</span>}
+                  <span className={`block font-semibold text-foreground ${card.size === "large" ? "text-base leading-6" : "text-sm"}`}>{card.title}</span>
+                  {card.subtitle && <span className={`block text-neutral-500 mt-0.5 ${card.size === "large" ? "text-sm" : "text-xs"}`}>{card.subtitle}</span>}
                 </span>
               </>
             );
-            const sharedClassName = `group bg-transparent border-0 text-left flex flex-col items-start gap-3 w-[clamp(128px,10vw,168px)] ${
+            const sharedClassName = `group bg-transparent border-0 text-left flex flex-col items-start gap-3 ${card.size === "large" ? "w-[clamp(184px,14.5vw,232px)]" : "w-[clamp(128px,10vw,168px)]"} ${
               card.comingSoon ? "cursor-default" : "cursor-pointer"
             }`;
             // A real `<a target="_blank">` for genuinely external links —

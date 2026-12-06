@@ -23,6 +23,7 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
+          question={{ text: "Where is the right point for AI to step into the hospital-to-lab experience, so errors go down without forcing the technology in?" }}
           title={ARTICLE_META["physical-ai"].title}
           meta="Understanding Behavioral Intent"
           heroImage="/articles/physical-ai-thumb.png"
@@ -30,6 +31,7 @@ function ArticleComponent() {
         />
 
         <ArticleContent>
+
 
           <ContextBox
             summary={
