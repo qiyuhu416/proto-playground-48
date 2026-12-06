@@ -23,6 +23,10 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     thumbnailSize: "medium",
     sections: ["Designing the relationship", "Designing the feeling", "Where to NOT use AI", "Three core lessons"],
   },
+  "how-robots-join-the-conversation": {
+    title: "How Robots Join the Conversation",
+    sections: ["What makes an agent's contribution make sense in the moment?", "Individual Outcomes", "Challenges & Solutions", "Things I'm still thinking about"],
+  },
   "reimagining-the-chatbot": {
     title: "A Collection of Reimagining the Chatbot",
     thumbnail: "/articles/chatbot-thumb.png",

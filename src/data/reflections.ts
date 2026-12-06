@@ -1,3 +1,5 @@
+import type { DestinationCard } from "@/data/quadrantCards";
+
 export interface Reflection {
   title: string;
   content: string;
@@ -234,3 +236,27 @@ export const FRAMEWORKS: Framework[] = [
     description: "What are all the stakeholders, what do they do, and how are their actions related to each other. Layer by layer, step by step. Great for service design.",
   },
 ];
+
+// Each note's own shareable id, derived from its title (unique across all notes):
+// "/understand-myself/reflection-notes/list/academic-vs-industry-prototypes".
+// Same rule as slugifyTitle in quadrantCards.ts, kept here so this data file
+// has no runtime dependency on it.
+export function reflectionSlug(note: Pick<Reflection, "title">): string {
+  return note.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** The card the shared description modal opens for a note — one place, so a
+ *  click and a deep link produce the exact same modal (title: note title + date). */
+export function reflectionToCard(note: Reflection): DestinationCard {
+  return {
+    title: `${note.title} · ${note.date}`,
+    linkSlug: reflectionSlug(note),
+    description: note.content,
+    thumbnail: note.image,
+    x: 0,
+    y: 0,
+  };
+}

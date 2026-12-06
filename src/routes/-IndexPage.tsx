@@ -110,6 +110,12 @@ const PILLARS: Pillar[] = [
         thumbnailSize: "small",
       },
       {
+        slug: "how-robots-join-the-conversation",
+        title: "How Robots Join the Conversation",
+        meta: "Cornell · Human–Robot Interaction",
+        accent: "bg-gradient-to-br from-muted to-border",
+      },
+      {
         slug: "reimagining-the-chatbot",
         title: "The Chatbot Beyond a Tab?",
         meta: "Exploring interface paradigms",
@@ -664,10 +670,9 @@ export interface MatrixArticle {
 
 export const MATRIX_ARTICLES: MatrixArticle[] = [
   { slug: "design-as-a-research-tool", title: "Service Design", company: "Pittsburgh Parking Authority", x: 0.70, y: 0.60, pillarTheme: "Perception", workType: "Paper prototypes", thumbnail: "/articles/design-as-research-tool-thumb.png" },
-  { slug: "reimagining-the-chatbot", title: "Reimagine Chatbot", company: "Apple", x: 0.50, y: 0.37, pillarTheme: "Expression", workType: "Functional prototypes", thumbnail: "/articles/chatbot-thumb.png" },
   { slug: "google-cloud", title: "Assisted Browsing", company: "Google", x: 0.36, y: 0.50, pillarTheme: "Comprehension", workType: "launched", thumbnail: "/articles/google-cloud-hero.png" },
   { slug: "physical-ai", title: "Physical AI", company: "Archetype AI", x: 0.88, y: 0.68, pillarTheme: "sensing", workType: "mockup & storyboards", thumbnail: "/articles/physical-ai-thumb.png" },
-  { slug: "product-launch-from-0-1", title: "0-1 Food Community", company: "Meetfood", x: 0.15, y: 0.25, pillarTheme: "Connection", workType: "launched", thumbnail: "/articles/product-launch-thumb.png" },
+  { slug: "product-launch-from-0-1", title: "Food Community", company: "Meetfood", x: 0.15, y: 0.25, pillarTheme: "Connection", workType: "launched", thumbnail: "/articles/product-launch-thumb.png" },
 ];
 
 // ── Page ──────────────────────────────────────────────────────────────────────

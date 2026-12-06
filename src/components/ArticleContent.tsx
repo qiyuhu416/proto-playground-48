@@ -161,6 +161,14 @@ interface OutcomeTab {
   src?: string;
   alt?: string;
   type?: "image" | "video";
+  /** autoplay + loop + muted (reads like an animated screenshot) */
+  animated?: boolean;
+  /** cut this fraction off the left edge; 0.3 hides the left 30% (see Media) */
+  cropLeft?: number;
+  /** same for the top edge; 0.05 hides the top 5% */
+  cropTop?: number;
+  /** this slide's own frame ratio, overriding the section's `aspectRatio` */
+  aspectRatio?: number | string;
   children: ReactNode;
 }
 
@@ -178,9 +186,12 @@ export const OutcomeSection = ({ id, tabs, title = "Outcome", variant = "carouse
     const slides = tabs.map((tab) => {
       const caption = (
         <>
-          <Bold>{tab.title}</Bold>
-          {tab.subtitle && <span className="block text-muted-foreground">{tab.subtitle}</span>}
-          {tab.description && <span className="mt-1 block">{tab.description}</span>}
+          {/* two lines: title · subtitle, then the description */}
+          <span className="block">
+            <Bold>{tab.title}</Bold>
+            {tab.subtitle && <span className="text-muted-foreground"> · {tab.subtitle}</span>}
+          </span>
+          {tab.description && <span className="block">{tab.description}</span>}
         </>
       );
       return {
@@ -191,7 +202,10 @@ export const OutcomeSection = ({ id, tabs, title = "Outcome", variant = "carouse
               src={tab.src}
               alt={tab.alt || tab.title}
               type={tab.type}
-              aspectRatio={aspectRatio}
+              animated={tab.animated}
+              cropLeft={tab.cropLeft}
+              cropTop={tab.cropTop}
+              aspectRatio={tab.aspectRatio ?? aspectRatio}
               caption={caption}
             />
             {tab.children && <div className="mt-6 space-y-6 text-base leading-7">{tab.children}</div>}

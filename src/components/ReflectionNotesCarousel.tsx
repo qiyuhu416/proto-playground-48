@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { REFLECTIONS } from "@/data/reflections";
+import { REFLECTIONS, reflectionToCard } from "@/data/reflections";
 import type { DestinationCard } from "@/data/quadrantCards";
 import { FlippableBook } from "@/components/FlippableBook";
 import { CursorPill, NoteCard } from "@/components/system";
@@ -246,7 +246,7 @@ export function ReflectionNotesCarousel({
           // sit in a CSS grid, not freely-positioned x/y coordinates, so a
           // hover-triggered scale is the natural fit here instead.
           const id = `reflection-${i}`;
-          const onClick = () => onDescriptionCard({ title: note.date, description: note.content, thumbnail: note.image, x: 0, y: 0 });
+          const onClick = () => onDescriptionCard(reflectionToCard(note));
           const onMouseEnter = () => setHoveredCard(id);
           const onMouseLeave = () => setHoveredCard(null);
           // Both kinds are the design system's NoteCard (fixed height, so every

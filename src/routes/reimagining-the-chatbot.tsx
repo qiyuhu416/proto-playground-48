@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ArticleRefCard } from "./-ArticleRefCard";
 import { ArticleLayout } from "@/components/ArticleLayout";
@@ -8,9 +8,9 @@ import {
   ArticleContent,
   ArticleHeading2,
   ArticleHeading3,
-  Bold,
   OutcomeSection,
   ContextBox,
+  ExternalLink,
 } from "@/components/ArticleContent";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { Eyebrow, Media, Panel } from "@/components/system";
@@ -29,6 +29,10 @@ export const Route = createFileRoute("/reimagining-the-chatbot")({
 });
 
 // The three prototypes (visual showcase): header = title, body = description.
+// One frame ratio for every Exploration slide (= the cropped "Chat lives inside browsing" video),
+// so all three slides are the same height. Other videos fit inside it without being cropped.
+const SLIDE_RATIO = ((3456 / 2168) * 0.7) / 0.93;
+
 const explorationTabs = [
   {
     id: "select-fill",
@@ -38,6 +42,7 @@ const explorationTabs = [
     src: "/articles/chatbot-select-fill.mp4",
     alt: "AI helps form the question exploration",
     type: "video" as const,
+    animated: true,
     children: null,
   },
   {
@@ -48,6 +53,12 @@ const explorationTabs = [
     src: "/articles/chatbot-always-here.mp4",
     alt: "Chat inside browsing exploration",
     type: "video" as const,
+    animated: true,
+    // Hide the left 30% and the top 7%; the right and bottom stay fully visible. The frame is
+    // the video's own ratio (3456x2168) x (1 - 0.3) / (1 - 0.07), so it hugs what is left.
+    cropLeft: 0.3,
+    cropTop: 0.07,
+    aspectRatio: SLIDE_RATIO,
     children: null,
   },
   {
@@ -58,15 +69,9 @@ const explorationTabs = [
     src: "/articles/ai-ai-interaction.mp4",
     alt: "AI asks for you exploration",
     type: "video" as const,
+    animated: true,
     children: null,
   },
-];
-
-// The three prototypes, with the assumption each one challenges (used by the analysis–synthesis diagram).
-const assumptionToPrototype = [
-  { assumption: "Humans know what to ask", alternative: "AI helps form the question" },
-  { assumption: "Humans explicitly provide context", alternative: "Chat lives inside browsing" },
-  { assumption: "Humans know what they don't understand", alternative: "AI asks for you" },
 ];
 
 function CollectionComponent() {
@@ -96,27 +101,8 @@ function CollectionComponent() {
           id={sectionId("Explorations")}
           title="Explorations"
           tabs={explorationTabs}
-          aspectRatio={1.78}
+          aspectRatio={SLIDE_RATIO}
         />
-
-        {/* 3 · Individual v.s. team contribution — side by side, scope clearly separated */}
-        <ArticleHeading2 id={sectionId("Individual v.s. Team Contribution")}>Individual v.s. Team Contribution</ArticleHeading2>
-
-        <div className="mb-8 grid gap-4 md:grid-cols-2">
-          <Panel kind="card">
-            <Eyebrow as="p" className="mb-3">Individual — This collection</Eyebrow>
-            <p className="m-0 text-base leading-7 text-foreground">
-              Problem framing, conceptual modeling, interaction design, functional prototyping, and exploratory research.
-            </p>
-          </Panel>
-          <Panel kind="context-box">
-            <Eyebrow as="p" className="mb-3">Team — At Apple</Eyebrow>
-            <p className="m-0 text-base leading-7 text-foreground">
-              Cross-functional exploration of future AI experiences, collaborating across research, design, and engineering.
-            </p>
-          </Panel>
-        </div>
- 
         
 
         {/* 4 · Where the box is */}
@@ -159,23 +145,13 @@ function CollectionComponent() {
           Prototypes, in my opinion, serve two goals: to be turned into production or to produce knowledge. Those goals require different next steps.
         </p>
 
-        {/* 9 · The two directions */}
-        <div className="mb-8 flex flex-col items-center gap-3">
-          <Panel kind="card" className="w-full max-w-xs p-4 text-center">
-            <Eyebrow as="p">Prototype</Eyebrow>
-          </Panel>
-          <ArrowDown className="size-5 text-subtle-foreground" aria-hidden />
-          <div className="grid w-full gap-3 md:grid-cols-2">
-            <Panel kind="context-box" className="p-4">
-              <Eyebrow as="p" className="mb-1">Production</Eyebrow>
-              <p className="m-0 text-base font-bold leading-6 text-foreground">Understand the determining factors</p>
-            </Panel>
-            <Panel kind="context-box" className="p-4">
-              <Eyebrow as="p" className="mb-1">Knowledge</Eyebrow>
-              <p className="m-0 text-base font-bold leading-6 text-foreground">Derive reusable principles</p>
-            </Panel>
-          </div>
-        </div>
+        {/* 9 · The two goals — my own sketch from the reflection notes ("Academic v.s. Industry") */}
+        <Media
+          src="/articles/reflection-16.jpg"
+          alt="Hand-drawn sketch: a person builds a prototype that leads to knowledge, and a prototype that loops back to the user"
+          caption="My sketch — Academic v.s. Industry, the role of prototypes in HCI. Top: the prototype exists to produce knowledge. Bottom: the prototype loops with its user on the way to production."
+          className="mb-8"
+        />
 
         {/* 10 · If the goal = production */}
         <ArticleHeading3 id={sectionId("If the goal = production")}>If the goal = production</ArticleHeading3>
@@ -206,50 +182,42 @@ function CollectionComponent() {
         <ArticleHeading3 id={sectionId("If the goal = knowledge")}>If the goal = knowledge</ArticleHeading3>
 
         <p>
-          There is another design-thinking model I really like: <Bold>analysis–synthesis.</Bold>
+          There is another design-thinking model I really like:{" "}
+          <ExternalLink href="https://www.dubberly.com/articles/interactions-the-analysis-synthesis-bridge-model.html">
+            analysis–synthesis
+          </ExternalLink>
+          . Research describes what “is” and distills it into a model; that model suggests a model of what “could be”, which gets manifested as something concrete you can react to.
         </p>
+
+        <Media
+          src="/articles/analysis-synthesis-bridge-model.png"
+          alt="The analysis–synthesis bridge model: what “is” is distilled into a model of what “is”, which suggests a model of what “could be”, which manifests as what “could be”"
+          caption={
+            <>
+              The analysis–synthesis bridge model,{" "}
+              <ExternalLink href="https://www.dubberly.com/articles/interactions-the-analysis-synthesis-bridge-model.html">
+                Dubberly Design Office
+              </ExternalLink>
+              .
+            </>
+          }
+          className="mb-8"
+        />
 
         <p>
-          Instead of looking at each concept individually, I looked for common themes across them, abstracted those themes into principles, and then diverged again.
+          My three concepts were the “what could be.” Instead of looking at each one individually, I looked for common themes across them (uncertainty, user agency, recovery, task-fit interface), abstracted those into principles, and then diverged again:
         </p>
 
-        {/* 14 · Analysis → synthesis (no existing illustration, so a simple one) */}
-        <div className="mb-8 flex flex-col gap-3">
-          <div className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
-            <Panel kind="card" className="p-4">
-              <Eyebrow as="p" className="mb-2">Concepts</Eyebrow>
-              <ul className="m-0 list-none space-y-1 p-0 text-base leading-6 text-foreground">
-                {assumptionToPrototype.map((r) => (
-                  <li key={r.alternative}>{r.alternative}</li>
-                ))}
-              </ul>
-            </Panel>
-            <ArrowRight className="hidden size-5 self-center text-subtle-foreground md:block" aria-hidden />
-            <Panel kind="context-box" className="p-4">
-              <Eyebrow as="p" className="mb-2">Common themes</Eyebrow>
-              <ul className="m-0 list-none space-y-1 p-0 text-base leading-6 text-foreground">
-                <li>Uncertainty</li>
-                <li>User agency</li>
-                <li>Recovery</li>
-                <li>Task-fit interface</li>
-              </ul>
-            </Panel>
-            <ArrowRight className="hidden size-5 self-center text-subtle-foreground md:block" aria-hidden />
-            <Panel kind="card" className="p-4">
-              <Eyebrow as="p" className="mb-2">Principles</Eyebrow>
-              <ul className="m-0 list-none space-y-1 p-0 text-base leading-6 text-foreground">
-                <li>Make uncertainty visible</li>
-                <li>Preserve user agency</li>
-                <li>Design recovery as carefully as the happy path</li>
-                <li>Choose the interface based on the task</li>
-              </ul>
-            </Panel>
-          </div>
-          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <ArrowDown className="size-4" aria-hidden />
-            <span>Diverge again: new concepts from the principles</span>
-          </div>
-        </div>
+        <ol className="mb-8 list-decimal space-y-2 pl-6">
+          <li>Make uncertainty visible.</li>
+          <li>Preserve user agency.</li>
+          <li>Design recovery as carefully as the happy path.</li>
+          <li>Choose the interface based on the task.</li>
+        </ol>
+
+        <p>
+          Those principles are the starting point for the next round of concepts.
+        </p>
 
         {/* 15 · Closing */}
         <ArticleHeading2 id={sectionId("Maybe the chatbot is just one of many possible solutions.")}>

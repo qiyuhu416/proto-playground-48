@@ -19,6 +19,7 @@ import { Route as DesigningNextGenAiProductsRouteImport } from './routes/designi
 import { Route as GoogleCloudRouteImport } from './routes/google-cloud'
 import { Route as HahaRouteImport } from './routes/haha'
 import { Route as HelloHumansRouteImport } from './routes/hello-humans'
+import { Route as HowRobotsJoinTheConversationRouteImport } from './routes/how-robots-join-the-conversation'
 import { Route as HumanAiResearchRouteImport } from './routes/human-ai-research'
 import { Route as ListenRouteImport } from './routes/listen'
 import { Route as MakingDesignFunRouteImport } from './routes/making-design-fun'
@@ -40,6 +41,7 @@ import { Route as LandingInspireOthersCardRouteImport } from './routes/_landing.
 import { Route as LandingUnderstandMyselfCardRouteImport } from './routes/_landing.understand-myself.$card'
 import { Route as LandingUnderstandOthersCardRouteImport } from './routes/_landing.understand-others.$card'
 import { Route as LandingUnderstandMyselfReflectionNotesListRouteImport } from './routes/_landing.understand-myself.reflection-notes.list'
+import { Route as LandingUnderstandMyselfReflectionNotesListNoteRouteImport } from './routes/_landing.understand-myself.reflection-notes.list.$note'
 
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
@@ -92,6 +94,12 @@ const HelloHumansRoute = HelloHumansRouteImport.update({
   path: '/hello-humans',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowRobotsJoinTheConversationRoute =
+  HowRobotsJoinTheConversationRouteImport.update({
+    id: '/how-robots-join-the-conversation',
+    path: '/how-robots-join-the-conversation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const HumanAiResearchRoute = HumanAiResearchRouteImport.update({
   id: '/human-ai-research',
   path: '/human-ai-research',
@@ -202,6 +210,12 @@ const LandingUnderstandMyselfReflectionNotesListRoute =
     path: '/reflection-notes/list',
     getParentRoute: () => LandingUnderstandMyselfRoute,
   } as any)
+const LandingUnderstandMyselfReflectionNotesListNoteRoute =
+  LandingUnderstandMyselfReflectionNotesListNoteRouteImport.update({
+    id: '/$note',
+    path: '/$note',
+    getParentRoute: () => LandingUnderstandMyselfReflectionNotesListRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/$slug': typeof SlugRoute
@@ -214,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
+  '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
@@ -233,7 +248,8 @@ export interface FileRoutesByFullPath {
   '/inspire-others/$card': typeof LandingInspireOthersCardRoute
   '/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
   '/understand-others/$card': typeof LandingUnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
+  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
+  '/understand-myself/reflection-notes/list/$note': typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
 }
 export interface FileRoutesByTo {
   '/$slug': typeof SlugRoute
@@ -245,6 +261,7 @@ export interface FileRoutesByTo {
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
+  '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
@@ -265,7 +282,8 @@ export interface FileRoutesByTo {
   '/inspire-others/$card': typeof LandingInspireOthersCardRoute
   '/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
   '/understand-others/$card': typeof LandingUnderstandOthersCardRoute
-  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
+  '/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
+  '/understand-myself/reflection-notes/list/$note': typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -279,6 +297,7 @@ export interface FileRoutesById {
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
+  '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
@@ -299,7 +318,8 @@ export interface FileRoutesById {
   '/_landing/inspire-others/$card': typeof LandingInspireOthersCardRoute
   '/_landing/understand-myself/$card': typeof LandingUnderstandMyselfCardRoute
   '/_landing/understand-others/$card': typeof LandingUnderstandOthersCardRoute
-  '/_landing/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRoute
+  '/_landing/understand-myself/reflection-notes/list': typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
+  '/_landing/understand-myself/reflection-notes/list/$note': typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -314,6 +334,7 @@ export interface FileRouteTypes {
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
+    | '/how-robots-join-the-conversation'
     | '/human-ai-research'
     | '/listen'
     | '/making-design-fun'
@@ -334,6 +355,7 @@ export interface FileRouteTypes {
     | '/understand-myself/$card'
     | '/understand-others/$card'
     | '/understand-myself/reflection-notes/list'
+    | '/understand-myself/reflection-notes/list/$note'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$slug'
@@ -345,6 +367,7 @@ export interface FileRouteTypes {
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
+    | '/how-robots-join-the-conversation'
     | '/human-ai-research'
     | '/listen'
     | '/making-design-fun'
@@ -366,6 +389,7 @@ export interface FileRouteTypes {
     | '/understand-myself/$card'
     | '/understand-others/$card'
     | '/understand-myself/reflection-notes/list'
+    | '/understand-myself/reflection-notes/list/$note'
   id:
     | '__root__'
     | '/$slug'
@@ -378,6 +402,7 @@ export interface FileRouteTypes {
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
+    | '/how-robots-join-the-conversation'
     | '/human-ai-research'
     | '/listen'
     | '/making-design-fun'
@@ -399,6 +424,7 @@ export interface FileRouteTypes {
     | '/_landing/understand-myself/$card'
     | '/_landing/understand-others/$card'
     | '/_landing/understand-myself/reflection-notes/list'
+    | '/_landing/understand-myself/reflection-notes/list/$note'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -412,6 +438,7 @@ export interface RootRouteChildren {
   GoogleCloudRoute: typeof GoogleCloudRoute
   HahaRoute: typeof HahaRoute
   HelloHumansRoute: typeof HelloHumansRoute
+  HowRobotsJoinTheConversationRoute: typeof HowRobotsJoinTheConversationRoute
   HumanAiResearchRoute: typeof HumanAiResearchRoute
   ListenRoute: typeof ListenRoute
   MakingDesignFunRoute: typeof MakingDesignFunRoute
@@ -494,6 +521,13 @@ declare module '@tanstack/react-router' {
       path: '/hello-humans'
       fullPath: '/hello-humans'
       preLoaderRoute: typeof HelloHumansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-robots-join-the-conversation': {
+      id: '/how-robots-join-the-conversation'
+      path: '/how-robots-join-the-conversation'
+      fullPath: '/how-robots-join-the-conversation'
+      preLoaderRoute: typeof HowRobotsJoinTheConversationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/human-ai-research': {
@@ -643,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LandingUnderstandMyselfReflectionNotesListRouteImport
       parentRoute: typeof LandingUnderstandMyselfRoute
     }
+    '/_landing/understand-myself/reflection-notes/list/$note': {
+      id: '/_landing/understand-myself/reflection-notes/list/$note'
+      path: '/$note'
+      fullPath: '/understand-myself/reflection-notes/list/$note'
+      preLoaderRoute: typeof LandingUnderstandMyselfReflectionNotesListNoteRouteImport
+      parentRoute: typeof LandingUnderstandMyselfReflectionNotesListRoute
+    }
   }
 }
 
@@ -668,16 +709,31 @@ const LandingInspireOthersRouteChildren: LandingInspireOthersRouteChildren = {
 const LandingInspireOthersRouteWithChildren =
   LandingInspireOthersRoute._addFileChildren(LandingInspireOthersRouteChildren)
 
+interface LandingUnderstandMyselfReflectionNotesListRouteChildren {
+  LandingUnderstandMyselfReflectionNotesListNoteRoute: typeof LandingUnderstandMyselfReflectionNotesListNoteRoute
+}
+
+const LandingUnderstandMyselfReflectionNotesListRouteChildren: LandingUnderstandMyselfReflectionNotesListRouteChildren =
+  {
+    LandingUnderstandMyselfReflectionNotesListNoteRoute:
+      LandingUnderstandMyselfReflectionNotesListNoteRoute,
+  }
+
+const LandingUnderstandMyselfReflectionNotesListRouteWithChildren =
+  LandingUnderstandMyselfReflectionNotesListRoute._addFileChildren(
+    LandingUnderstandMyselfReflectionNotesListRouteChildren,
+  )
+
 interface LandingUnderstandMyselfRouteChildren {
   LandingUnderstandMyselfCardRoute: typeof LandingUnderstandMyselfCardRoute
-  LandingUnderstandMyselfReflectionNotesListRoute: typeof LandingUnderstandMyselfReflectionNotesListRoute
+  LandingUnderstandMyselfReflectionNotesListRoute: typeof LandingUnderstandMyselfReflectionNotesListRouteWithChildren
 }
 
 const LandingUnderstandMyselfRouteChildren: LandingUnderstandMyselfRouteChildren =
   {
     LandingUnderstandMyselfCardRoute: LandingUnderstandMyselfCardRoute,
     LandingUnderstandMyselfReflectionNotesListRoute:
-      LandingUnderstandMyselfReflectionNotesListRoute,
+      LandingUnderstandMyselfReflectionNotesListRouteWithChildren,
   }
 
 const LandingUnderstandMyselfRouteWithChildren =
@@ -732,6 +788,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoogleCloudRoute: GoogleCloudRoute,
   HahaRoute: HahaRoute,
   HelloHumansRoute: HelloHumansRoute,
+  HowRobotsJoinTheConversationRoute: HowRobotsJoinTheConversationRoute,
   HumanAiResearchRoute: HumanAiResearchRoute,
   ListenRoute: ListenRoute,
   MakingDesignFunRoute: MakingDesignFunRoute,
