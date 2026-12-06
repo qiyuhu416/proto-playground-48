@@ -33,7 +33,7 @@ const AnimatedTabs = ({
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={cn(
-              "relative px-4 py-2 text-sm font-medium rounded-lg outline-none transition-colors"
+              "relative px-4 py-2 text-sm font-semibold rounded-lg outline-none transition-colors"
             )}
           >
             {activeTab === tab.id && (

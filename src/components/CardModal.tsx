@@ -72,7 +72,7 @@ export function CardModal({
           {/* Sticky header */}
           <header className="sticky top-0 z-10 bg-card border-b border-border/50 px-4 py-3">
             <div className="flex items-center justify-between gap-4">
-              <h2 className="text-sm font-medium text-foreground truncate">{title}</h2>
+              <h2 className="text-sm font-semibold text-foreground truncate">{title}</h2>
               <button
                 onClick={onClose}
                 className="p-2 cursor-pointer rounded-full bg-transparent hover:bg-muted text-subtle-foreground hover:text-foreground transition-colors"

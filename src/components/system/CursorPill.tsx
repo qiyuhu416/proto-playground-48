@@ -21,7 +21,7 @@ export function CursorPill({
   return (
     <div
       className={cn(
-        "pointer-events-none flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium",
+        "pointer-events-none flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold",
         tone === "dark" ? "bg-foreground text-background" : "bg-background text-foreground",
         className,
       )}

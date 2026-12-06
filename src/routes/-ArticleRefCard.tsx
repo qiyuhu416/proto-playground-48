@@ -49,7 +49,7 @@ export function ArticleRefCard({ slug, category, meta, fromSlug }: Props) {
           <span>·</span>
           <span>{meta}</span>
         </div>
-        <h3 className="mt-1 text-base font-medium text-foreground">{title}</h3>
+        <h3 className="mt-1 text-base font-semibold text-foreground">{title}</h3>
       </div>
     </a>
   );

@@ -261,7 +261,7 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   {
     title: "Cut to the Chase",
     subtitle: "My AIOS",
-    x: 0.86, y: 0.59,
+    x: 0.9, y: 0.59,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 78%",
     symbol: "</>",
@@ -290,7 +290,10 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
     subtitle: "Independent",
     x: 0.6, y: 0.63,
     size: "large",
-    comingSoon: true,
+    yAxisLabel: "N(human) = 2",
+    xAxisLabel: "DISCOMFORT LEVEL: 90%",
+    thumbnail: "/articles/between-us-reveal-gap.jpg",
+    slug: "call-out-the-elephant-in-the-room",
   },
   {
     title: "Ask Harsh Questions",

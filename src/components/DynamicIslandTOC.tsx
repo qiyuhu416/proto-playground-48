@@ -241,7 +241,7 @@ export function DynamicIslandTOC({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -15 }}
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="block w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium text-foreground"
+                      className="block w-full overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-foreground"
                     >
                       {activeHeading?.text || "Contents"}
                     </motion.span>
@@ -318,7 +318,7 @@ export function DynamicIslandTOC({
                           style={{ paddingLeft: `${paddingLeft}px` }}
                           className={cn(
                             "group flex w-full shrink-0 cursor-pointer items-center rounded-lg border-none py-2 pr-3 text-left text-sm transition-all duration-300 ease-out",
-                            isActive && "bg-foreground/10 font-medium text-foreground",
+                            isActive && "bg-foreground/10 font-semibold text-foreground",
                             !isActive && isHovered && "bg-foreground/5 text-foreground/85",
                             !isActive && !isHovered && "bg-transparent text-foreground/45",
                           )}

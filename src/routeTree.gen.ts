@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as LandingRouteImport } from './routes/_landing'
 import { Route as A2uiGenerativeRouteImport } from './routes/a2ui-generative'
+import { Route as CallOutTheElephantInTheRoomRouteImport } from './routes/call-out-the-elephant-in-the-room'
 import { Route as ClaudeCodeResearchRouteImport } from './routes/claude-code-research'
 import { Route as DesignAsAResearchToolRouteImport } from './routes/design-as-a-research-tool'
 import { Route as DesigningForConversationsThatEarnTrustRouteImport } from './routes/designing-for-conversations-that-earn-trust'
@@ -57,6 +58,12 @@ const A2uiGenerativeRoute = A2uiGenerativeRouteImport.update({
   path: '/a2ui-generative',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CallOutTheElephantInTheRoomRoute =
+  CallOutTheElephantInTheRoomRouteImport.update({
+    id: '/call-out-the-elephant-in-the-room',
+    path: '/call-out-the-elephant-in-the-room',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ClaudeCodeResearchRoute = ClaudeCodeResearchRouteImport.update({
   id: '/claude-code-research',
   path: '/claude-code-research',
@@ -221,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/$slug': typeof SlugRoute
   '/': typeof LandingIndexRoute
   '/a2ui-generative': typeof A2uiGenerativeRoute
+  '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
@@ -254,6 +262,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/$slug': typeof SlugRoute
   '/a2ui-generative': typeof A2uiGenerativeRoute
+  '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
@@ -290,6 +299,7 @@ export interface FileRoutesById {
   '/$slug': typeof SlugRoute
   '/_landing': typeof LandingRouteWithChildren
   '/a2ui-generative': typeof A2uiGenerativeRoute
+  '/call-out-the-elephant-in-the-room': typeof CallOutTheElephantInTheRoomRoute
   '/claude-code-research': typeof ClaudeCodeResearchRoute
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/'
     | '/a2ui-generative'
+    | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
@@ -360,6 +371,7 @@ export interface FileRouteTypes {
   to:
     | '/$slug'
     | '/a2ui-generative'
+    | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
@@ -395,6 +407,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/_landing'
     | '/a2ui-generative'
+    | '/call-out-the-elephant-in-the-room'
     | '/claude-code-research'
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
@@ -431,6 +444,7 @@ export interface RootRouteChildren {
   SlugRoute: typeof SlugRoute
   LandingRoute: typeof LandingRouteWithChildren
   A2uiGenerativeRoute: typeof A2uiGenerativeRoute
+  CallOutTheElephantInTheRoomRoute: typeof CallOutTheElephantInTheRoomRoute
   ClaudeCodeResearchRoute: typeof ClaudeCodeResearchRoute
   DesignAsAResearchToolRoute: typeof DesignAsAResearchToolRoute
   DesigningForConversationsThatEarnTrustRoute: typeof DesigningForConversationsThatEarnTrustRoute
@@ -472,6 +486,13 @@ declare module '@tanstack/react-router' {
       path: '/a2ui-generative'
       fullPath: '/a2ui-generative'
       preLoaderRoute: typeof A2uiGenerativeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/call-out-the-elephant-in-the-room': {
+      id: '/call-out-the-elephant-in-the-room'
+      path: '/call-out-the-elephant-in-the-room'
+      fullPath: '/call-out-the-elephant-in-the-room'
+      preLoaderRoute: typeof CallOutTheElephantInTheRoomRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/claude-code-research': {
@@ -780,6 +801,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlugRoute: SlugRoute,
   LandingRoute: LandingRouteWithChildren,
   A2uiGenerativeRoute: A2uiGenerativeRoute,
+  CallOutTheElephantInTheRoomRoute: CallOutTheElephantInTheRoomRoute,
   ClaudeCodeResearchRoute: ClaudeCodeResearchRoute,
   DesignAsAResearchToolRoute: DesignAsAResearchToolRoute,
   DesigningForConversationsThatEarnTrustRoute:

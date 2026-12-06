@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { ArticleContent, ArticleHeading2, ArticleHeading3, ContextBox } from "@/components/ArticleContent";
+import { ArticleContent, ArticleHeading2, ArticleHeading3, ContextBox, ProblemQuestion} from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Panel } from "@/components/system";
 import { Body, StatRow } from "@/components/AiCaringVisuals";
@@ -46,9 +46,22 @@ function ArticleComponent() {
       />
 
       <ArticleContent>
-        <ArticleHeading2 id={sectionId("What makes an agent's contribution make sense in the moment?")}>
+        <ProblemQuestion label="Research question">
           What makes an agent's contribution make sense in the moment?
-        </ArticleHeading2>
+        </ProblemQuestion>
+
+        <ContextBox
+          summary={
+            <p>
+              I was an undergraduate research assistant in two Cornell labs. At the Communication
+              and Collaboration Technologies Lab, I worked with Prof. Susan Fussell and Dr. Jieun
+              Kim on linguistic and acoustic cues in agent communication. At the Robots in Groups
+              Lab, I worked with Prof. Malte Jung and Dr. Hannah Pelikan on the sequential timing
+              of expressive robot behavior.
+            </p>
+          }
+        />
+
         <p>
           I studied two ways artificial agents take part in human communication. In one study, I
           analyzed when a robot made a sound in a group. In the other, I prototyped and pretested
@@ -72,18 +85,6 @@ function ArticleComponent() {
             { n: "0.1s", label: "Resolution of video annotation" },
             { n: "1", label: "Unity escape-room environment" },
           ]}
-        />
-
-        <ContextBox
-          summary={
-            <p>
-              I was an undergraduate research assistant in two Cornell labs. At the Communication
-              and Collaboration Technologies Lab, I worked with Prof. Susan Fussell and Dr. Jieun
-              Kim on linguistic and acoustic cues in agent communication. At the Robots in Groups
-              Lab, I worked with Prof. Malte Jung and Dr. Hannah Pelikan on the sequential timing
-              of expressive robot behavior.
-            </p>
-          }
         />
 
         <ArticleHeading2 id={sectionId("Individual Outcomes")}>Individual Outcomes</ArticleHeading2>

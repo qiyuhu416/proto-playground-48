@@ -47,7 +47,7 @@ export function TableOfContents() {
                 }}
                 className={`no-underline block py-1 transition-all border-l-2 pl-3 -ml-px ${
                   activeId === item.id
-                    ? "text-foreground font-medium border-foreground"
+                    ? "text-foreground font-semibold border-foreground"
                     : "text-subtle-foreground hover:text-muted-foreground border-transparent"
                 }`}
               >

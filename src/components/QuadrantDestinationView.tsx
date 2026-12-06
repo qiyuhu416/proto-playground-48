@@ -290,7 +290,7 @@ export function QuadrantDestinationView({
             ))}
           </LayeredStack>
           <span
-            className="absolute text-2xs font-semibold uppercase tracking-[0.15em] text-neutral-400 pointer-events-none"
+            className="absolute text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400 pointer-events-none"
             style={{
               left: `${FUN_PILE_CENTER.x * 100}%`,
               top: `calc(${FUN_PILE_CENTER.y * 100}% + ${FUN_TILE_SIZE} / 2 + 16px)`,
@@ -308,7 +308,7 @@ export function QuadrantDestinationView({
           currently is" on that axis rather than a fixed caption. */}
       {!isReflection && vSubLabel && (
         <span
-          className={`absolute text-2xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverY ? "text-destructive" : "text-neutral-400"}`}
+          className={`absolute text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverY ? "text-destructive" : "text-neutral-400"}`}
           style={{ left: vSubX, top: cursorPos.y, writingMode: "vertical-rl", transform: "translate(-50%, -50%) rotate(180deg)" }}
         >
           {vSubLabel}
@@ -316,7 +316,7 @@ export function QuadrantDestinationView({
       )}
       {!isReflection && hSubLabel && (
         <span
-          className={`absolute text-2xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverX ? "text-destructive" : "text-neutral-400"}`}
+          className={`absolute text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverX ? "text-destructive" : "text-neutral-400"}`}
           style={{ left: cursorPos.x, top: hSubY, transform: "translate(-50%, -50%)" }}
         >
           {hSubLabel}
@@ -354,7 +354,7 @@ function SpinningQuoteTile({ text }: { text: string }) {
           {chars.map((char, i) => (
             <span
               key={i}
-              className="absolute inset-1.5 select-none text-center text-2xs text-white"
+              className="absolute inset-1.5 select-none text-center text-xs text-white"
               style={{ transform: `rotate(${(360 / chars.length) * i}deg)`, transformOrigin: "50% 50%" }}
             >
               {char === " " ? " " : char}
@@ -474,7 +474,7 @@ function DestinationCards({
                         always visible instead of hidden until hover. */}
                     {card.comingSoon && (
                       <span
-                        className={`absolute inset-0 flex items-center justify-center bg-muted/90 text-2xs uppercase tracking-widest text-neutral-400 transition-opacity ${
+                        className={`absolute inset-0 flex items-center justify-center bg-muted/90 text-xs uppercase tracking-widest text-neutral-400 transition-opacity ${
                           card.thumbnail || card.symbol ? "opacity-0 group-hover:opacity-100" : "opacity-100"
                         }`}
                       >

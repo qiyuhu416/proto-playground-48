@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { ArticleContent, ArticleHeading2, HighlightedText, ProcessSection, OutcomeSection, ContextBox, Bold } from "@/components/ArticleContent";
+import { ArticleContent, ArticleHeading2, HighlightedText, ProcessSection, OutcomeSection, ContextBox, Bold, ProblemQuestion } from "@/components/ArticleContent";
 
 import { Carousel, Eyebrow, Media, Panel } from "@/components/system";
 export const Route = createFileRoute("/design-as-a-research-tool")({
@@ -30,6 +30,10 @@ function CaseStudyComponent() {
         />
 
         <ArticleContent>
+
+          <ProblemQuestion>
+            Why were drivers ignoring a service built to help them, and what would actually change their behavior?
+          </ProblemQuestion>
 
           <ContextBox
             summary={

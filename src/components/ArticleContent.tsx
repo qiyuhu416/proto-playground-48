@@ -6,6 +6,7 @@ import { ReactNode, useState } from "react"
 import { Panel } from "@/components/system/Panel";
 import { Media } from "@/components/system/Media";
 import { Carousel } from "@/components/system/Carousel";
+import { Eyebrow } from "@/components/system/Eyebrow";
 interface ArticleContentProps {
   children: React.ReactNode
   /** Type scale + spacing tokens (see .type-v2 in styles.css). "v2" is the default; "v1" keeps the old values. */
@@ -51,6 +52,16 @@ export const ArticleHeading3 = ({ children, id }: { children: React.ReactNode; i
 /** Lead sentence that opens a block (proposed style: 20/28 medium). */
 export const ArticleLead = ({ children }: { children: React.ReactNode }) => (
   <p className="article-lead mb-6 text-xl font-medium leading-7 text-foreground">{children}</p>
+)
+
+/** The one-line question every case study opens with, right after the hero: what problem are we solving. Context comes next. */
+export const ProblemQuestion = ({ label = "Problem to solve", children }: { label?: string; children: React.ReactNode }) => (
+  <div className="mb-block">
+    <Eyebrow as="p" className="mb-tight">
+      {label}
+    </Eyebrow>
+    <ArticleLead>{children}</ArticleLead>
+  </div>
 )
 
 export const HighlightedText = ({ children }: { children: React.ReactNode }) => (

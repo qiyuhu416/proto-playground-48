@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { ArticleContent, ArticleHeading2, HighlightedText, OutcomeSection, ProcessSection, ContextBox, Bold } from "@/components/ArticleContent";
+import { ArticleContent, ArticleHeading2, HighlightedText, OutcomeSection, ProcessSection, ContextBox, Bold, ProblemQuestion } from "@/components/ArticleContent";
 
 import { Panel } from "@/components/system";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
@@ -30,6 +30,10 @@ function ArticleComponent() {
         />
 
         <ArticleContent>
+
+          <ProblemQuestion>
+            Where is the right point for AI to step into the hospital-to-lab experience, so errors go down without forcing the technology in?
+          </ProblemQuestion>
 
           <ContextBox
             summary={

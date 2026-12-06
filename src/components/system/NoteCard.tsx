@@ -45,7 +45,7 @@ export function NoteCard(props: NoteCardProps) {
       )}
       <div className="flex flex-col gap-2">
         <Eyebrow className="text-muted-foreground">{date}</Eyebrow>
-        <p className="line-clamp-2 text-base font-bold leading-6 text-foreground">{title}</p>
+        <p className="line-clamp-2 text-base font-semibold leading-6 text-foreground">{title}</p>
         <p className={cn("whitespace-pre-line text-sm leading-6 text-muted-foreground", "line-clamp-3")}>
           {preview}
         </p>

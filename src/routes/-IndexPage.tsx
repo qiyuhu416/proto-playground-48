@@ -116,6 +116,13 @@ const PILLARS: Pillar[] = [
         accent: "bg-gradient-to-br from-muted to-border",
       },
       {
+        slug: "call-out-the-elephant-in-the-room",
+        title: "Call Out the Elephant in the Room",
+        meta: "Between Us · Independent iOS prototype",
+        accent: "bg-gradient-to-br from-muted to-border",
+        thumbnail: "/articles/between-us-reveal-gap.jpg",
+      },
+      {
         slug: "reimagining-the-chatbot",
         title: "The Chatbot Beyond a Tab?",
         meta: "Exploring interface paradigms",
@@ -514,7 +521,7 @@ function CardItem({ card, onCardClick }: { card: PillarCard; onCardClick?: (slug
       {/* Visual */}
       <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-card">
         {card.comingSoon ? (
-          <Eyebrow size="2xs">Coming soon</Eyebrow>
+          <Eyebrow>Coming soon</Eyebrow>
         ) : card.thumbnail ? (
           <img
             src={card.thumbnail}

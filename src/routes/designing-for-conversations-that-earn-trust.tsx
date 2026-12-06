@@ -12,6 +12,7 @@ import {
   Bold,
   ArticleLead,
   ExternalLink,
+  ProblemQuestion,
 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Eyebrow, Panel } from "@/components/system";
@@ -92,49 +93,10 @@ function ArticleComponent() {
       />
 
       <ArticleContent>
-        {/* 01 · Research problem — title, content and image as one block */}
-        <ArticleHeading2 id={sectionId("Human-human-human-AI interaction")}>
-          Human-human-human-AI interaction
-        </ArticleHeading2>
-        <p>
-          An older adult might not want to tell their caregiver everything, while that same
-          information could be important to their care.
-        </p>
-        <p>
-          If a bot enters this dynamic—and potentially knows information from all sides—
-          <HighlightedText>who should it be affiliated with?</HighlightedText> And should that
-          affiliation change as the older adult's health condition changes?
-        </p>
-        <p>
-          If the bot is a messenger, we might expect it to follow instructions. But if the bot is a
-          consultant, we might expect it to exercise more judgment. Before designing how AI should
-          talk, maybe we need to figure out what relationship we want it to have with humans.
-        </p>
-        <ZoomImage
-          src={A + "fall-p04-bot-roles.png"}
-          alt="Bot roles: different affiliation goals and levels of autonomy"
-          caption="Different affiliation goals and levels of autonomy."
-          imageClassName="max-w-[60%]"
-        />
-        <div className="mb-block">
-          <Eyebrow as="p" className="mb-tight">
-            Research question
-          </Eyebrow>
-          <ArticleLead>
-            How do affiliation behaviors impact users' trust, satisfaction, and willingness to use
-            the bot?
-          </ArticleLead>
-        </div>
-
-        {/* TODO: verify the interview count before featuring it. This page said 15+ here but "10+" in the field-research accordion.
-        <StatRow
-          stats={[
-            { n: "8", label: "Month" },
-            { n: "10+", label: "Storyboards" },
-            { n: "15+", label: "Older adults interviewed" },
-          ]}
-        />
-        */}
+        <ProblemQuestion label="Research question">
+          How do affiliation behaviors impact users' trust, satisfaction, and willingness to use the
+          bot?
+        </ProblemQuestion>
 
         {/* 02 · Context */}
         <ContextBox
@@ -163,6 +125,41 @@ function ArticleComponent() {
             </>
           }
         />
+        {/* 01 · Research problem — title, content and image as one block */}
+        <ArticleHeading2 id={sectionId("Human-human-human-AI interaction")}>
+          Human-human-human-AI interaction
+        </ArticleHeading2>
+        <p>
+          An older adult might not want to tell their caregiver everything, while that same
+          information could be important to their care.
+        </p>
+        <p>
+          If a bot enters this dynamic—and potentially knows information from all sides—
+          <HighlightedText>who should it be affiliated with?</HighlightedText> And should that
+          affiliation change as the older adult's health condition changes?
+        </p>
+        <p>
+          If the bot is a messenger, we might expect it to follow instructions. But if the bot is a
+          consultant, we might expect it to exercise more judgment. Before designing how AI should
+          talk, maybe we need to figure out what relationship we want it to have with humans.
+        </p>
+        <ZoomImage
+          src={A + "fall-p04-bot-roles.png"}
+          alt="Bot roles: different affiliation goals and levels of autonomy"
+          caption="Different affiliation goals and levels of autonomy."
+          imageClassName="max-w-[60%]"
+        />
+
+        {/* TODO: verify the interview count before featuring it. This page said 15+ here but "10+" in the field-research accordion.
+        <StatRow
+          stats={[
+            { n: "8", label: "Month" },
+            { n: "10+", label: "Storyboards" },
+            { n: "15+", label: "Older adults interviewed" },
+          ]}
+        />
+        */}
+
         {/* 03 · Research outcomes */}
         <ArticleHeading2 id={sectionId("Research Outcomes")}>Individual Outcomes</ArticleHeading2>
         <Carousel
