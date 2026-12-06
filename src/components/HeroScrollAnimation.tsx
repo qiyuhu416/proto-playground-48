@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 function usePastLanding() {
@@ -210,10 +211,22 @@ export function HeroScrollAnimation() {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-base text-foreground hover:underline md:text-lg"
+            // Normal pointer instead of the site's labelled external-link cursor: the pill itself and
+            // the arrow beside it say "this leaves the site".
+            style={{ cursor: "pointer" }}
+            className="group relative flex items-center rounded-full py-1.5 pl-8 pr-3 text-base text-foreground md:text-lg"
           >
-            <span aria-hidden className="block shrink-0 grow-0 rounded-full bg-red-400" style={{ width: 12, height: 12, minWidth: 12 }} />
-            {link.label}
+            {/* The dot, resting at the left; on hover it grows to fill the whole link, so the text
+                ends up on a rounded background of the same colour. */}
+            <span
+              aria-hidden
+              className="absolute left-3 top-1/2 size-3 -translate-y-1/2 rounded-full bg-red-400 transition-all duration-300 ease-out group-hover:left-0 group-hover:top-0 group-hover:size-full group-hover:translate-y-0"
+            />
+            <span className="relative">{link.label}</span>
+            <ArrowUpRight
+              aria-hidden
+              className="absolute left-full ml-1.5 size-4 -translate-x-1 text-muted-foreground opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100"
+            />
           </a>
         ))}
       </div>

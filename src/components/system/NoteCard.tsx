@@ -24,7 +24,7 @@ type Content = { title: string; date: string; preview: string };
 
 export type NoteCardProps = Handlers &
   Content &
-  ({ kind: "image"; image: string } | { kind: "text" });
+  ({ kind: "image"; image: string; video?: string } | { kind: "text" });
 
 // No layout measurement available at this level (no DOM ref/ResizeObserver
 // here) to know whether the 3-line clamp below actually truncated — a
@@ -40,13 +40,31 @@ export function NoteCard(props: NoteCardProps) {
     <Panel kind="card" interactive {...handlers} className="flex flex-col gap-4">
       {props.kind === "image" && (
         <div className="flex h-40 items-center justify-center overflow-hidden rounded-lg bg-muted">
-          <img src={props.image} alt="" className="h-full w-full object-contain" />
+          {props.video ? (
+            <video
+              src={props.video}
+              poster={props.image}
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-hidden
+              className="h-full w-full object-contain"
+            />
+          ) : (
+            <img src={props.image} alt="" className="h-full w-full object-contain" />
+          )}
         </div>
       )}
       <div className="flex flex-col gap-2">
         <Eyebrow className="text-muted-foreground">{date}</Eyebrow>
         <p className="line-clamp-2 text-base font-semibold leading-6 text-foreground">{title}</p>
-        <p className={cn("whitespace-pre-line text-sm leading-6 text-muted-foreground", "line-clamp-3")}>
+        <p
+          className={cn(
+            "whitespace-pre-line text-sm leading-6 text-muted-foreground",
+            "line-clamp-3",
+          )}
+        >
           {preview}
         </p>
         {preview.length > READ_MORE_THRESHOLD && (

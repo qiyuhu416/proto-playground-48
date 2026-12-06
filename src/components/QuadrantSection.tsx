@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import type { MatrixArticle } from "@/routes/-IndexPage";
 import { QuadrantDestinationView } from "@/components/QuadrantDestinationView";
 import { PersonalStatementBody } from "@/components/StatementModals";
-import { LinkedInBadge, OVERVIEW_TEXT, MATRIX_TEXT, SELF_UNDERSTANDING_TEXT, HHI_TEXT, HELP_OTHERS_TEXT, REFLECTION_TEXT } from "@/components/LinkedInBadge";
+import { LinkedInBadge, OVERVIEW_TEXT, MATRIX_TEXT, SELF_UNDERSTANDING_TEXT, QIYU_AS_HUMAN_TEXT, HHI_TEXT, HELP_OTHERS_TEXT, REFLECTION_TEXT } from "@/components/LinkedInBadge";
 import { CursorCrosshairMarks } from "@/components/CursorCrosshair";
 import { CardModal } from "@/components/CardModal";
 import { REFLECTIONS, reflectionSlug, reflectionToCard } from "@/data/reflections";
@@ -76,7 +76,7 @@ type MatrixQuadrant = "top-left" | "top-right" | "bottom-left" | "bottom-right";
 // cursor-following pill (below), so the two can never drift out of sync.
 const QUADRANT_LABEL: Record<MatrixQuadrant, string> = {
   "top-left": "Understand myself",
-  "top-right": "Grow myself",
+  "top-right": "Play with AI",
   "bottom-left": "Understand Others",
   "bottom-right": "Inspire Others",
 };
@@ -229,7 +229,7 @@ function useLabelTransition(opacity: number, animatePosition: boolean) {
 // plain flex children, the cross's dots need absolute coordinates) without
 // forking the dot's own appearance.
 function Dot({ style }: { style?: CSSProperties }) {
-  return <span className="w-1.5 h-1.5 rounded-full bg-red-400" style={style} />;
+  return <span className="w-1.5 h-1.5 rounded-full bg-destructive" style={style} />;
 }
 
 // The exact card set a given quadrant/tab actually shows — shared by the
@@ -250,19 +250,21 @@ function cardsForQuadrantTab(quadrant: QuadrantId, tab: "others" | "self", workA
             // Keep big cards clear of the tab pill at the top of the page.
             y: HIGHLIGHT_ARTICLE_SLUGS.includes(a.slug) ? Math.max(1 - a.y, 0.4) : 1 - a.y,
             thumbnail: a.thumbnail,
+            iconImage: a.iconImage,
+            externalLink: a.externalLink,
             slug: a.slug,
             yAxisLabel: a.pillarTheme,
             xAxisLabel: a.workType?.toUpperCase(),
             size: HIGHLIGHT_ARTICLE_SLUGS.includes(a.slug) ? "large" : undefined,
           })),
-          { title: "Play to Transform", subtitle: "CMU", x: 0.55, y: 0.74, comingSoon: true },
+          { title: "Empathy, Uncontrollability, and Game", subtitle: "Transformational Play · Research Lab", linkSlug: "play-to-transform", x: 0.55, y: 0.74, comingSoon: true },
         ]
       : SELF_UNDERSTANDING_CARDS;
   }
   if (quadrant === "hhi") return HHI_CARDS;
   if (quadrant === "help-others") return HELP_OTHERS_CARDS;
   // "reflection" itself has no project-card grid (its destination view is
-  // ReflectionNotesCarousel instead, see QuadrantDestinationView) — this is
+  // ConceptualModelsCarousel instead, see QuadrantDestinationView) — this is
   // just enough to make "Qiyu as Human"'s own deep link resolvable, not a
   // real card set.
   if (quadrant === "reflection") return [QIYU_AS_HUMAN_CARD];
@@ -293,7 +295,7 @@ export function QuadrantSection({
   // vLineGrown render below), not just to pass it down for content choice.
   const [reflectionTab, setReflectionTab] = useState<"journal" | "list">("journal");
   // 0 (top) to 1 (bottom) — mirrors the List grid's own scroll position
-  // (set via ReflectionNotesCarousel's onScroll, threaded down through
+  // (set via ConceptualModelsCarousel's onScroll, threaded down through
   // QuadrantDestinationView same as reflectionTab above). Drives the Qiyu
   // dot below, repurposed as a scrollbar thumb while List is open — not
   // used for anything else, so it doesn't matter that it goes stale while
@@ -538,7 +540,7 @@ export function QuadrantSection({
     if (tab) setWorkTab(tab);
     // "understand myself" has no menu of its own anymore — entering it
     // (matrix tile, Overview cross, back navigation) goes straight to
-    // Reflection Notes, Journal tab, not wherever reflectionTab happened to
+    // Conceptual Models, Journal tab, not wherever reflectionTab happened to
     // be left from a previous visit. The deep-link effect overrides this
     // itself for a link that points straight at List.
     if (stop === "reflection") setReflectionTab("journal");
@@ -590,7 +592,7 @@ export function QuadrantSection({
     initialJumpDone.current = true;
     const [rawSlug, rawCard, rawSub, rawNote] = window.location.pathname.replace(/^\/+/, "").split("/").filter(Boolean);
     // "understand-myself" has 2 cards — "Qiyu as Human" and "Reflection
-    // Notes" — and Reflection Notes itself has 2 tabs (Journal/book, List;
+    // Notes" — and Conceptual Models itself has 2 tabs (Journal/book, List;
     // ".../reflection-notes/list" reaches List, bare ".../reflection-notes"
     // defaults to Journal). The bare top-level "/reflection-notes" is a
     // separate, older route (pre-dating this nesting) kept working as an
@@ -598,10 +600,10 @@ export function QuadrantSection({
     // that whole standalone page WAS), so it keeps defaulting to List, not
     // Journal, even though the new nested bare path defaults the other way.
     // Either way the URL gets normalized to the nested form below.
-    const isLegacyReflectionNotes = rawSlug === "reflection-notes";
-    const slug = isLegacyReflectionNotes ? QUADRANT_SLUGS.reflection : rawSlug;
-    const cardSlug = isLegacyReflectionNotes ? "reflection-notes" : rawCard;
-    const reflectionNotesTab: "journal" | "list" = isLegacyReflectionNotes ? "list" : rawSub === "list" ? "list" : "journal";
+    const isLegacyConceptualModels = rawSlug === "reflection-notes";
+    const slug = isLegacyConceptualModels ? QUADRANT_SLUGS.reflection : rawSlug;
+    const cardSlug = isLegacyConceptualModels ? "reflection-notes" : rawCard;
+    const reflectionNotesTab: "journal" | "list" = isLegacyConceptualModels ? "list" : rawSub === "list" ? "list" : "journal";
     const target = slug ? SLUG_TO_QUADRANT[slug] : undefined;
     if (!target) return;
     // `jumpTo` alone skips the hero entry animation fine (clickTarget being
@@ -634,7 +636,7 @@ export function QuadrantSection({
       }
     }
     jumpTo(target, tab, false);
-    // jumpTo already lands "reflection" on Reflection Notes' Journal tab by
+    // jumpTo already lands "reflection" on Conceptual Models' Journal tab by
     // default (see its own comment) — bump to List if the link specifically
     // asked for it (covers both "/understand-myself/reflection-notes/list"
     // and the legacy bare "/reflection-notes" alias, which always meant List
@@ -783,8 +785,8 @@ export function QuadrantSection({
   const contentOpacity = isDestinationStop || (!stillGrowing && heldStop === "overview") ? 1 : 0;
 
   // "reflection" has no card grid of its own — entering it goes straight to
-  // Reflection Notes (ReflectionNotesCarousel), same as always. "Qiyu as
-  // Human" and "Reflection Notes" live as their own tiles in the matrix
+  // Conceptual Models (ConceptualModelsCarousel), same as always. "Qiyu as
+  // Human" and "Conceptual Models" live as their own tiles in the matrix
   // selector instead (matrixCards below), not nested one level inside.
   const activeCards: DestinationCard[] =
     heldStop === "work" || heldStop === "hhi" || heldStop === "help-others"
@@ -811,7 +813,7 @@ export function QuadrantSection({
   // (same "active side" logic the top-level label opacities above use) —
   // inset by QUADRANT_BG_GAP on all 4 sides. Used to position content that
   // needs to stay clear of the lines/screen edges (currently just the
-  // Reflection Notes carousel, passed down as `contentRect`).
+  // Conceptual Models carousel, passed down as `contentRect`).
   const quadrantContentRect = activeQuadrant
     ? (() => {
         const top = (activeHSide === "top" ? 0 : hLine.top) + QUADRANT_BG_GAP;
@@ -902,7 +904,7 @@ export function QuadrantSection({
   // badgeText from the SAME data the grid itself renders from, instead of
   // re-deriving it by matching title strings a second time somewhere else.
   // "understand myself" shows its own 2 cards directly here instead of behind
-  // a single "Mental Models" entry point — "Reflection Notes" jumps in
+  // a single "Mental Models" entry point — "Conceptual Models" jumps in
   // (onClick), "Qiyu as Human" has nothing in-site to jump to, just an
   // externalLink, same as any other externalLink card in this system.
   const matrixCards: {
@@ -914,12 +916,12 @@ export function QuadrantSection({
     onClick?: () => void;
     externalLink?: string;
   }[] = [
-    { title: "Work", x: 0.57, y: 0.17, onClick: () => jumpTo("work", "self"), thumbnail: "/articles/work-icon.jpg", badgeText: MATRIX_TEXT },
-    { title: "Tech for Self-understanding", x: 0.77, y: 0.23, onClick: () => jumpTo("work", "self"), thumbnail: "/articles/self-understanding-icon.jpg", badgeText: SELF_UNDERSTANDING_TEXT },
+    { title: "How Should AI Expand Human Capabilities?", x: 0.77, y: 0.16, onClick: () => jumpTo("work", "others"), thumbnail: "/articles/self-understanding-icon.jpg", badgeText: MATRIX_TEXT },
+    { title: "Can AI Help Humans Question the Rules?", x: 0.6, y: 0.2, onClick: () => jumpTo("work", "self"), thumbnail: "/articles/work-icon.jpg", badgeText: SELF_UNDERSTANDING_TEXT },
     { title: "Human-Human Interaction Prototypes", x: 0.28, y: 0.68, onClick: () => jumpTo("hhi"), thumbnail: "/articles/hhi-icon.jpg", badgeText: HHI_TEXT },
     { title: "Life as UX Design", x: 0.68, y: 0.65, onClick: () => jumpTo("help-others"), thumbnail: "/articles/help-others-icon.jpg", badgeText: HELP_OTHERS_TEXT },
-    { title: "Reflection Notes", x: 0.18, y: 0.26, onClick: () => jumpTo("reflection"), thumbnail: "/articles/reflection-notes-icon.jpg", badgeText: REFLECTION_TEXT },
-    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.13, onClick: () => openQiyuModal(), thumbnail: QIYU_AS_HUMAN_CARD.thumbnail },
+    { title: "Conceptual Models", x: 0.18, y: 0.26, onClick: () => jumpTo("reflection"), thumbnail: "/articles/reflection-notes-icon.jpg", badgeText: REFLECTION_TEXT },
+    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.1, onClick: () => openQiyuModal(), thumbnail: QIYU_AS_HUMAN_CARD.thumbnail, badgeText: QIYU_AS_HUMAN_TEXT },
   ];
   const hoveredMatrixCard = matrixCards.find((c) => c.title === matrixHoveredCard);
   // externalLink tiles already get their own labeled cursor from the site's
@@ -977,7 +979,7 @@ export function QuadrantSection({
             duration), with its own short, snappy fade (LABEL_DURATION_MS) —
             cards (below) wait for this to finish before they start. */}
         <div className="absolute flex flex-col items-center gap-1.5" style={{ transition: qiyuTransition, left: topLabelVX, top: EDGE, transform: "translate(-50%, -100%)", opacity: qiyuOpacity, pointerEvents: "none" }}>
-          <span className="text-sm font-semibold uppercase tracking-wide text-neutral-700">Qiyu</span>
+          <span className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Qiyu</span>
           {/* Detaches from the label and becomes a scroll-position thumb
               only while Reflection's List tab is open (see qiyuDotTop) —
               otherwise it's the normal, static dot right under "Qiyu". */}
@@ -999,15 +1001,15 @@ export function QuadrantSection({
         )}
         <div className="absolute flex flex-col items-center gap-1.5" style={{ transition: othersTransition, left: topLabelVX, top: H - EDGE, transform: "translateX(-50%)", opacity: othersOpacity, pointerEvents: "none" }}>
           <Dot />
-          <span className="text-sm font-semibold uppercase tracking-wide text-neutral-700">Others</span>
+          <span className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Others</span>
         </div>
         <div className="absolute flex items-center gap-2" style={{ transition: thinkTransition, left: EDGE, top: topLabelHY, transform: "translate(-100%, -50%)", opacity: thinkOpacity, pointerEvents: "none" }}>
-          <span className="text-sm font-semibold uppercase tracking-wide text-neutral-700" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>Think</span>
+          <span className="text-sm font-semibold uppercase tracking-wide text-muted-foreground" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>Think</span>
           <Dot />
         </div>
         <div className="absolute flex items-center gap-2" style={{ transition: doTransition, left: W - EDGE, top: topLabelHY, transform: "translateY(-50%)", opacity: doOpacity, pointerEvents: "none" }}>
           <Dot />
-          <span className="text-sm font-semibold uppercase tracking-wide text-neutral-700" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>Do</span>
+          <span className="text-sm font-semibold uppercase tracking-wide text-muted-foreground" style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}>Do</span>
         </div>
 
         {/* Sub-axis labels + the 5 quadrant cards — visible on the matrix.
@@ -1180,7 +1182,7 @@ export function QuadrantSection({
                 <span className="w-28 h-28 rounded-3xl bg-muted flex items-center justify-center p-[10%] transition-shadow hover:shadow-md overflow-hidden">
                   {c.thumbnail && <img src={c.thumbnail} alt={c.title} className="w-full h-full object-cover mix-blend-multiply" />}
                 </span>
-                <span className="text-sm text-neutral-700 whitespace-nowrap">{c.title}</span>
+                <span className="max-w-[11.5rem] text-balance text-center text-sm leading-snug text-muted-foreground">{c.title}</span>
               </>
             );
             // "Qiyu as Human" (externalLink, no onClick, no thumbnail yet) —
@@ -1279,7 +1281,7 @@ export function QuadrantSection({
             for why. Rides hLineTransition like any other click-jump move,
             same mechanism, just a different target `top`. */}
         <div
-          className="absolute bg-neutral-400 pointer-events-none z-20"
+          className="absolute bg-faint-foreground pointer-events-none z-20"
           style={{
             top: reflectionListActive ? H + 60 : hLineGrown.top,
             left: hLineGrown.left,
@@ -1289,7 +1291,7 @@ export function QuadrantSection({
           }}
         />
         <div
-          className="absolute bg-neutral-400 pointer-events-none z-20"
+          className="absolute bg-faint-foreground pointer-events-none z-20"
           style={{ left: vLineGrown.left, top: vLineGrown.top, width: LINE_THICKNESS, height: vLineGrown.height, transition: vLineTransition }}
         />
 
@@ -1324,6 +1326,8 @@ export function QuadrantSection({
           image={descriptionCard.thumbnail}
           video={descriptionCard.video}
           gallery={descriptionCard.gallery}
+          references={descriptionCard.references}
+          figure={descriptionCard.figure}
           onClose={descriptionCard === QIYU_AS_HUMAN_CARD ? closeQiyuModal : closeDescriptionCard}
         >
           {descriptionCard.richBody === "personal-statement" ? <PersonalStatementBody /> : undefined}

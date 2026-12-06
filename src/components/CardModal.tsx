@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Carousel, Media, ModalLayout, Section } from "@/components/system";
+import { Carousel, CarouselCard, Media, ModalLayout, Section } from "@/components/system";
 import { MODAL_FULL_SCROLL } from "@/lib/modalScroll";
+import { ReferenceList, renderWithRefs } from "@/components/StatementModals";
 
 // The modal every card click in the quadrant system opens into. One
 // component, not duplicated per place a card can be clicked, so a future
@@ -20,6 +21,8 @@ export function CardModal({
   image,
   video,
   gallery,
+  references,
+  figure,
   children,
   onClose,
 }: {
@@ -35,6 +38,10 @@ export function CardModal({
   // multi-step flow, each screenshot with its own line underneath instead
   // of one image/video trying to carry the whole explanation.
   gallery?: { src: string; caption: string }[];
+  // Numbered references: "[n]" in the description becomes a linked marker; the list shows under the text.
+  references?: { n: number; title: string; href: string; external?: boolean }[];
+  // One clean picture with a caption, after the text (the design system Media, nothing else).
+  figure?: { src: string; caption: string };
   // Custom body (e.g. a statement with links) shown instead of `description`.
   children?: ReactNode;
   onClose: () => void;
@@ -78,7 +85,11 @@ export function CardModal({
           // Inline content (description / children) scrolls in this container, so it grows to full
           // width the same way an iframe page does. (The iframe reports its own scroll, see onLoad.)
           onScroll={(e) => {
-            if (!slug || description || children) setIsFull(e.currentTarget.scrollTop > MODAL_FULL_SCROLL);
+            if (!slug || description || children) {
+              const top = e.currentTarget.scrollTop;
+              // a small gap between growing and shrinking, so it never flickers at the threshold
+              setIsFull((full) => (full ? top > 6 : top > MODAL_FULL_SCROLL));
+            }
           }}
         >
           {/* Sticky header */}
@@ -98,7 +109,10 @@ export function CardModal({
           </header>
 
           {/* Scrollable content */}
-          <div className="flex-1 w-full">
+          {/* Inline content that is shorter than the panel could not be scrolled, so the panel would never
+              grow; and one just taller than the panel would lose its scroll once it grew (nothing left to
+              scroll), shrink again, and flicker. A little extra height keeps it always scrollable. */}
+          <div className="flex-1 w-full" style={slug && !description && !children ? undefined : { minHeight: `calc(100% + ${MODAL_FULL_SCROLL + 40}px)` }}>
             {children ? (
               <ModalLayout short>
                 <Section>{children}</Section>
@@ -118,14 +132,20 @@ export function CardModal({
                     />
                   )}
                   {description.split(/\n\n+/).map((paragraph, i) => (
-                    <p key={i} className="whitespace-pre-line">{paragraph}</p>
+                    <p key={i} className="whitespace-pre-line">{references ? renderWithRefs(paragraph, references) : paragraph}</p>
                   ))}
+                  {figure && <Media className="my-block" src={figure.src} alt={figure.caption} caption={figure.caption} />}
+                  {references && <ReferenceList title="References" list={references} />}
                   {gallery && gallery.length > 0 && (
                     <Carousel
                       label={`${title} screens`}
                       slides={gallery.map((item, i) => ({
                         id: String(i),
-                        content: <Media src={item.src} alt={item.caption} caption={item.caption} />,
+                        content: (
+                          <CarouselCard text={item.caption}>
+                            <Media src={item.src} alt={item.caption} />
+                          </CarouselCard>
+                        ),
                       }))}
                     />
                   )}

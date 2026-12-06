@@ -2,7 +2,8 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Carousel — a horizontal strip of slides, one always centred.
+ * Carousel — a horizontal strip of slides, one always centred. It opens on the FIRST slide (centred in the
+ * column, the second peeking in from the right), whatever the number of slides.
  * Mirrors the Figma component "Outcome" (Variant=carousel).
  *
  * Layout: the carousel breaks out of the text column to the full modal width
@@ -20,9 +21,8 @@ export interface CarouselProps {
 export function Carousel({ slides, label = "Carousel", className }: CarouselProps) {
   const stripRef = React.useRef<HTMLDivElement>(null);
   const measureRef = React.useRef<HTMLDivElement>(null);
-  // Odd count → start on the middle slide, so it is the centred one with a
-  // neighbour peeking on each side. Even count → start on the first slide.
-  const startIndex = slides.length % 2 === 1 ? (slides.length - 1) / 2 : 0;
+  // Always open on the first slide: it is the centred one, the next slide peeks in from the right.
+  const startIndex = 0;
   const [active, setActive] = React.useState(startIndex);
   const activeRef = React.useRef(startIndex);
   activeRef.current = active;
@@ -99,7 +99,7 @@ export function Carousel({ slides, label = "Carousel", className }: CarouselProp
           ref={stripRef}
           tabIndex={0}
           onKeyDown={onKeyDown}
-          className="flex snap-x snap-mandatory items-start gap-8 overflow-x-auto outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory items-stretch gap-8 overflow-x-auto outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden"
           style={{ paddingInline: pad, scrollPaddingInline: pad }}
         >
           {slides.map((slide, index) => (

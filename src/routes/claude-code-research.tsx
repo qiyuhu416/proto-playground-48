@@ -4,7 +4,7 @@ import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
 import { HighlightedText } from "@/components/ArticleContent";
 
-import { Eyebrow } from "@/components/system";
+import { Eyebrow, ZoomableImg } from "@/components/system";
 export const Route = createFileRoute("/claude-code-research")({
   head: () => ({
     meta: [
@@ -93,7 +93,7 @@ function ResearchComponent() {
             Honestly, that feels awful. I was too eager to want that productivity, to trade my own brain. And sometimes we took a long loop, going back to the original point. Intentionally. Practice. To urge. Your impulse. To get that efficiency.
           </p>
 
-          <img
+          <ZoomableImg
             src="/articles/ai-fatigue.png"
             alt="AI fatigue visualization"
             className="w-full rounded-lg my-8 border border-border"

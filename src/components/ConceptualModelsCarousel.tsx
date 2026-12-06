@@ -11,7 +11,7 @@ import { CursorPill, NoteCard } from "@/components/system";
 // REFLECTIONS data and date-descending sort as that standalone page.
 const SORTED = [...REFLECTIONS].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-export function ReflectionNotesCarousel({
+export function ConceptualModelsCarousel({
   rect,
   pageWidth,
   pageHeight,
@@ -225,13 +225,13 @@ export function ReflectionNotesCarousel({
                 shrinks instead of overlapping the book as the screen
                 narrows. */}
             <div
-              className="group absolute left-0 box-content -m-4 cursor-none rounded-xl p-4 transition-colors duration-150 hover:bg-foreground"
+              className="group absolute -left-4 box-content -m-4 cursor-none rounded-xl p-4"
               style={{ bottom: `calc(50% - ${bookSize.height / 2}px)`, width: quoteWidth }}
               onMouseEnter={() => setQuoteHovered(true)}
               onMouseLeave={() => setQuoteHovered(false)}
               onClick={onNavigateHHI}
             >
-              <p className="text-foreground text-base leading-relaxed transition-colors duration-150 group-hover:text-background">
+              <p className="text-faint-foreground text-base leading-relaxed transition-colors duration-150 group-hover:text-foreground">
                 "Be careful with this urge to model everything, because the real world is very likely to be messier."
                 <br />
                 — Prof. Jess Hammer
@@ -253,7 +253,7 @@ export function ReflectionNotesCarousel({
           // card reads as the same size whether or not it has an image).
           const handlers = { onClick, onMouseEnter, onMouseLeave };
           return note.image ? (
-            <NoteCard key={id} kind="image" title={note.title} date={note.date} preview={note.content} image={note.image} {...handlers} />
+            <NoteCard key={id} kind="image" title={note.title} date={note.date} preview={note.content} image={note.image} video={note.video} {...handlers} />
           ) : (
             <NoteCard key={id} kind="text" title={note.title} date={note.date} preview={note.content} {...handlers} />
           );
@@ -268,7 +268,6 @@ export function ReflectionNotesCarousel({
           this root's own offset. */}
       {tab === "journal" && quoteHovered && (
         <CursorPill
-          tone="light" // the quote turns dark on hover, so the pill inverts to stay visible
           className="absolute z-50"
           style={{ left: cursorPos.x - rect.left, top: cursorPos.y - rect.top, transform: "translate(-50%, -50%)" }}
         >

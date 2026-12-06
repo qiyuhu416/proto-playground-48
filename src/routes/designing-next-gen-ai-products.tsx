@@ -7,7 +7,7 @@ import { ArticleRefCard } from "./-ArticleRefCard";
 import { ArticleContent, ArticleHeading2, HighlightedText } from "@/components/ArticleContent";
 
 
-import { Eyebrow } from "@/components/system";
+import { Eyebrow, ZoomableImg } from "@/components/system";
 export const Route = createFileRoute("/designing-next-gen-ai-products")({
   head: () => ({
     meta: [
@@ -426,7 +426,7 @@ function ArticleComponent() {
             Some people like to analyze it from a business perspective (when the cost of failure is high, when human judgment is irreplaceable, etc) but one day I really feel the AI fatigue and just created this table to summarize feeling from my personal experience and what I've heard from others.
           </p>
 
-          <img
+          <ZoomableImg
             src="/articles/ai-fatigue.png"
             alt="AI fatigue by feeling"
             className="w-full rounded-lg my-8 border border-border"

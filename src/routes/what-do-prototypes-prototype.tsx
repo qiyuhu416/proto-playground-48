@@ -6,7 +6,7 @@ import { ArticleRefCard } from "./-ArticleRefCard";
 import { HELLO_HUMANS } from "./-helloHumansData";
 import { ArticleContent, ArticleHeading2, HighlightedText } from "@/components/ArticleContent";
 
-import { Eyebrow, Panel } from "@/components/system";
+import { Eyebrow, Panel, ZoomableImg } from "@/components/system";
 export const Route = createFileRoute("/what-do-prototypes-prototype")({
   head: () => ({
     meta: [
@@ -57,17 +57,17 @@ function ArticleComponent() {
 
           <div className="not-prose my-10">
             <Panel kind="callout" className="flex flex-col items-center gap-4">
-              <img
+              <ZoomableImg
                 src="/articles/prototype-triangle.png"
                 alt="Figure 1. A model of what prototypes prototype — Role, Implementation, Look and feel"
-                className="w-full max-w-md mx-auto"
+                className="w-full max-w-md mx-auto rounded-lg border border-border"
               />
               <p className="text-xs text-subtle-foreground text-center">
-                Fig. 1 — Houde & Hill,{" "}
+                Figure 1 from Stephanie Houde and Charles Hill. 1997.{" "}
                 <a href="https://hci.stanford.edu/courses/cs247/2012/readings/WhatDoPrototypesPrototype.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-muted-foreground">
-                  "What Do Prototypes Prototype?"
-                </a>
-                {" "}(1997). Stanford HCI.
+                  What do prototypes prototype?
+                </a>{" "}
+                In Handbook of Human-Computer Interaction (2nd ed.), Elsevier, 367–381.
               </p>
             </Panel>
           </div>

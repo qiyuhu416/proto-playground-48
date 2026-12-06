@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 // This used to be its own standalone dark-theme grid page — superseded by
-// the quadrant-embedded Reflection Notes carousel (List tab). The route
+// the quadrant-embedded Conceptual Models carousel (List tab). The route
 // stays (it's an existing shared/bookmarked link) but now renders the same
 // Index page as every other deep link; QuadrantSection's initial-jump
 // effect special-cases this exact path to land on the "reflection" quadrant
@@ -9,10 +9,10 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/_landing/reflection-notes")({
   head: () => ({
     meta: [
-      { title: "Reflection Notes — Qiyu x AI interaction" },
+      { title: "Conceptual Models — Qiyu x AI interaction" },
       {
         name: "description",
-        content: "All reflection notes — dated thoughts, sketches, and observations on design and AI.",
+        content: "All conceptual models — dated thoughts, sketches, and observations on design and AI.",
       },
     ],
   }),

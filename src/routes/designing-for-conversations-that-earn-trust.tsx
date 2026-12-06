@@ -14,7 +14,7 @@ import {
   ExternalLink,
 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
-import { Carousel, Eyebrow, Panel } from "@/components/system";
+import { Carousel, Eyebrow, Panel, CarouselCard, Note } from "@/components/system";
 import {
   ZoomImage,
   FigureRow,
@@ -86,7 +86,7 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
-        question={{ label: "Research question", text: "How do affiliation behaviors impact users' trust, satisfaction, and willingness to use the bot?" }}
+        question={{ label: "Research Topic", text: "Who should the bot listen to? How should it communicate its affiliation?" }}
         title={ARTICLE_META["designing-for-conversations-that-earn-trust"].title}
         meta="Bot for Multi-Stakeholder Eldercare"
         heroContent={<StakeholderMap bare />}
@@ -113,11 +113,11 @@ function ArticleComponent() {
                 question formation and theoretical exploration to study design, field research, and
                 qualitative analysis.
               </p>
-              <p className="mb-0 text-sm italic text-muted-foreground">
+              <Note>
                 The research remains unpublished. The examples below come from my desktop research,
                 conceptual explorations, and personal reflections rather than confidential
                 participant data.
-              </p>
+              </Note>
             </>
           }
         />
@@ -146,16 +146,6 @@ function ArticleComponent() {
           imageClassName="max-w-[60%]"
         />
 
-        {/* TODO: verify the interview count before featuring it. This page said 15+ here but "10+" in the field-research accordion.
-        <StatRow
-          stats={[
-            { n: "8", label: "Month" },
-            { n: "10+", label: "Storyboards" },
-            { n: "15+", label: "Older adults interviewed" },
-          ]}
-        />
-        */}
-
         {/* 03 · Research outcomes */}
         <ArticleHeading2 id={sectionId("Research Outcomes")}>Individual Outcomes</ArticleHeading2>
         <Carousel
@@ -163,14 +153,12 @@ function ArticleComponent() {
           slides={outcomes.map((o) => ({
             id: o.id,
             content: (
-              <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 text-lg font-semibold leading-7 text-foreground">{o.title}</p>
-                <p className="m-0 text-muted-foreground">{o.text}</p>
+              <CarouselCard title={o.title} text={o.text}>
                 <ZoomImage src={o.src} alt={o.alt} caption={o.caption} className="my-0" />
                 {o.flow && (
                   <p className="m-0 text-sm text-muted-foreground">{o.flow.join(" → ")}</p>
                 )}
-              </Panel>
+              </CarouselCard>
             ),
           }))}
         />
@@ -212,7 +200,7 @@ function ArticleComponent() {
 
         {/* 04 · How "being on someone's side" became studyable */}
         <ArticleHeading2 id={sectionId("How being on someone's side became studyable")}>
-          How “being on someone's side” became studyable
+            Narrowing down the research question took a loooong time
         </ArticleHeading2>
         <ArticleLead>
           The idea was too broad to study. I needed specific bot behaviors that could be varied.
@@ -249,11 +237,11 @@ function ArticleComponent() {
 
         {/* 05 · What we did in the field */}
         <ArticleHeading2 id={sectionId("What I did in the field")}>
-          What I did in the field
+          Field Research & Qiyu & The Elders
         </ArticleHeading2>
         <p>
-          Each scenario became a storyboard at two levels of bot involvement, so people could react
-          to what the bot does, not to the idea of a bot.
+          I help designed storyboards used in the interview. First I list out possible scenarios in robot involvements, and each scenario became a storyboard at two levels of bot involvement, so people could react
+          to what the bot does, not to the detailed look & feel of a bot.
         </p>
         <ZoomImage
           src={A + "fall-p09-impact-tree.png"}
@@ -261,10 +249,16 @@ function ArticleComponent() {
           caption="One scenario, two paths: should the bot tell the kid? I traced short- and long-term effects of each."
         />
         <p>
-          I took turns with Mai Lee interviewing older adults at a senior center. Each session
+          I then took turns with Mai Lee interviewing older adults at a senior center. Each session
           combined personal stories, storyboard speed dating and a short survey. The proposed trust
           study above is a proposal, not part of this fieldwork.
         </p>
+        <StatRow
+          stats={[
+            { n: "10+", label: "older adults interviewed at a senior center" },
+            { n: "~8", label: "insights summarized from affinity clustering" },
+          ]}
+        />
         <ZoomImage
           src={A + "spring-p08-memory-impairment-scenarios.png"}
           alt="Scenarios for memory impairment worsening, organized by area of daily life"
@@ -374,7 +368,7 @@ function ArticleComponent() {
           items={[
             {
               stage: "Question Formation",
-              title: "Literature Review & Stakeholder Mapping",
+              title: "Start with a scope this huge: how do I and the team choose a question worth asking?",
               children: (
                 <>
                   <Insight>What I did in the literature review</Insight>
@@ -434,7 +428,7 @@ function ArticleComponent() {
             },
             {
               stage: "Theoretical Grounding",
-              title: "Conceptual Modeling",
+              title: "Defining “on your side” in Human-Robot relationships started with Human-Human relationships",
               children: (
                 <>
                   <Insight>
@@ -518,7 +512,7 @@ function ArticleComponent() {
             },
             {
               stage: "Research Design",
-              title: "Narrowing the scope & storyboarding as the medium",
+              title: "Storyboards, SpeedDating, Mixed-method Research",
               children: (
                 <>
                   <Insight>Whose definition of “appropriate behavior” am I using?</Insight>
@@ -597,7 +591,7 @@ function ArticleComponent() {
             },
             {
               stage: "Research Conduct",
-              title: "Mixed-Method Field Research",
+              title: "Interviewing humans is always interesting but also a bit messy",
               children: (
                 <>
                   <Insight>Talking to real humans @ Vintage Center was my favorite part.</Insight>
@@ -622,12 +616,12 @@ function ArticleComponent() {
             },
             {
               stage: "Analysis",
-              title: "Affinity Clustering & Qualitative Synthesis",
+              title: "Affinity clustering, and then questioning the clusters",
               children: (
                 <>
                   <Insight>Finding common themes v.s. understanding individual humans.</Insight>
                   <Body>
-                    After the interviews, Mai Lee, another co-author, and I affinity-clustered
+                    After the interviews, Mai Lee, 2 more researchers (Alicia, Eujena), and I affinity-clustered
                     participant responses to look for patterns across scenarios.
                   </Body>
                   <AffinityFlow />

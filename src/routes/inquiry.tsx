@@ -10,7 +10,7 @@ import {
   HighlightedText,
 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
-import { Carousel, Panel } from "@/components/system";
+import { Carousel, Panel, CarouselCard, Note } from "@/components/system";
 import { Body, StatRow, ZoomImage } from "@/components/AiCaringVisuals";
 
 export const Route = createFileRoute("/inquiry")({
@@ -69,7 +69,7 @@ function ArticleComponent() {
     <ArticleLayout cover>
       <ArticleHeader
         question={{
-          text: "Can AI help me dig into what matters to me, while I stay the one who decides what my words mean?",
+          text: "How can AI ask about patterns and contradictions in someone's writing while leaving the interpretation up to them?",
         }}
         title={ARTICLE_META["inquiry"].title}
         meta="Inquiry · macOS app · Independent · 2026"
@@ -92,9 +92,9 @@ function ArticleComponent() {
                 self-inquiry, for myself. I wrote the process it follows and built the app in
                 SwiftUI, using the official A2UI Swift runtime for the question cards.
               </p>
-              <p className="mb-0 text-sm italic text-muted-foreground">
+              <Note>
                 The screenshots and video use a demo document of my own writing.
-              </p>
+              </Note>
             </>
           }
         />
@@ -120,9 +120,7 @@ function ArticleComponent() {
 
         <StatRow
           stats={[
-            { n: "4", label: "response formats" },
-            { n: "3", label: "demo languages" },
-            { n: "0", label: "network requests in demo mode" },
+            { n: "0", label: "network requests in demo mode, so what I write never leaves my machine" },
           ]}
         />
 
@@ -151,13 +149,9 @@ function ArticleComponent() {
           slides={rounds.map((r, i) => ({
             id: r.id,
             content: (
-              <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 text-lg font-semibold leading-7 text-foreground">
-                  {i + 1}. {r.title}
-                </p>
-                <p className="m-0 text-muted-foreground">{r.text}</p>
+              <CarouselCard step={i + 1} title={r.title} text={r.text}>
                 <ZoomImage src={r.src} alt={r.alt} caption={r.caption} className="my-0" />
-              </Panel>
+              </CarouselCard>
             ),
           }))}
         />

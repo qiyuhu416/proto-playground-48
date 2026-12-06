@@ -13,8 +13,8 @@ import {
   HighlightedText,
   SiteLink,
 } from "@/components/ArticleContent";
-import { Carousel, Panel } from "@/components/system";
-import { StatRow, ZoomImage } from "@/components/AiCaringVisuals";
+import { Carousel, Panel, CarouselCard, Note } from "@/components/system";
+import { ZoomImage } from "@/components/AiCaringVisuals";
 
 export const Route = createFileRoute("/cut-to-the-chase")({
   head: () => ({
@@ -92,7 +92,7 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
-        question={{ text: "How might we connect work and life, so one does not drain the other?" }}
+        question={{ text: "What do I notice about my reasoning when AI stages a dialogue between my \u201crational\u201d and \u201cirrational\u201d selves?" }}
         title={ARTICLE_META["cut-to-the-chase"].title}
         meta="Personal AI OS · Independent · Strange Demo"
         heroContent={
@@ -107,7 +107,7 @@ function ArticleComponent() {
 
       <ArticleContent>
         <ArticleHeading2 id={sectionId("Why am I here, doing what I am doing?")}>
-          Why am I here, doing what I am doing?
+          How might I connect the dot more intentionally?
         </ArticleHeading2>
         <p>
           My mind never stops. Work, friends, job hunting, exercise, my cat, and always one question
@@ -123,14 +123,6 @@ function ArticleComponent() {
           caption="My own mind map. Learning, value and goal connect topics across work and life."
         />
 
-        <StatRow
-          stats={[
-            { n: "5", label: "commands I use every day" },
-            { n: "1", label: "orchestrator that routes them" },
-            { n: "1", label: "Obsidian vault as memory" },
-          ]}
-        />
-
         <ContextBox
           summary={
             <>
@@ -139,10 +131,10 @@ function ArticleComponent() {
                 an Obsidian vault, and used it myself for work and life. I presented it as “The
                 unstoppable mind” at Strange Demo.
               </p>
-              <p className="mb-0 text-sm italic text-muted-foreground">
+              <Note>
                 The screenshots are from my own vault. I blurred colleagues' names and internal tool
                 names.
-              </p>
+              </Note>
             </>
           }
         />
@@ -157,14 +149,17 @@ function ArticleComponent() {
           slides={commands.map((c) => ({
             id: c.id,
             content: (
-              <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 text-lg font-semibold leading-7 text-foreground">
-                  <Skill>{c.skill}</Skill>
-                  <span className="ml-2">{c.title}</span>
-                </p>
-                <p className="m-0 text-muted-foreground">{c.text}</p>
+              <CarouselCard
+                title={
+                  <>
+                    <Skill>{c.skill}</Skill>
+                    <span className="ml-2">{c.title}</span>
+                  </>
+                }
+                text={c.text}
+              >
                 <ZoomImage src={c.src} alt={c.alt} caption={c.caption} className="my-0" />
-              </Panel>
+              </CarouselCard>
             ),
           }))}
         />
@@ -262,6 +257,10 @@ function ArticleComponent() {
         <ArticleHeading2 id={sectionId("Things I'm still thinking about")}>
           Things I'm still thinking about
         </ArticleHeading2>
+        <p>
+          This is a system I built for one person, me, and I use it every day. It shows what works for
+          me, not what would work for someone else.
+        </p>
         <ArticleHeading3>From designing products, to experiences, to life</ArticleHeading3>
         <p>
           I used to design products. Then experiences. Building this made me wonder whether the next

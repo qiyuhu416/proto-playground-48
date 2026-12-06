@@ -4,7 +4,7 @@
 export type QuadrantId = "work" | "hhi" | "help-others" | "reflection";
 
 // Deep-link slugs — match the quadrants' own canonical Overview labels
-// (QuadrantSection's OVERVIEW_LABELS: "Grow myself" / "Understand Others" /
+// (QuadrantSection's OVERVIEW_LABELS: "Play with AI" / "Understand Others" /
 // "Inspire Others" / "Understand myself"), lowercased/hyphenated, so a URL
 // like "/inspire-others" reads the same as the label the quadrant already
 // shows itself. QuadrantSection reads the path on mount to jump straight
@@ -39,7 +39,7 @@ export function cardLinkId(card: Pick<DestinationCard, "title" | "slug" | "linkS
 }
 
 // One of the "understand myself" (reflection) quadrant's 2 parallel cards —
-// the other, "Reflection Notes", is defined alongside this one in
+// the other, "Conceptual Models", is defined alongside this one in
 // QuadrantSection (it needs a click handler, not just data). This one has
 // nothing inside the site to jump to, just an external link — same
 // generic externalLink-only card pattern every other quadrant already uses.
@@ -194,6 +194,8 @@ export interface DestinationCard {
   size?: "small" | "large";
   /** Shown in the card tile in place of a thumbnail: text such as "</>", or "speech" for a speech-bubble icon. */
   symbol?: string;
+  /** a ready-made picture that IS the small card's whole tile (e.g. the App Store icon) */
+  iconImage?: string;
   /** Opens a custom modal body from StatementModals instead of plain `description` text. */
   richBody?: "personal-statement";
   slug?: string; // if present, routed through onCardClick (existing article modal)
@@ -222,6 +224,9 @@ export interface DestinationCard {
   // a time, swipeable) — for a multi-step flow, or just several standalone
   // snapshots, where a single image/video isn't enough to carry it.
   gallery?: { src: string; caption: string }[];
+  /** numbered references; "[n]" in the description becomes a linked marker, the list shows under the text */
+  references?: { n: number; title: string; href: string; external?: boolean }[];
+  figure?: { src: string; caption: string };
   // Shown on the cursor-tracking crosshair lines while this card is hovered
   // (same technique as the original work matrix's pillarTheme/workType hover
   // labels). Optional — quadrants without this kind of axis data just show
@@ -242,9 +247,9 @@ export interface DestinationCard {
 
 export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   {
-    title: "AI affiliation in eldercare",
-    subtitle: "AI-CARING",
-    x: 0.4, y: 0.4,
+    title: "AI Affiliation in Eldercare",
+    subtitle: "AI-Caring Inst. Research Lab",
+    x: 0.36, y: 0.39,
     size: "large",
     yAxisLabel: "N(human) > 2",
     xAxisLabel: "DISCOMFORT LEVEL: 16%",
@@ -252,9 +257,9 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
     slug: "designing-for-conversations-that-earn-trust",
   },
   {
-    title: "Reimagine the Chatbot",
-    subtitle: "Apple",
-    x: 0.2, y: 0.69,
+    title: "A Chatbot Beyond the Chat Box?",
+    subtitle: "Apple R&D",
+    x: 0.19, y: 0.69,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 14%",
     size: "large",
@@ -262,9 +267,9 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
     slug: "reimagining-the-chatbot",
   },
   {
-    title: "Cut to the Chase",
-    subtitle: "My AIOS",
-    x: 0.6, y: 0.68,
+    title: "Cut to the chase",
+    subtitle: "/rational-self",
+    x: 0.64, y: 0.68,
     size: "large",
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 78%",
@@ -272,9 +277,10 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
     slug: "cut-to-the-chase",
   },
   {
-    title: "Don't Answer Me",
+    title: "Don’t Answer Me",
     subtitle: "Claude Code Skill",
-    x: 0.8, y: 0.7,
+    linkSlug: "don-t-answer-me",
+    x: 0.8, y: 0.4,
     comingSoon: true,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 32%",
@@ -284,24 +290,24 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   },
   {
     title: "Ask Harsh Questions",
-    subtitle: "Inquiry · macOS app",
-    x: 0.90, y: 0.7,
+    subtitle: "Mac App",
+    x: 0.9, y: 0.65,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 84%",
     thumbnail: "/articles/inquiry/inquiry-poster.jpg",
     slug: "inquiry",
   },
   {
-    title: "How Robots Join the Conversation",
+    title: "Robot = Teammate",
     symbol: "speech",
-    subtitle: "Cornell · Human–Robot Interaction",
+    subtitle: "Pitch, Tone, and Timing · Research Labs x 2",
     slug: "how-robots-join-the-conversation",
-    x: 0.56, y: 0.34,
+    x: 0.56, y: 0.38,
   },
   {
-    title: "Call Out the Elephant",
-    subtitle: "Independent",
-    x: 0.9, y: 0.5,
+    title: "Call Out the Elephant in the Room",
+    subtitle: "Very Personal Project",
+    x: 0.9, y: 0.41,
     yAxisLabel: "N(human) = 2",
     xAxisLabel: "DISCOMFORT LEVEL: 90%",
     thumbnail: "/articles/between-us-reveal-gap.jpg",
@@ -357,15 +363,7 @@ export const HELP_OTHERS_CARDS: DestinationCard[] = [
     title: "Events I've Hosted @ Apple",
     x: 0.8, y: 0.7,
     thumbnail: "/articles/events-thumb.svg",
-    description:
-      "I like hosting these because nobody has to prepare anything — just show up, see what people are actually building/thinking about lately, and leave with something to steal. A few I've run:",
-    gallery: [
-      { src: "/articles/events-apple-1.jpg", caption: "Vibe Coding & Designing — an outdoor AP meetup for anyone using AI in design/dev. 22 people showed up." },
-      { src: "/articles/events-apple-2.jpg", caption: "Claude Code Chat — a quick 30-min sync on what's new (agent teams, the AGUI concept) since things move so fast." },
-      { src: "/articles/events-apple-3.jpg", caption: "Fun Projects Show and Tell — 5-min demos of whatever people vibe-coded for fun, doesn't have to be work-related." },
-      { src: "/articles/events-apple-4.jpg", caption: "Where to Use AI and Where to NOT — an open chat on AI's limits, hallucinations, and when it actually helps vs. just feels easier." },
-      { src: "/articles/events-apple-5.jpg", caption: "What's New, Lunch @ Alves — Tracy's idea for a recurring lunch just to talk about what's new in the market, no agenda." },
-    ],
+    slug: "events-at-apple",
   },
   {
     title: "Snack Website",

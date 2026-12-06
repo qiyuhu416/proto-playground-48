@@ -5,7 +5,7 @@ import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
 import { ArticleContent, ArticleHeading2, HighlightedText, ProcessSection, OutcomeSection, ContextBox, Bold } from "@/components/ArticleContent";
 
-import { Carousel, Eyebrow, Media, Panel } from "@/components/system";
+import { Carousel, CarouselCard, Eyebrow, Media, Panel, ZoomableImg } from "@/components/system";
 export const Route = createFileRoute("/design-as-a-research-tool")({
   head: () => ({
     meta: [
@@ -23,7 +23,7 @@ function CaseStudyComponent() {
   return (
     <ArticleLayout cover>
         <ArticleHeader
-          question={{ text: "Why were drivers ignoring a service built to help them, and what would actually change their behavior?" }}
+          question={{ text: "What do drivers notice, understand, and trust when deciding whether to use a smart loading zone?" }}
           title={ARTICLE_META["design-as-a-research-tool"].title}
           meta="Case Study"
           heroImage="/articles/design-research-hero.jpg"
@@ -33,6 +33,7 @@ function CaseStudyComponent() {
         <ArticleContent>
 
 
+          <ArticleHeading2 id={sectionId("Problem")}>Problem</ArticleHeading2>
           <ContextBox
             summary={
               <>
@@ -41,8 +42,21 @@ function CaseStudyComponent() {
             }
             team="Research team + stakeholders"
           />
+          <Media
+            className="my-block"
+            src="/articles/design-research-2.png"
+            alt="Map of Smart Loading Zone locations across Pittsburgh"
+            caption={
+              <>
+                Smart Loading Zones across Pittsburgh. See{" "}
+                <a href="https://www.automotus.ai/smart-loading-zones-pittsburgh" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+                  how the zones work
+                </a>{" "}
+                on the Automotus site.
+              </>
+            }
+          />
 
-          <ArticleHeading2 id={sectionId("Problem")}>Problem</ArticleHeading2>
           <p>
             The Parking Authority had questions that surveys couldn't answer:
           </p>
@@ -74,6 +88,12 @@ function CaseStudyComponent() {
                       <li><Bold>Text-based messaging system</Bold> — The fastest way to reach drivers already on the go</li>
                       <li><Bold>Redesigned signage</Bold> — Clearer, color-coded, immediately understandable</li>
                     </ul>
+                    <Media
+                      className="my-block"
+                      src="/articles/slz-service-model.png"
+                      alt="The existing SLZ flow compared with our design: text to the system, a reminder, a notice when free time ends, and a link to pay"
+                      caption="The existing flow asks drivers to create an account and deposit money up front. Our design starts with a text, reminds them before free time ends, and sends a link to pay after they leave."
+                    />
                   </>
                 )
               },
@@ -84,15 +104,14 @@ function CaseStudyComponent() {
                 children: (
                   <>
                     <ul>
-                      <li><Bold>SUS score of 90.3%</Bold> on final service prototype (excellent usability threshold)</li>
-                      <li><Bold>Projected 40% increase in SLZ adoption</Bold> based on behavioral testing</li>
-                      <li><Bold>Reduced support calls</Bold> — Clearer signage meant fewer confused drivers</li>
+                      <li><Bold>SUS score of 90.3%</Bold> on the final service prototype (excellent usability threshold)</li>
                     </ul>
 
-                    <img
-                      src="/articles/design-research-2.png"
-                      alt="Research findings and empathy maps"
-                      className="w-full rounded-2xl my-8"
+                    <Media
+                      className="my-block"
+                      src="/articles/slz-service-design.png"
+                      alt="The final service: an informative sign, automated text messages during parking, and low-commitment payment through the browser"
+                      caption="The final service: an informative sign, automated texts during parking, and low-commitment payment in the browser."
                     />
                   </>
                 )
@@ -110,7 +129,7 @@ function CaseStudyComponent() {
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
                       <div>
-                        <img
+                        <ZoomableImg
                           src="/articles/slz-survey-poster.png"
                           alt="Survey poster recruiting Pittsburgh SLZ study participants"
                           className="w-full rounded-xl border border-border object-cover"
@@ -119,7 +138,7 @@ function CaseStudyComponent() {
                         <p className="text-xs text-subtle-foreground mt-2 text-center">Survey Posters</p>
                       </div>
                       <div>
-                        <img
+                        <ZoomableImg
                           src="/articles/slz-onsite-observation.png"
                           alt="Researchers conducting on-site observation at a Pittsburgh loading zone"
                           className="w-full rounded-xl border border-border object-cover"
@@ -128,7 +147,7 @@ function CaseStudyComponent() {
                         <p className="text-xs text-subtle-foreground mt-2 text-center">On-site Observation</p>
                       </div>
                       <div className="md:col-span-2">
-                        <img
+                        <ZoomableImg
                           src="/articles/slz-intercept-interviews.png"
                           alt="Researchers conducting intercept interviews with drivers"
                           className="w-full rounded-xl border border-border object-cover"
@@ -169,26 +188,26 @@ function CaseStudyComponent() {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
-                      <img src="/articles/slz-speeddating-1.png" alt="Speed dating concept storyboard 1" className="w-full rounded-xl border border-border" />
-                      <img src="/articles/slz-speeddating-2.png" alt="Speed dating concept storyboard 2" className="w-full rounded-xl border border-border" />
+                      <ZoomableImg src="/articles/slz-speeddating-1.png" alt="Speed dating concept storyboard 1" className="w-full rounded-xl border border-border" />
+                      <ZoomableImg src="/articles/slz-speeddating-2.png" alt="Speed dating concept storyboard 2" className="w-full rounded-xl border border-border" />
                     </div>
 
                     <p className="text-sm font-semibold text-foreground mt-10 mb-4">Physical artifacts from speed dating</p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
                       <div>
-                        <img src="/articles/slz-kiosk-artifact.png" alt="Physical Kiosk prototype — get ticket, go on errands, scan upon return" className="w-full rounded-xl border border-border" />
+                        <ZoomableImg src="/articles/slz-kiosk-artifact.png" alt="Physical Kiosk prototype — get ticket, go on errands, scan upon return" className="w-full rounded-xl border border-border" />
                         <p className="text-xs text-subtle-foreground mt-2"><Bold>Physical Kiosk</Bold> — get ticket → go on their errands → scan ticket upon return</p>
                       </div>
                       <div>
-                        <img src="/articles/slz-digital-artifact.png" alt="Digital Automated System — SMS onboarding and reminders during parking" className="w-full rounded-xl border border-border" />
+                        <ZoomableImg src="/articles/slz-digital-artifact.png" alt="Digital Automated System — SMS onboarding and reminders during parking" className="w-full rounded-xl border border-border" />
                         <p className="text-xs text-subtle-foreground mt-2"><Bold>Digital Automated System</Bold> — receive onboarding instructions and reminders during parking</p>
                       </div>
                     </div>
 
                     <p className="text-sm font-semibold text-foreground mt-10 mb-4">Testing with physical artifacts</p>
 
-                    <img src="/articles/slz-testing.png" alt="Testing physical kiosk prototype with drivers on the street" className="w-full rounded-xl border border-border my-4" />
+                    <ZoomableImg src="/articles/slz-testing.png" alt="Testing physical kiosk prototype with drivers on the street" className="w-full rounded-xl border border-border my-4" />
                   </>
                 )
               },
@@ -203,7 +222,7 @@ function CaseStudyComponent() {
                       <li><Bold>Behavioral metrics</Bold> — Tracking what drivers actually did, not just what they said they'd do</li>
                     </ul>
 
-                    <img
+                    <ZoomableImg
                       src="https://cdn.prod.website-files.com/67c5d8790deeb0d30e1c5bad/67d9caafd2d752ef4ae57451_Frame%2093%20(1).png"
                       alt="Research methodology diagram"
                       className="w-full rounded-2xl my-8 border border-border"
@@ -284,11 +303,15 @@ function CaseStudyComponent() {
               },
             ].map((item, i) => ({
               id: String(i),
-              content: <Media src={item.src} alt={item.alt} caption={item.caption} />,
+              content: (
+                <CarouselCard text={item.caption}>
+                  <Media src={item.src} alt={item.alt} className="my-0" />
+                </CarouselCard>
+              ),
             }))}
           />
 
-          <ArticleHeading2 id={sectionId("Why Design Was Essential")}>Why Design Was Essential</ArticleHeading2>
+          <ArticleHeading2 id={sectionId("Why Design Was Essential")}>The Role of Paper Prototypes</ArticleHeading2>
 
           <p>
             Traditional research methods would have confirmed the obvious: drivers want efficient parking. But design as research revealed the non-obvious: <Bold>drivers will default to hazard lights rather than learn a new system if the system seems confusing.</Bold>

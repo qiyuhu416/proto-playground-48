@@ -23,7 +23,7 @@ const ExternalA = ({ href, children }: { href: string; children: ReactNode }) =>
   </a>
 );
 
-type RefItem = { n: number; title: ReactNode; href: string; external?: boolean };
+export type RefItem = { n: number; title: ReactNode; href: string; external?: boolean };
 
 /**
  * A footnote marker. Clicking it goes straight to the page it cites (same tab for pages of this
@@ -45,7 +45,7 @@ const Ref = ({ n, list = REFERENCES }: { n: number; list?: RefItem[] }) => {
 };
 
 /** The numbered list of everything cited above. */
-const ReferenceList = ({ title, list }: { title: string; list: RefItem[] }) => (
+export const ReferenceList = ({ title, list }: { title: string; list: RefItem[] }) => (
   <div className="mt-section border-t border-border pt-paragraph">
     <h3 className="m-0 mb-related text-base font-semibold">{title}</h3>
     <ol className="m-0 flex list-none flex-col gap-related p-0 text-base leading-6">
@@ -63,12 +63,24 @@ const ReferenceList = ({ title, list }: { title: string; list: RefItem[] }) => (
   </div>
 );
 
+/** Turns "[1]" markers inside a plain string into the same red, linked footnote markers used everywhere else. */
+export const renderWithRefs = (text: string, list: RefItem[]): ReactNode[] =>
+  text.split(/(\[\d+\])/g).map((part, i) => {
+    const m = part.match(/^\[(\d+)\]$/);
+    return m ? <Ref key={i} n={Number(m[1])} list={list} /> : part;
+  });
+
 /** Underlined link text plus its numbered marker, both going to the same page. */
-const Cited = ({ n, list, children }: { n: number; list: RefItem[]; children: ReactNode }) => {
+const Cited = ({ n, list = REFERENCES, children }: { n: number; list?: RefItem[]; children: ReactNode }) => {
   const item = list.find((r) => r.n === n);
   return (
     <>
-      {item && <SiteLink href={item.href}>{children}</SiteLink>}
+      {item &&
+        (item.external ? (
+          <ExternalA href={item.href}>{children}</ExternalA>
+        ) : (
+          <SiteLink href={item.href}>{children}</SiteLink>
+        ))}
       <Ref n={n} list={list} />
     </>
   );
@@ -127,8 +139,9 @@ export function PersonalStatementBody() {
         limitations from within them?”
       </p>
       <p className="m-0">
-        My “interviewer-self” asked me this question through an AI-assisted self-reflection platform{" "}
-        <Ref n={1} /> I built to better understand myself.
+        My “interviewer-self” asked me this question through an{" "}
+        <Cited n={1}>AI-assisted self-reflection platform</Cited> I built to better understand
+        myself.
       </p>
       <p className="m-0">
         Looking back at my decision to move from computer science to HCI, I realize that I've always
@@ -145,13 +158,12 @@ export function PersonalStatementBody() {
         communicating abstract ideas.
       </p>
       <p className="m-0">
-        I also build a model to represent who I am <Ref n={2} />
+        I also build <Cited n={2}>a model to represent who I am</Cited>.
       </p>
       <p className="m-0">
         I used to be quite proud of my ability to think conceptually, but Prof. Jessica Hammer once
         told me during our independent research, “Be careful of this urgency to model everything.
-        The real world tends to be much messier.” It took me quite a few experiences <Ref n={3} />{" "}
-        to understand what she meant. When a model broke, my first instinct was to look for missing
+        The real world tends to be much messier.” It took me <Cited n={3}>quite a few experiences</Cited> to understand what she meant. When a model broke, my first instinct was to look for missing
         variables and build a better model. Over time, I realized that models are high-level
         abstractions, yet human differences often lie in the very details I abstract away. However,
         how might I discover my own unknown unknowns?
@@ -160,28 +172,27 @@ export function PersonalStatementBody() {
         Inspired by research through design, I started treating parts of my life as prototypes. I
         wanted to stay longer in the diverging phase of the Double Diamond: observe more, talk to
         more people, and collect experiences. I developed two approaches through a series of casual
-        projects called “Hello Humans” <Ref n={4} />
+        projects called <Cited n={4}>“Hello Humans”</Cited>.
       </p>
       <ul className="m-0 flex list-disc flex-col gap-related pl-6">
         <li>
           <strong>Unstructured explorations for assumption discovery.</strong> I left a notebook in
           the common area at work where anyone could write whatever came to mind. I chat with people
-          wherever I happen to meet them, for example the company shuttle drivers. I also made a
-          scheduling link <Ref n={5} /> publicly available to anyone interested in having a
+          wherever I happen to meet them, for example the company shuttle drivers. I also made a{" "}
+          <Cited n={5}>scheduling link</Cited> publicly available to anyone interested in having a
           conversation, regardless of who they are.
         </li>
         <li>
-          <strong>Semi-structured explorations for assumption challenging.</strong> I identify
-          existing assumptions <Ref n={6} /> and design experiences to practice letting go of them.
+          <strong>Semi-structured explorations for assumption challenging.</strong> I identify{" "}
+          <Cited n={6}>existing assumptions</Cited> and design experiences to practice letting go of them.
           For example, in one experiment of “let go of the meaning,” a friend and I grabbed two
-          kitchen chairs, found a spot in Alamo Square in San Francisco, and just handed flowers to
-          strangers <Ref n={7} />.
+          kitchen chairs, found a spot in Alamo Square in San Francisco, and just{" "}
+          <Cited n={7}>handed flowers to strangers</Cited>.
         </li>
       </ul>
       <p className="m-0">
         These experiments haven't made me stop creating conceptual models. Instead of creating one
-        big model that explains everything, I now make lots of little drawings <Ref n={8} />,
-        knowing that they can always be redrawn.
+        big model that explains everything, I now make <Cited n={8}>lots of little drawings</Cited>, knowing that they can always be redrawn.
       </p>
       <p className="m-0">I still make models.</p>
       <p className="m-0">
@@ -198,12 +209,12 @@ export function PersonalStatementBody() {
 const SOP_REFERENCES: RefItem[] = [
   {
     n: 1,
-    title: "How Robots Join the Conversation",
+    title: "Timing and Tone in Agent Communication",
     href: "/grow-myself/how-robots-join-the-conversation",
   },
   {
     n: 2,
-    title: "AI affiliation in eldercare",
+    title: "AI Affiliation in Eldercare",
     href: "/grow-myself/designing-for-conversations-that-earn-trust",
   },
   {
@@ -251,8 +262,10 @@ const Passage = ({
     <Tag
       ref={ref as never}
       className={cn(
-        "m-0 transition-colors duration-200",
-        on && "-mx-3 rounded-highlight bg-highlight px-3 py-2",
+        // A whole highlighted passage gets a thin side line, not a background: the line is always
+        // there (transparent) so the text never shifts when it lights up.
+        "m-0 -ml-4 border-l-[3px] border-transparent pl-[13px] transition-colors duration-200",
+        on && "border-highlight",
         className,
       )}
     >

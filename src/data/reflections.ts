@@ -5,9 +5,36 @@ export interface Reflection {
   content: string;
   date: string;
   image?: string;
+  /** plays instead of `image` (muted, looping, autoplay); `image` stays as the poster */
+  video?: string;
+  /** extra pictures shown under the text, each with a caption */
+  references?: { n: number; title: string; href: string; external?: boolean }[];
+  /** one clean picture with a caption, shown under the text */
+  figure?: { src: string; caption: string };
+  /** a captioned carousel of pictures, shown in the note's modal under the text */
+  gallery?: { src: string; caption: string }[];
 }
 
 export const REFLECTIONS: Reflection[] = [
+  {
+    title: "Why I Think Too Abstractly",
+    content:
+      "Many of my friends have told me that I think too abstractly.\n\nToday I figured out why while looking back at a past course assignment. In Sep 2023, the assignment was to draw 10 conceptual models of one everyday situation: getting up before 7am. Ten ideas, ten shapes: a flowchart, an emotion curve, a pie chart, a Venn diagram, a 2×2, a radar chart, a pyramid.\n\nAlmost every one is a picture of people in general: success rate by weekday, reasons, difficulty levels. I reached for a shape before I had a person.",
+    date: "Nov 22, 2026",
+    image: "/articles/reflection-conceptual-models.jpg",
+    gallery: [
+      { src: "/articles/conceptual-model-iteration-1/idea-01.jpg", caption: "1. Get up before 7:00 am on weekdays: a flowchart" },
+      { src: "/articles/conceptual-model-iteration-1/idea-02.jpg", caption: "2. Emotion over one morning of alarms: a curve" },
+      { src: "/articles/conceptual-model-iteration-1/idea-03.jpg", caption: "3. Success rate to get up by 7:00 am, by day of the week: a line chart" },
+      { src: "/articles/conceptual-model-iteration-1/idea-04.jpg", caption: "4. Students who need to get up before 7:00 am: a crowd of people" },
+      { src: "/articles/conceptual-model-iteration-1/idea-05.jpg", caption: "5. Reasons why you get up before 7:00 am: a pie chart" },
+      { src: "/articles/conceptual-model-iteration-1/idea-06.jpg", caption: "6. Difficulty levels: a Venn diagram of noise, sunlight and a bed" },
+      { src: "/articles/conceptual-model-iteration-1/idea-07.jpg", caption: "7. Tools to help get up before 7: a 2×2 of silent/noisy and living/non-living" },
+      { src: "/articles/conceptual-model-iteration-1/idea-08.jpg", caption: "8. What you get if you get up around 7: a radar chart" },
+      { src: "/articles/conceptual-model-iteration-1/idea-09.jpg", caption: "9. Stages of success: a pyramid from no routine to never failed" },
+      { src: "/articles/conceptual-model-iteration-1/idea-10.jpg", caption: "10. Confidence to wake up around 7 over the night: a curve" },
+    ],
+  },
   {
     title: "The Process Is All You Have",
     content: "Life feels like an endless loop of wanting something, chasing it, getting it, feeling happy for a brief moment, and then finding something new to want. And repeat the loop.  -- me listening to Naval Ravikant on a podcast. ",
@@ -22,19 +49,36 @@ export const REFLECTIONS: Reflection[] = [
   },
   // TODO: placeholder text — swap for the real write-up on each of these.
   {
-    title: "That Same Old Professor Slide Template",
+    title: "That Slide Template Professors Usually Use",
     content: "Slides template professors seem to use a lot -- sitting in a lecture 2 years after I finished college",
     date: "Nov 6, 2026",
     image: "/articles/reflection-15.jpg",
   },
   {
     title: "Academic vs Industry Prototypes",
-    content: "Academic v.s. Industry, the role of prototypes in HCI",
-    date: "Nov 7, 2026",
+    content:
+      "Prototypes play different roles in academia and in industry. In academia, a prototype is a medium for producing knowledge, and that knowledge usually reaches beyond the prototype itself [1]. In industry, the prototype itself seems to be the goal, so there is more need to iterate on its look and feel until it is visually polished.\n\nAccording to \"What Do Prototypes Prototype?\" [2], a prototype can explore three things: its role, its look and feel, and its implementation.",
     image: "/articles/reflection-16.jpg",
+    figure: { src: "/articles/prototype-triangle.png", caption: "What a prototype can prototype: its role, its look and feel, and its implementation (Houde and Hill, 1997)." },
+    references: [
+      {
+        n: 1,
+        title:
+          "John Zimmerman, Jodi Forlizzi, and Shelley Evenson. 2007. Research through design as a method for interaction design research in HCI. In Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI '07). ACM, 493–502.",
+        href: "https://dl.acm.org/doi/10.1145/1240624.1240704",
+        external: true,
+      },
+      {
+        n: 2,
+        title:
+          "Stephanie Houde and Charles Hill. 1997. What do prototypes prototype? In Handbook of Human-Computer Interaction (2nd ed.). Elsevier, 367–381.",
+        href: "https://hci.stanford.edu/courses/cs247/2012/readings/WhatDoPrototypesPrototype.pdf",
+        external: true,
+      },
+    ],
   },
   {
-    title: "AI as Crowd Wisdom (or Crowd Bias)",
+    title: "AI as SuperIntelligence (or SuperStupidity)",
     content: "AI = accumulation of the crowd knowledge, which contains and goes beyond both the wisdom and the bias.  \n-- thoughts on the 'super-intelligence or super-stupidity' from Cyborg Lab, MIT",
     date: "Nov 7, 2026",
     image: "/articles/reflection-17.jpg",
@@ -78,6 +122,7 @@ export const REFLECTIONS: Reflection[] = [
     content: "Feeling proud about this error page design",
     date: "Jul 29, 2026",
     image: "/articles/reflection-04.png",
+    video: "/articles/reflection-04-error-page.mp4",
   },
   {
     title: "Finding a Good GenUI Problem",
@@ -256,6 +301,10 @@ export function reflectionToCard(note: Reflection): DestinationCard {
     linkSlug: reflectionSlug(note),
     description: note.content,
     thumbnail: note.image,
+    video: note.video,
+    references: note.references,
+    figure: note.figure,
+    gallery: note.gallery,
     x: 0,
     y: 0,
   };

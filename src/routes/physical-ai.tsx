@@ -4,7 +4,7 @@ import { ArticleLayout } from "@/components/ArticleLayout";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
 import { ArticleContent, ArticleHeading2, HighlightedText, OutcomeSection, ProcessSection, ContextBox, Bold } from "@/components/ArticleContent";
 
-import { Panel } from "@/components/system";
+import { Panel, ZoomableImg } from "@/components/system";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 export const Route = createFileRoute("/physical-ai")({
   head: () => ({
@@ -23,7 +23,7 @@ function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
-          question={{ text: "Where is the right point for AI to step into the hospital-to-lab experience, so errors go down without forcing the technology in?" }}
+          question={{ text: "Where could multimodal sensing help prevent errors during hospital-to-lab specimen handoffs, and where is human judgment still needed?" }}
           title={ARTICLE_META["physical-ai"].title}
           meta="Understanding Behavioral Intent"
           heroImage="/articles/physical-ai-thumb.png"
@@ -106,7 +106,7 @@ function ArticleComponent() {
                       In diagnostic testing, sample collection is critical. A single error cascades through the entire lab process—false results, wasted samples, delayed diagnoses.
                     </p>
 
-                    <img
+                    <ZoomableImg
                       src="/articles/physical-ai-17.png"
                       alt="Diagnostic testing phases and error opportunities"
                       className="w-full rounded-2xl my-8 border border-border"
@@ -116,7 +116,7 @@ function ArticleComponent() {
                       Three phases of the diagnostic journey: pre-analytical (collection), analytical (testing), post-analytical (reporting). The pre-analytical phase is where most errors occur.
                     </p>
 
-                    <img
+                    <ZoomableImg
                       src="/articles/physical-ai-18.png"
                       alt="Current flow showing errors at each step"
                       className="w-full rounded-2xl my-8 border border-border"
@@ -197,7 +197,7 @@ function ArticleComponent() {
                       Therefore, I created the service blueprint to map out the user flow and corresponding AI intervention points.
                     </p>
 
-                    <img
+                    <ZoomableImg
                       src="/articles/physical-ai-21.png"
                       alt="AI capability mapping to errors - short term and long term vision"
                       className="w-full rounded-2xl my-8 border border-border"

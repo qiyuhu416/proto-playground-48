@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * CursorPill — the dark pill that replaces the cursor while hovering something
- * clickable ("Grow myself ↗"). Position it with left/top + translate(-50%,-50%)
+ * clickable ("Play with AI ↗"). Position it with left/top + translate(-50%,-50%)
  * so it is centred exactly on the pointer.
  * tone="dark" (default) on light surfaces; tone="light" over a dark surface.
  *

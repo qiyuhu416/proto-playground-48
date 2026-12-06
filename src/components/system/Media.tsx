@@ -1,5 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { CursorPill } from "./CursorPill";
+import { ZoomableImg } from "./Lightbox";
 
 /**
  * Media — image or video inside a modal.
@@ -114,19 +116,8 @@ export interface MediaProps {
   className?: string;
   /** Makes the picture itself a link to another page of this site. */
   href?: string;
-  /** Short text shown in the cursor pill while hovering the linked picture (browsers cap cursors at 128px wide, so keep it to ~15 characters). */
+  /** Text shown in a cursor pill while hovering the linked picture. The pill is real page content (not a CSS cursor image), so it grows with the text, any length. */
   hrefLabel?: string;
-}
-
-/** A dark pill cursor with a label and an arrow, same look as the external-link cursors in styles.css. */
-function labelCursor(label: string) {
-  const w = Math.min(128, Math.ceil(label.length * 5.9) + 46);
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="36" viewBox="0 0 ${w} 36">` +
-    `<rect x="1" y="1" width="${w - 2}" height="34" rx="17" fill="#111"/>` +
-    `<text font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="white" text-anchor="middle" x="${(w - 24) / 2 + 8}" y="22">${label.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>` +
-    `<g transform="translate(${w - 28},10) scale(0.583)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></g></svg>`;
-  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") ${Math.round(w / 2)} 18, pointer`;
 }
 
 export function Media({
@@ -143,7 +134,14 @@ export function Media({
   href,
   hrefLabel,
 }: MediaProps) {
-  const frame = cn("mx-auto block h-auto max-h-[60vh] w-full rounded-lg bg-muted object-contain");
+  // Cursor pill that follows the pointer over the link; sized by its own text.
+  const linkRef = React.useRef<HTMLAnchorElement>(null);
+  const [pill, setPill] = React.useState<{ x: number; y: number } | null>(null);
+  const trackPill = (e: React.MouseEvent) => {
+    const r = linkRef.current?.getBoundingClientRect();
+    if (r) setPill({ x: e.clientX - r.left, y: e.clientY - r.top });
+  };
+  const frame = cn("mx-auto block h-auto max-h-[60vh] w-full rounded-lg border border-border bg-muted object-contain");
   // With a fixed frame ratio, cap the WIDTH (60vh x ratio) instead of the height, so the frame keeps
   // its exact ratio and every frame of the same ratio ends up the same size — a height cap alone
   // squashed plain media but not the cropped wrapper, so they came out different heights.
@@ -161,14 +159,27 @@ export function Media({
     >
       {href ? (
         <a
+          ref={linkRef}
           href={href}
-          className="block rounded-lg"
-          style={hrefLabel ? { cursor: labelCursor(hrefLabel) } : undefined}
+          target="_top"
+          className="relative block rounded-lg"
+          style={hrefLabel ? { cursor: "none" } : undefined}
           aria-label={hrefLabel ?? alt}
+          onMouseEnter={hrefLabel ? trackPill : undefined}
+          onMouseMove={hrefLabel ? trackPill : undefined}
+          onMouseLeave={hrefLabel ? () => setPill(null) : undefined}
         >
+          {hrefLabel && pill && (
+            <CursorPill
+              className="absolute z-50"
+              style={{ left: pill.x, top: pill.y, transform: "translate(-50%, -50%)" }}
+            >
+              {hrefLabel}
+            </CursorPill>
+          )}
           {(cropLeft && cropLeft > 0) || cropTop > 0 ? (
             <div
-              className="group/media relative mx-auto w-full overflow-hidden rounded-lg bg-muted"
+              className="group/media relative mx-auto w-full overflow-hidden rounded-lg border border-border bg-muted"
               style={style ?? { aspectRatio: "16 / 9" }}
             >
               {/* the media is wider than the frame by 1/(1 - cropLeft), pinned to the right and bottom edges */}
@@ -212,7 +223,7 @@ export function Media({
         <>
           {(cropLeft && cropLeft > 0) || cropTop > 0 ? (
             <div
-              className="group/media relative mx-auto w-full overflow-hidden rounded-lg bg-muted"
+              className="group/media relative mx-auto w-full overflow-hidden rounded-lg border border-border bg-muted"
               style={style ?? { aspectRatio: "16 / 9" }}
             >
               {/* the media is wider than the frame by 1/(1 - cropLeft), pinned to the right and bottom edges */}
@@ -226,10 +237,9 @@ export function Media({
                   }}
                 />
               ) : (
-                <img
+                <ZoomableImg
                   src={src}
                   alt={alt}
-                  draggable={false}
                   className="absolute bottom-0 right-0 max-w-none object-cover"
                   style={{
                     width: `${100 / (1 - (cropLeft ?? 0))}%`,
@@ -249,7 +259,7 @@ export function Media({
               playsInline
             />
           ) : (
-            <img src={src} alt={alt} className={frame} style={style} draggable={false} />
+            <ZoomableImg src={src} alt={alt} className={frame} style={style} />
           )}
         </>
       )}

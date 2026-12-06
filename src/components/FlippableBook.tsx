@@ -122,14 +122,14 @@ type Face =
   // spread), so repeating it on both pages of the same entry is redundant.
   // Still true for a text-only entry's own (only) page.
   | { kind: "text"; entry: Reflection; label: string; content: string; showLabel: boolean }
-  | { kind: "image"; entry: Reflection; label: string; image: string };
+  | { kind: "image"; entry: Reflection; label: string; image: string; video?: string };
 
 function buildFaces(entries: Reflection[]): Face[] {
   const faces: Face[] = [];
   for (const entry of entries) {
     if (entry.image) {
       if (faces.length % 2 === 0) faces.push({ kind: "blank" });
-      faces.push({ kind: "image", entry, label: entry.date, image: entry.image });
+      faces.push({ kind: "image", entry, label: entry.date, image: entry.image, video: entry.video });
       faces.push({ kind: "text", entry, label: entry.date, content: entry.content, showLabel: false });
     } else {
       faces.push({ kind: "text", entry, label: entry.date, content: entry.content, showLabel: true });
@@ -165,7 +165,11 @@ function FaceContent({ face, pageNumber }: { face: Face | undefined; pageNumber:
     <>
       {showLabel && <div className="fbk-date">{face.label}</div>}
       {face.kind === "image" ? (
-        <img src={face.image} alt="" className="fbk-image" />
+        face.video ? (
+          <video src={face.video} poster={face.image} autoPlay loop muted playsInline aria-hidden className="fbk-image" />
+        ) : (
+          <img src={face.image} alt="" className="fbk-image" />
+        )
       ) : (
         <p className="fbk-content">{face.content}</p>
       )}
