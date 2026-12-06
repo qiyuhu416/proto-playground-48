@@ -29,7 +29,7 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
   },
   "call-out-the-elephant-in-the-room": {
     title: "Call Out the Elephant in the Room",
-    sections: ["What are we both quietly assuming?", "Individual Outcomes", "Challenges & Solutions", "Things I'm still thinking about"],
+    sections: ["What are we both quietly assuming?", "How it works", "Challenges & Solutions", "Things I'm still thinking about"],
   },
   "how-robots-join-the-conversation": {
     title: "How Robots Join the Conversation",

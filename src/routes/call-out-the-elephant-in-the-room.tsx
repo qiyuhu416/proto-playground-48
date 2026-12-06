@@ -1,15 +1,10 @@
+import { useEffect, useRef } from "react";
 import { ArticleLayout } from "@/components/ArticleLayout";
 import { createFileRoute } from "@tanstack/react-router";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import {
-  ArticleContent,
-  ArticleHeading2,
-  ArticleHeading3,
-  ArticleLead,
-  ContextBox,
-} from "@/components/ArticleContent";
+import { ArticleContent, ArticleHeading2, ArticleHeading3 } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Panel } from "@/components/system";
 import { Body, StatRow } from "@/components/AiCaringVisuals";
@@ -45,104 +40,183 @@ const Phone = ({ src, alt, caption }: { src: string; alt: string; caption: strin
   </figure>
 );
 
-const outcomes = [
+const steps = [
   {
-    id: "scenario",
-    title: "Turn an abstract feeling into something we can both answer",
-    text: "I built an AI-assisted flow that starts with “What’s on your mind?” The model turns that context into a concrete weekly scenario we can both react to. For example, one person has several deadlines and is unsure how late they’ll need to work. Saved local scenarios make it possible to try the interaction without waiting for a model response.",
-    visual: (
-      <div className="grid grid-cols-2 gap-paragraph">
-        <Phone
-          src={M + "between-us-LLM-starting-point.jpg"}
-          alt="Between Us starting screen: a “What’s on your mind?” prompt"
-          caption="Starting point: a blank “What’s on your mind?” prompt."
-        />
-        <Phone
-          src={M + "between-us-given-context.jpg"}
-          alt="Between Us scenario screen: a concrete weekly situation generated from the prompt"
-          caption="The model turns it into a concrete weekly scenario."
-        />
-      </div>
-    ),
+    id: "scene",
+    title: "Set the scene",
+    text: "AI turns one person’s concern into a concrete situation both can respond to.",
+    src: M + "between-us-given-context.jpg",
+    alt: "Between Us scenario screen: a concrete weekly situation generated from one person’s concern",
+    caption: "A concrete situation, written from one person’s concern.",
   },
   {
-    id: "choose",
-    title: "Give both people space to choose",
-    text: "I designed a split-screen interaction for two people sitting across from each other. One half of the screen rotates so both people can read their side. One person picks what they’d feel good receiving. The other picks what they could realistically do. Each answer stays hidden until both people have committed.",
-    visual: (
-      <Phone
-        src={M + "between-us-compare-options.jpg"}
-        alt="Between Us split screen: the top half is upside down so it reads right-side-up for the person across the table"
-        caption="The two halves face opposite directions."
-      />
-    ),
+    id: "answer",
+    title: "Answer privately",
+    text: "On opposite halves of the phone, one person chooses what they’d like to receive and the other chooses what they could offer.",
+    src: M + "between-us-compare-options.jpg",
+    alt: "Between Us split screen: the top half is upside down so it reads right-side-up for the person across the table",
+    caption: "The two halves face opposite directions.",
   },
   {
     id: "reveal",
-    title: "Reveal the gap in plain language",
-    text: "In the prototype example, I chose “Name the next update.” My partner chose “Respond after Qiyu asks.” Seeing both choices together gave us a specific thing to talk about. I wanted to know when I’d hear from him. He was prepared to respond when I reached out. The reveal ends with the two answers side by side. We take it from there.",
-    visual: (
-      <Phone
-        src={M + "between-us-reveal-gap.jpg"}
-        alt="Between Us reveal screen: both answers side by side, with no score"
-        caption="The reveal: two answers side by side."
-      />
-    ),
+    title: "Reveal together",
+    text: "Once both commit, the app shows their answers side by side.",
+    src: M + "between-us-reveal-gap.jpg",
+    alt: "Between Us reveal screen: both answers side by side, with no score",
+    caption: "The reveal: two answers side by side.",
   },
 ];
+
+/** The future version, left to right: A <-> AI <-> B, and A <-> B talking through the gap directly. */
+const ThirdPerspective = () => (
+  <figure className="my-block m-0">
+    <svg
+      viewBox="0 0 520 190"
+      role="img"
+      aria-label="Person A and Person B each share their account with the AI, which compares accounts and checks evidence. A and B also talk through the gap directly."
+      className="mx-auto w-full max-w-2xl text-foreground"
+    >
+      <defs>
+        <marker
+          id="tp-end"
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto-start-reverse"
+        >
+          <path
+            d="M1 1 L9 5 L1 9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </marker>
+      </defs>
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        markerStart="url(#tp-end)"
+        markerEnd="url(#tp-end)"
+      >
+        <line
+          x1="78"
+          y1="60"
+          x2="182"
+          y2="60"
+          markerStart="url(#tp-end)"
+          markerEnd="url(#tp-end)"
+        />
+        <line
+          x1="338"
+          y1="60"
+          x2="442"
+          y2="60"
+          markerStart="url(#tp-end)"
+          markerEnd="url(#tp-end)"
+        />
+        <path
+          d="M44 82 C 44 150, 476 150, 476 82"
+          markerStart="url(#tp-end)"
+          markerEnd="url(#tp-end)"
+        />
+      </g>
+      <g fill="currentColor" textAnchor="middle" fontSize="13">
+        <text x="44" y="64" fontWeight="600">
+          Person A
+        </text>
+        <text x="260" y="56" fontWeight="600">
+          AI
+        </text>
+        <text x="260" y="72" fontSize="10" opacity="0.65">
+          compares accounts and checks evidence
+        </text>
+        <text x="476" y="64" fontWeight="600">
+          Person B
+        </text>
+        <text x="130" y="48" fontSize="10" opacity="0.65">
+          Shares their account
+        </text>
+        <text x="390" y="48" fontSize="10" opacity="0.65">
+          Shares their account
+        </text>
+        <text x="260" y="148" fontSize="10" opacity="0.65">
+          Talk through the gap
+        </text>
+      </g>
+    </svg>
+  </figure>
+);
+
+/** The opening visual: the demo video, held on its 0:31 frame while the hero is small, then playing from 0:00 with a play bar (muted, looped) once it grows. */
+const POSTER_TIME = 31;
+function HeroVideo({ progress }: { progress: number }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const playing = progress > 0.25;
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (playing) {
+      v.currentTime = 0; // play from the beginning, not from the 0:31 still
+      void v.play().catch(() => {});
+    } else {
+      v.pause();
+      v.currentTime = POSTER_TIME;
+    }
+  }, [playing]);
+  return (
+    <video
+      ref={ref}
+      src={M + "between-us-demo.mp4"}
+      muted
+      loop
+      controls={playing} // the play bar appears once the video starts playing
+      controlsList="nodownload"
+      playsInline
+      preload="auto"
+      onLoadedMetadata={(e) => {
+        if (!playing) e.currentTarget.currentTime = POSTER_TIME;
+      }}
+      aria-label="Demo of the Between Us prototype"
+      className="max-h-[80%] w-auto rounded-2xl border border-border shadow-sm"
+    />
+  );
+}
 
 function ArticleComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
-        question={{ text: "Could I build something that lets two people say what they want in the same situation before either person hears the other’s answer?" }}
+        question={{
+          text: "Could I build something that lets two people say what they want in the same situation before either person hears the other’s answer?",
+        }}
         title={ARTICLE_META["call-out-the-elephant-in-the-room"].title}
         meta="Between Us · Independent iOS prototype · 2026"
-        heroContent={
-          <img
-            src={M + "between-us-reveal-gap.jpg"}
-            alt="Between Us reveal screen: what one person would feel good receiving next to what the other could realistically do"
-            draggable={false}
-            className="max-h-[80%] w-auto rounded-2xl border border-border shadow-sm"
-          />
-        }
+        heroContent={(progress) => <HeroVideo progress={progress} />}
       />
 
       <ArticleContent>
-
-        <ContextBox
-          summary={
-            <>
-              <p>
-                I designed and built Between Us as a personal iOS experiment, then tried it with my
-                partner. I wanted to understand what “feeling connected” meant in a specific moment,
-                especially during a busy week. The prototype put a concrete situation in front of us
-                and gave us each a turn to say what felt realistic from our side.
-              </p>
-              <p className="mb-0 text-sm italic text-muted-foreground">
-                The version shown here starts with one person’s context and supports both people in
-                the split-screen interaction. A separate starting flow for the second person is
-                still open.
-              </p>
-            </>
-          }
-        />
-
         <ArticleHeading2 id={sectionId("What are we both quietly assuming?")}>
           What are we both quietly assuming?
         </ArticleHeading2>
         <p>
-          One person has a week full of deadlines and doesn’t know when they’ll be free. The other
-          would feel more connected if they knew when to expect an update. Both can go through the
-          week thinking their expectations are obvious.
+          I wanted him to tell me when I’d hear from him again. He was happy to reply if I asked.
+          Somehow I thought what I wanted was obvious.
         </p>
-        <p>I kept coming back to this question from my own relationship.</p>
+        <p>
+          So I built a tiny iOS prototype and tried it with him. What would happen if we both had to
+          say what we meant before we saw each other’s answers?
+        </p>
 
         <StatRow
           stats={[
-            { n: "2", label: "people, each answering from their own perspective" },
-            { n: "1", label: "phone, with two halves facing opposite directions" },
-            { n: "1", label: "shared scenario, with both answers shown together" },
+            { n: "2", label: "people" },
+            { n: "1", label: "phone" },
+            { n: "1", label: "shared scenario" },
           ]}
         />
 
@@ -155,20 +229,32 @@ function ArticleComponent() {
           aria-label="Demo of the Between Us prototype"
         />
 
-        <ArticleHeading2 id={sectionId("Individual Outcomes")}>Individual Outcomes</ArticleHeading2>
+        <ArticleHeading2 id={sectionId("How it works")}>How it works</ArticleHeading2>
         <Carousel
-          label="Individual outcomes"
-          slides={outcomes.map((o) => ({
-            id: o.id,
+          label="How it works"
+          slides={steps.map((st, i) => ({
+            id: st.id,
             content: (
               <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 text-lg font-semibold leading-7 text-foreground">{o.title}</p>
-                <p className="m-0 text-muted-foreground">{o.text}</p>
-                {o.visual}
+                <p className="m-0 text-lg font-semibold leading-7 text-foreground">
+                  {i + 1}. {st.title}
+                </p>
+                <p className="m-0 text-muted-foreground">{st.text}</p>
+                <Phone src={st.src} alt={st.alt} caption={st.caption} />
               </Panel>
             ),
           }))}
         />
+        <Panel kind="callout" className="mt-block flex flex-col gap-2 text-base leading-7">
+          <p className="m-0">
+            <span className="text-muted-foreground">I’d like:</span>{" "}
+            <span className="font-semibold">“Name the next update.”</span>
+          </p>
+          <p className="m-0">
+            <span className="text-muted-foreground">He could offer:</span>{" "}
+            <span className="font-semibold">“Respond after Qiyu asks.”</span>
+          </p>
+        </Panel>
 
         <ArticleHeading2 id={sectionId("Challenges & Solutions")}>
           Challenges & Solutions
@@ -177,53 +263,29 @@ function ArticleComponent() {
           keepMounted
           items={[
             {
-              stage: "Question design",
-              title: "What does “connection” mean on a Tuesday?",
+              title: "Are we solving the right problem?",
               children: (
-                <>
-                  <Body>
-                    “Do you feel connected?” gives each person a lot to interpret. A situation with
-                    a deadline, an uncertain schedule, and a choice about when to check in gives us
-                    something we can picture.
-                  </Body>
-                  <Body>
-                    It also makes the model’s framing visible. I can see which part of my concern
-                    made it into the scenario and ask whether that’s the situation I actually wanted
-                    us to talk about.
-                  </Body>
-                </>
+                <Body>
+                  Seeing our answers together made me wonder what I’d been trying to solve. Did we
+                  just need to say what we expected out loud? Or did we actually want different
+                  things? The prototype helped me ask that question. We still had to figure out what
+                  to do with the answer.
+                </Body>
               ),
             },
             {
-              stage: "Interaction design",
-              title: "Whose answer am I giving?",
+              title: "What if only one of us wants to analyze it?",
               children: (
                 <>
                   <Body>
-                    An early version asked one person to guess what the other would choose. In the
-                    version shown here, both people speak for themselves.
+                    I like turning things into scenarios and choices. I literally built an app to do
+                    it. But would the person across from me want to talk about our relationship that
+                    way?
                   </Body>
                   <Body>
-                    I wanted to hear what my partner could offer and give him room to say it before
-                    he saw my preference. The hidden choices and shared reveal made that possible on
-                    a single phone.
-                  </Body>
-                </>
-              ),
-            },
-            {
-              stage: "Facilitation",
-              title: "What should happen after the reveal?",
-              children: (
-                <>
-                  <Body>
-                    I stopped the interaction at two plain-language answers. In our own use, that
-                    was enough to start a conversation about expectations we’d been carrying
-                    quietly.
-                  </Body>
-                  <Body>
-                    I’d be interested in trying an optional next step where both people suggest one
-                    small thing they could try that week.
+                    I could test whether the split screen worked. If only one of us wanted to use
+                    it, what would I actually learn about whether it helped us understand each
+                    other? Would it even make sense to build it for two people?
                   </Body>
                 </>
               ),
@@ -234,19 +296,19 @@ function ArticleComponent() {
         <ArticleHeading2 id={sectionId("Things I'm still thinking about")}>
           Things I'm still thinking about
         </ArticleHeading2>
-        <ArticleHeading3>Whose version of the situation does AI start with?</ArticleHeading3>
+        <ArticleHeading3>Could AI offer a third perspective?</ArticleHeading3>
         <p>
-          The first person to describe a tension gets to frame it. The AI can make that description
-          sound neutral while still carrying forward the first person’s assumptions. If both people
-          could start with their own account, what would the model keep, and what would each person
-          want to correct?
+          I’m still curious what AI could do in the middle, if both people actually wanted it
+          there. Say I remember agreeing on Friday and the text says Saturday. I’d want AI to tell
+          me I got that part wrong and show me the text. How I felt about it is still mine to
+          explain.
         </p>
-        <ArticleHeading3>What happens when the phone goes away?</ArticleHeading3>
+        <ThirdPerspective />
+        <ArticleHeading3>What can I figure out on my own?</ArticleHeading3>
         <p>
-          For me, the interesting question comes after the reveal. A week later, do we have a
-          clearer sense of what the other person needs? Do we bring up a mismatch earlier next time?
-          I’d want to learn whether this interaction changes how we talk when the prototype is out
-          of the room.
+          I was still curious about what I might be missing, so I built Cut to the Chase for
+          myself. I let my “rational self” and “irrational self” talk to each other. Sometimes I
+          just want to hear what I’m telling myself and ask, wait, why am I so sure?
         </p>
 
         <DynamicIslandTOC visible selector=".type-v2 h2, .type-v2 h3, .type-v2 h4" />

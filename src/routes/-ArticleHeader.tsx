@@ -8,7 +8,8 @@ interface ArticleHeaderProps {
   heroImage?: string;
   heroAlt?: string;
   /** A React visual used as the full-screen cover instead of an image file. */
-  heroContent?: ReactNode;
+  /** a built visual; pass a function to receive the scroll progress (0 = small, 1 = fully grown) */
+  heroContent?: ReactNode | ((progress: number) => ReactNode);
   /** v3: the opening question on top with a smaller hero beneath it, both in the first screen; the hero stays and grows as you scroll. */
   question?: { label?: string; text: ReactNode };
 }
@@ -30,18 +31,21 @@ export function ArticleHeader({
   }, []);
 
   const hasHero = Boolean(heroImage || heroContent);
-  const heroNode = heroImage ? (
-    <img src={heroImage} alt={heroAlt || title} className="h-full w-full object-cover" />
-  ) : (
-    heroContent
-  );
+  const heroNode = (p: number) =>
+    heroImage ? (
+      <img src={heroImage} alt={heroAlt || title} className="h-full w-full object-cover" />
+    ) : typeof heroContent === "function" ? (
+      heroContent(p)
+    ) : (
+      heroContent
+    );
   return (
     <>
       {question && hasHero && <QuestionHero question={question}>{heroNode}</QuestionHero>}
       {question && !hasHero && <QuestionBlock question={question} className="pt-12 pb-12" />}
 
       {/* No question: the original cover (grow-on-scroll visual, or full-bleed image). */}
-      {!question && !heroImage && heroContent && <ScrollGrowHero>{heroContent}</ScrollGrowHero>}
+      {!question && !heroImage && heroContent && <ScrollGrowHero>{heroNode(1)}</ScrollGrowHero>}
       {!question && heroImage && (
         <img
           src={heroImage}
@@ -128,11 +132,13 @@ function QuestionBlock({ question, className = "" }: { question: { label?: strin
  * The page runs in an iframe, so 100vh is the modal's height and 100cqw its width.
  */
 const HERO_SCROLL_RANGE = 0.6;
-function QuestionHero({ question, children }: { question: { label?: string; text: ReactNode }; children: ReactNode }) {
+function QuestionHero({ question, children }: { question: { label?: string; text: ReactNode }; children: (progress: number) => ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
   const qRef = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0); // 0 → question + small hero, 1 → full-modal hero
-  const [qh, setQh] = useState(160);
+  const [qh, setQh] = useState(200);
+  const frame = useRef<HTMLDivElement>(null);
+  const [fh, setFh] = useState(0); // the hero frame's own height, so the picture is always sized to fit inside it
 
   useEffect(() => {
     let raf = 0;
@@ -146,8 +152,12 @@ function QuestionHero({ question, children }: { question: { label?: string; text
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    const ro = new ResizeObserver(() => setQh(qRef.current?.offsetHeight ?? 160));
+    const ro = new ResizeObserver(() => {
+      setQh(qRef.current?.offsetHeight ?? 160);
+      setFh(frame.current?.clientHeight ?? 0);
+    });
     if (qRef.current) ro.observe(qRef.current);
+    if (frame.current) ro.observe(frame.current);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
@@ -168,7 +178,7 @@ function QuestionHero({ question, children }: { question: { label?: string; text
       <div className="sticky top-0 h-screen">
         <div
           ref={qRef}
-          className="absolute inset-x-0 top-0 pt-6 pb-6"
+          className="absolute inset-x-0 top-0 pt-16"
           style={{
             opacity: Math.max(0, 1 - p * 1.8),
             transform: `translateY(${-p * 32}px)`,
@@ -178,15 +188,26 @@ function QuestionHero({ question, children }: { question: { label?: string; text
           <QuestionBlock question={question} />
         </div>
         <div
+          ref={frame}
           className="absolute left-1/2 flex -translate-x-1/2 items-center justify-center overflow-hidden bg-muted/50"
           style={{
-            top: `${(1 - p) * (qh + 8)}px`,
-            bottom: `${(1 - p) * 24}px`,
+            top: `${(1 - p) * (qh + 40)}px`,
+            bottom: `${(1 - p) * 64}px`,
             width: `min(100cqw, calc(48rem + (100cqw - 48rem) * ${p}))`,
             borderRadius: `${(1 - p) * 28}px`,
           }}
         >
-          {children}
+          {/* The picture sits a little smaller inside the frame at first (frame size unchanged), and fills it as you scroll. */}
+          <div
+            className="flex h-full w-full min-h-0 items-center justify-center [&>*]:!max-h-[var(--fit)] [&>*]:!max-w-[90%] [&>*]:object-contain"
+            style={{
+              transform: `scale(${0.86 + 0.14 * p})`,
+              // the whole picture must fit inside the frame (with room around it) at every size
+              ["--fit" as string]: fh ? `${Math.round(fh * 0.86)}px` : "80%",
+            }}
+          >
+            {children(p)}
+          </div>
         </div>
       </div>
     </div>
