@@ -9,6 +9,7 @@ import {
   ArticleHeading3,
   ArticleLead,
   ContextBox,
+  ExternalLink,
   HighlightedText,
 } from "@/components/ArticleContent";
 import { Carousel, Panel } from "@/components/system";
@@ -178,9 +179,24 @@ function ArticleComponent() {
         </ArticleHeading2>
         <ArticleLead>AI can do a lot. Do we want it to do everything?</ArticleLead>
         <ZoomImage
-          src={C + "use-cases.png"}
-          alt="The 11 main generative AI use cases, next to my five commands and the ones I have not built yet: schedule, reflect, plan, analyze, write"
-          caption="The 11 main generative AI use cases (Google Research), next to my five commands and the ones I could add."
+          src={C + "ai-capabilities.png"}
+          alt="The 11 main generative AI use cases: generate content, translate, reason, generate code, summarize, rewrite, classify, extract information, answer questions, create images, audio and video, search and retrieve"
+          caption={
+            <>
+              AI can already do all of this: the 11 main Gen AI use cases (
+              <ExternalLink href="https://research.google/">Google Research</ExternalLink>).
+            </>
+          }
+        />
+        <p>
+          I could have turned much more of that into commands. I chose not to. Next to my five,
+          there are others I could have built, such as /schedule, /plan, /analyze, /write and
+          /reflect.
+        </p>
+        <ZoomImage
+          src={C + "skills-not-built.png"}
+          alt="My five commands (morning, note, prepare, debrief, wrapup) in solid outlines, next to five I could have built but chose not to (schedule, plan, analyze, write, reflect) in dashed outlines"
+          caption="Solid: the five commands I built. Dashed: skills I could have created, but chose not to."
         />
         <p>
           Most successful AI products are either{" "}
@@ -193,6 +209,11 @@ function ArticleComponent() {
           /note is the easy kind. Tagging a thought is simple, and it has to be right, so I can find
           it later.
         </p>
+        <ZoomImage
+          src={C + "label-content.png"}
+          alt="A note's properties in Obsidian: person, date, type, domain, tags and connected notes, filled in automatically"
+          caption="What /note adds to a note: person, date, type, domain, tags and links to related notes. The person's name is blurred."
+        />
         <ArticleHeading3>Hard inference: generate prompts</ArticleHeading3>
         <p>
           /debrief is the hard kind. Asking a good question about my own behaviour is never going to
