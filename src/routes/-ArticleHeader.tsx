@@ -9,7 +9,7 @@ interface ArticleHeaderProps {
   heroAlt?: string;
   /** A React visual used as the full-screen cover instead of an image file. */
   heroContent?: ReactNode;
-  /** v2: the opening question, shown first and filling the modal; the hero follows as you scroll. */
+  /** v3: the opening question on top with a smaller hero beneath it, both in the first screen; the hero stays and grows as you scroll. */
   question?: { label?: string; text: ReactNode };
 }
 
@@ -30,19 +30,19 @@ export function ArticleHeader({
   }, []);
 
   const hasHero = Boolean(heroImage || heroContent);
+  const heroNode = heroImage ? (
+    <img src={heroImage} alt={heroAlt || title} className="h-full w-full object-cover" />
+  ) : (
+    heroContent
+  );
   return (
     <>
-      {question && (
-        // Question first. With a hero it fills the whole modal (100vh = the modal's height here),
-        // and the hero comes in as you scroll; without one it is just a generous opening block.
-        <div className={`flex flex-col justify-center pb-12 ${hasHero ? "min-h-screen" : "pt-12"}`}>
-          <p className="mb-tight text-xs font-semibold text-subtle-foreground">{question.label ?? "Problem to solve"}</p>
-          <p className="m-0 text-[32px] font-medium leading-10 tracking-tight text-foreground">{question.text}</p>
-        </div>
-      )}
-      {!heroImage && heroContent && <ScrollGrowHero>{heroContent}</ScrollGrowHero>}
+      {question && hasHero && <QuestionHero question={question}>{heroNode}</QuestionHero>}
+      {question && !hasHero && <QuestionBlock question={question} className="pt-12 pb-12" />}
 
-      {heroImage && (
+      {/* No question: the original cover (grow-on-scroll visual, or full-bleed image). */}
+      {!question && !heroImage && heroContent && <ScrollGrowHero>{heroContent}</ScrollGrowHero>}
+      {!question && heroImage && (
         <img
           src={heroImage}
           alt={heroAlt || title}
@@ -108,6 +108,87 @@ function ScrollGrowHero({ children }: { children: ReactNode }) {
       data-toc-title="Context"
     >
       {children}
+    </div>
+  );
+}
+
+function QuestionBlock({ question, className = "" }: { question: { label?: string; text: ReactNode }; className?: string }) {
+  return (
+    <div className={className}>
+      <p className="mb-tight text-xs font-semibold text-subtle-foreground">{question.label ?? "Problem to solve"}</p>
+      <p className="m-0 text-[32px] font-medium leading-10 tracking-tight text-foreground">{question.text}</p>
+    </div>
+  );
+}
+
+/**
+ * v3 opening: the question on top and a smaller hero beneath it, both inside the first screen of the modal.
+ * The block is sticky for RANGE x the modal height of scrolling: the hero stays put and grows (column width to
+ * the full modal, rounded to square, up to the full height) while the question slides up and fades out.
+ * The page runs in an iframe, so 100vh is the modal's height and 100cqw its width.
+ */
+const HERO_SCROLL_RANGE = 0.6;
+function QuestionHero({ question, children }: { question: { label?: string; text: ReactNode }; children: ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const qRef = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState(0); // 0 → question + small hero, 1 → full-modal hero
+  const [qh, setQh] = useState(160);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const top = outer.current?.getBoundingClientRect().top ?? 0;
+        setP(Math.min(1, Math.max(0, -top / (window.innerHeight * HERO_SCROLL_RANGE))));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const ro = new ResizeObserver(() => setQh(qRef.current?.offsetHeight ?? 160));
+    if (qRef.current) ro.observe(qRef.current);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, []);
+
+  return (
+    <div
+      ref={outer}
+      className="mb-16"
+      style={{ height: `${100 + HERO_SCROLL_RANGE * 100}vh` }}
+      // The cover and the context box that follows are ONE section, "Context" (the table of contents' first entry).
+      data-toc
+      data-toc-title="Context"
+    >
+      <div className="sticky top-0 h-screen">
+        <div
+          ref={qRef}
+          className="absolute inset-x-0 top-0 pt-6 pb-6"
+          style={{
+            opacity: Math.max(0, 1 - p * 1.8),
+            transform: `translateY(${-p * 32}px)`,
+            pointerEvents: p > 0.5 ? "none" : "auto",
+          }}
+        >
+          <QuestionBlock question={question} />
+        </div>
+        <div
+          className="absolute left-1/2 flex -translate-x-1/2 items-center justify-center overflow-hidden bg-muted/50"
+          style={{
+            top: `${(1 - p) * (qh + 8)}px`,
+            bottom: `${(1 - p) * 24}px`,
+            width: `min(100cqw, calc(48rem + (100cqw - 48rem) * ${p}))`,
+            borderRadius: `${(1 - p) * 28}px`,
+          }}
+        >
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
