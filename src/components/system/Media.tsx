@@ -112,6 +112,21 @@ export interface MediaProps {
   cropTop?: number;
   caption?: React.ReactNode;
   className?: string;
+  /** Makes the picture itself a link to another page of this site. */
+  href?: string;
+  /** Short text shown in the cursor pill while hovering the linked picture (browsers cap cursors at 128px wide, so keep it to ~15 characters). */
+  hrefLabel?: string;
+}
+
+/** A dark pill cursor with a label and an arrow, same look as the external-link cursors in styles.css. */
+function labelCursor(label: string) {
+  const w = Math.min(128, Math.ceil(label.length * 5.9) + 46);
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="36" viewBox="0 0 ${w} 36">` +
+    `<rect x="1" y="1" width="${w - 2}" height="34" rx="17" fill="#111"/>` +
+    `<text font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="white" text-anchor="middle" x="${(w - 24) / 2 + 8}" y="22">${label.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>` +
+    `<g transform="translate(${w - 28},10) scale(0.583)" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 7h10v10"/><path d="M7 17L17 7"/></g></svg>`;
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") ${Math.round(w / 2)} 18, pointer`;
 }
 
 export function Media({
@@ -125,6 +140,8 @@ export function Media({
   cropTop = 0,
   caption,
   className,
+  href,
+  hrefLabel,
 }: MediaProps) {
   const frame = cn("mx-auto block h-auto max-h-[60vh] w-full rounded-lg bg-muted object-contain");
   // With a fixed frame ratio, cap the WIDTH (60vh x ratio) instead of the height, so the frame keeps
@@ -142,46 +159,99 @@ export function Media({
         className,
       )}
     >
-      {(cropLeft && cropLeft > 0) || cropTop > 0 ? (
-        <div
-          className="group/media relative mx-auto w-full overflow-hidden rounded-lg bg-muted"
-          style={style ?? { aspectRatio: "16 / 9" }}
+      {href ? (
+        <a
+          href={href}
+          className="block rounded-lg"
+          style={hrefLabel ? { cursor: labelCursor(hrefLabel) } : undefined}
+          aria-label={hrefLabel ?? alt}
         >
-          {/* the media is wider than the frame by 1/(1 - cropLeft), pinned to the right and bottom edges */}
-          {type === "video" ? (
-            <CroppedVideo
+          {(cropLeft && cropLeft > 0) || cropTop > 0 ? (
+            <div
+              className="group/media relative mx-auto w-full overflow-hidden rounded-lg bg-muted"
+              style={style ?? { aspectRatio: "16 / 9" }}
+            >
+              {/* the media is wider than the frame by 1/(1 - cropLeft), pinned to the right and bottom edges */}
+              {type === "video" ? (
+                <CroppedVideo
+                  src={src}
+                  alt={alt}
+                  style={{
+                    width: `${100 / (1 - (cropLeft ?? 0))}%`,
+                    height: `${100 / (1 - cropTop)}%`,
+                  }}
+                />
+              ) : (
+                <img
+                  src={src}
+                  alt={alt}
+                  draggable={false}
+                  className="absolute bottom-0 right-0 max-w-none object-cover"
+                  style={{
+                    width: `${100 / (1 - (cropLeft ?? 0))}%`,
+                    height: `${100 / (1 - cropTop)}%`,
+                  }}
+                />
+              )}
+            </div>
+          ) : type === "video" ? (
+            <video
               src={src}
-              alt={alt}
-              style={{
-                width: `${100 / (1 - (cropLeft ?? 0))}%`,
-                height: `${100 / (1 - cropTop)}%`,
-              }}
+              className={frame}
+              style={style}
+              controls
+              controlsList="nodownload"
+              {...(animated && { autoPlay: true, loop: true, muted: true })}
+              playsInline
             />
           ) : (
-            <img
-              src={src}
-              alt={alt}
-              draggable={false}
-              className="absolute bottom-0 right-0 max-w-none object-cover"
-              style={{
-                width: `${100 / (1 - (cropLeft ?? 0))}%`,
-                height: `${100 / (1 - cropTop)}%`,
-              }}
-            />
+            <img src={src} alt={alt} className={frame} style={style} draggable={false} />
           )}
-        </div>
-      ) : type === "video" ? (
-        <video
-          src={src}
-          className={frame}
-          style={style}
-          controls
-          controlsList="nodownload"
-          {...(animated && { autoPlay: true, loop: true, muted: true })}
-          playsInline
-        />
+        </a>
       ) : (
-        <img src={src} alt={alt} className={frame} style={style} draggable={false} />
+        <>
+          {(cropLeft && cropLeft > 0) || cropTop > 0 ? (
+            <div
+              className="group/media relative mx-auto w-full overflow-hidden rounded-lg bg-muted"
+              style={style ?? { aspectRatio: "16 / 9" }}
+            >
+              {/* the media is wider than the frame by 1/(1 - cropLeft), pinned to the right and bottom edges */}
+              {type === "video" ? (
+                <CroppedVideo
+                  src={src}
+                  alt={alt}
+                  style={{
+                    width: `${100 / (1 - (cropLeft ?? 0))}%`,
+                    height: `${100 / (1 - cropTop)}%`,
+                  }}
+                />
+              ) : (
+                <img
+                  src={src}
+                  alt={alt}
+                  draggable={false}
+                  className="absolute bottom-0 right-0 max-w-none object-cover"
+                  style={{
+                    width: `${100 / (1 - (cropLeft ?? 0))}%`,
+                    height: `${100 / (1 - cropTop)}%`,
+                  }}
+                />
+              )}
+            </div>
+          ) : type === "video" ? (
+            <video
+              src={src}
+              className={frame}
+              style={style}
+              controls
+              controlsList="nodownload"
+              {...(animated && { autoPlay: true, loop: true, muted: true })}
+              playsInline
+            />
+          ) : (
+            <img src={src} alt={alt} className={frame} style={style} draggable={false} />
+          )}
+        </>
       )}
       {caption && (
         <figcaption className="mt-4 text-sm leading-5 text-muted-foreground">{caption}</figcaption>

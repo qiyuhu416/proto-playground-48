@@ -50,10 +50,11 @@ export function cardLinkId(card: Pick<DestinationCard, "title" | "slug" | "linkS
 export const QIYU_AS_HUMAN_CARD: DestinationCard = {
   title: "Qiyu as Human",
   x: 0.2, y: 0.4,
-  // TODO: no dedicated icon exists yet — left blank (renders as an empty
-  // muted tile) rather than reusing Reflection Notes' own sketch icon,
-  // which made the two cards visually indistinguishable.
-  externalLink: "https://www.figma.com/board/1oLtSiQ8PNpm2kvaxo10wj/Who-is-Qiyu?node-id=0-1&t=leFdHGQCnPJTdWb9-1",
+  thumbnail: "/articles/qiyu-as-human-icon.jpg",
+  // Opens the "who is Qiyu" modal (the Personal Statement, rendered by
+  // StatementModals); `description` is only the search/summary text.
+  richBody: "personal-statement",
+  description: "Who is Qiyu: a personal statement, with links to the projects it mentions.",
 };
 
 // Cursor-proximity "grow" effect, ported from the original work matrix
@@ -193,6 +194,8 @@ export interface DestinationCard {
   size?: "small" | "large";
   /** Shown in the card tile in place of a thumbnail: text such as "</>", or "speech" for a speech-bubble icon. */
   symbol?: string;
+  /** Opens a custom modal body from StatementModals instead of plain `description` text. */
+  richBody?: "personal-statement";
   slug?: string; // if present, routed through onCardClick (existing article modal)
   // Overrides the auto-derived (slugified-title) id this card uses for its
   // own deep link (e.g. "/understand-others/assumptions-to-break" instead
@@ -241,7 +244,7 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   {
     title: "AI affiliation in eldercare",
     subtitle: "AI-CARING",
-    x: 0.38, y: 0.3,
+    x: 0.4, y: 0.4,
     size: "large",
     yAxisLabel: "N(human) > 2",
     xAxisLabel: "DISCOMFORT LEVEL: 16%",
@@ -261,7 +264,8 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   {
     title: "Cut to the Chase",
     subtitle: "My AIOS",
-    x: 0.9, y: 0.59,
+    x: 0.6, y: 0.68,
+    size: "large",
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 78%",
     thumbnail: "/articles/cut-to-the-chase/mind-map-goals.png",
@@ -270,13 +274,22 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   {
     title: "Don't Answer Me",
     subtitle: "Claude Code Skill",
-    x: 0.78, y: 0.59,
+    x: 0.8, y: 0.7,
     comingSoon: true,
     yAxisLabel: "N(human) = 1",
     xAxisLabel: "DISCOMFORT LEVEL: 32%",
     symbol: "</>",
     description:
       "Challenge: Every time I asked Claude Code to fix something, I'd get a working patch — but I wasn't actually learning anything. I was just collecting fixes.\n\nBoundary I broke: the default AI-coding contract is ask → fix → move on, no memory of it afterward. I rebuilt that into a real teaching loop instead — a \"teach me\" mode that explains the thinking process (not just the fix), logs each exchange to a persistent memory file, and a /reflect skill that quizzes me on past sessions later. The AI isn't just doing the work anymore; it's keeping score on what I've actually retained.\n\nImpact: understanding compounds instead of evaporating. Patches used to disappear the moment the terminal scrolled past them — now every \"teach me\" question becomes something I can get re-quizzed on days later, so the knowledge actually sticks instead of just the code.",
+  },
+  {
+    title: "Ask Harsh Questions",
+    subtitle: "Inquiry · macOS app",
+    x: 0.90, y: 0.7,
+    yAxisLabel: "N(human) = 1",
+    xAxisLabel: "DISCOMFORT LEVEL: 84%",
+    thumbnail: "/articles/inquiry/inquiry-poster.jpg",
+    slug: "inquiry",
   },
   {
     title: "How Robots Join the Conversation",
@@ -288,27 +301,11 @@ export const SELF_UNDERSTANDING_CARDS: DestinationCard[] = [
   {
     title: "Call Out the Elephant",
     subtitle: "Independent",
-    x: 0.6, y: 0.63,
-    size: "large",
+    x: 0.9, y: 0.5,
     yAxisLabel: "N(human) = 2",
     xAxisLabel: "DISCOMFORT LEVEL: 90%",
     thumbnail: "/articles/between-us-reveal-gap.jpg",
     slug: "call-out-the-elephant-in-the-room",
-  },
-  {
-    title: "Ask Harsh Questions",
-    subtitle: "Independent · Inquiry app",
-    x: 0.885, y: 0.78,
-    comingSoon: true,
-    yAxisLabel: "N(human) = 1",
-    xAxisLabel: "DISCOMFORT LEVEL: 84%",
-    // TODO: video — recording at ~/Desktop/Screen Recording 2026-11-12 at
-    // 3.24.28 PM.mov isn't reachable yet (macOS Desktop-folder privacy; this
-    // session can reach Desktop/JOB/❤️portfolio/ but not the Desktop root
-    // directly). Add `video: "/articles/ask-harsh-questions-demo.mp4"` here
-    // once the file's been moved somewhere reachable and processed.
-    description:
-      "I built this one (I call it Inquiry) because I kept noticing AI tools jump to conclusions about what I \"really mean\" way too fast — one message in, and it's already confidently handing my own motive back to me. So the whole thing is built around one rule: AI can help me dig into what actually matters to me, through my own writing, but I'M still the one who decides what that writing means. Not the AI.\n\nThe hard part: what I actually need almost never shows up as one clean sentence. It shows up in repeated words, specific moments, the choices I keep making, contradictions I don't notice, the times I quietly change my mind. Just asking \"what do you really want\" gets me an idealized answer back. Having AI announce my \"hidden motive\" shuts the investigation down too early. And normal chat makes it worse — my own thinking gets fragmented across a dozen back-and-forth messages, so I can never actually see how my understanding developed, or go back and revise something I said three messages ago.\n\nSo instead: it's a document, not a chat. I write wherever, revise whenever, connect ideas without following some rigid question list — AI only steps in when I actually ask it to review. Feedback shows up right next to whatever it's about (highlight a passage, get a question on that passage; general stuff shows up inline in the doc), so I can always trace exactly what my own words triggered.\n\nThe AI acts less like an oracle and more like a good qualitative interviewer. It notices patterns, connections, and tensions I've actually written — then asks about whichever one is most unresolved, instead of getting more \"confident\" about who I secretly am. And every earlier answer stays editable — changing one can reshape the rounds that came after it, because that's actually how understanding yourself works. The first answer was never supposed to be the final one.\n\nWhat's actually in it:\n– a big free-write space, no form fields\n– AI review only on-demand, never uninvited\n– visible commentary before every follow-up, so I know WHY it's asking\n– passage-specific + general questions, both living right in the doc\n– consistent multiple-choice / multi-select / free-text response formats\n– color coding so AI feedback, my active answers, and my regular writing never blur together\n– completed answers collapse into footnoted sentences (typed ones stay exactly as I wrote them)\n– footnotes + a Back button to reopen any past round\n– editable past answers that can regenerate later rounds, old version kept around\n– later rounds stay progressive — finished questions show up even while the rest is still generating\n\nEnd goal: a writing space where AI makes my own patterns easier to actually see — and every round leaves me with a better question to sit with, not a more confident answer about who I am.",
   },
 ];
 

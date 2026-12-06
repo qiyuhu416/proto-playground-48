@@ -1,4 +1,25 @@
-import { MessageCircle } from "lucide-react";
+import {
+  CalendarDays, ClipboardList, Cookie, FileText, Flower2, Gamepad2, Handshake, Hourglass, Mic,
+  PenLine, Shuffle, Store, Users, Utensils, MessageCircle, type LucideIcon,
+} from "lucide-react";
+
+/** Small cards show an icon in the tile, not a thumbnail picture. Chosen per card title; anything unlisted gets a document icon. */
+const SMALL_CARD_ICONS: Record<string, LucideIcon> = {
+  "Ask Harsh Questions": PenLine,
+  "Call Out the Elephant": Users,
+  "How Robots Join the Conversation": MessageCircle,
+  "Skip the Small Talk": Handshake,
+  "Break the Meaning": Flower2,
+  "Break the Time Limit": Hourglass,
+  "Break the Control": Shuffle,
+  "Friends' Marketplace": Store,
+  "Events I've Hosted @ Apple": CalendarDays,
+  "Snack Website": Cookie,
+  "Guest on a Podcast w/ Professors & Alumni": Mic,
+  "Play to Transform": Gamepad2,
+  "Service Design": ClipboardList,
+  "Food Community": Utensils,
+};
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   AXIS_LABELS,
@@ -457,12 +478,17 @@ function DestinationCards({
                   </span>
                 ) : (
                   <span className={`relative aspect-square rounded-3xl bg-muted transition-shadow hover:shadow-md flex items-center justify-center p-[10%] overflow-hidden ${card.size === "large" ? "w-full" : "w-3/5"}`}>
-                    {card.symbol ? (
+                    {card.size === "large" ? (
+                      card.thumbnail && <img src={card.thumbnail} alt={card.title} className="w-full h-full object-cover" />
+                    ) : card.symbol && card.symbol !== "speech" ? (
                       <span aria-hidden className="font-mono text-2xl font-medium tracking-tight text-foreground">
-                        {card.symbol === "speech" ? <MessageCircle className="h-7 w-7" strokeWidth={1.75} /> : card.symbol}
+                        {card.symbol}
                       </span>
                     ) : (
-                      card.thumbnail && <img src={card.thumbnail} alt={card.title} className="w-full h-full object-cover" />
+                      (() => {
+                        const Icon = SMALL_CARD_ICONS[card.title] ?? FileText;
+                        return <Icon aria-hidden className="h-7 w-7 text-foreground" strokeWidth={1.75} />;
+                      })()
                     )}
                     {/* With a thumbnail, it shows normally at rest — "Coming
                         soon" only reveals on hover, as an overlay (plain CSS
@@ -475,7 +501,7 @@ function DestinationCards({
                     {card.comingSoon && (
                       <span
                         className={`absolute inset-0 flex items-center justify-center bg-muted/90 text-xs uppercase tracking-widest text-neutral-400 transition-opacity ${
-                          card.thumbnail || card.symbol ? "opacity-0 group-hover:opacity-100" : "opacity-100"
+                          card.size !== "large" || card.thumbnail ? "opacity-0 group-hover:opacity-100" : "opacity-100"
                         }`}
                       >
                         Coming soon
