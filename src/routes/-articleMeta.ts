@@ -24,11 +24,19 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     sections: ["Designing the relationship", "Designing the feeling", "Where to NOT use AI", "Three core lessons"],
   },
   "cut-to-the-chase": {
-    title: "Cut to the Chase",
+    title: "Rational Self vs. Irrational Self",
     sections: ["Why am I here, doing what I am doing?", "Five commands", "How it works", "What should the AI do, and what stays mine?", "Things I'm still thinking about"],
   },
+  "hello-humans": {
+    title: "Break the Time Limit",
+    sections: ["Two objects, one question", "What I tested and what happened", "Things I'm still thinking about"],
+  },
+  "events-at-apple": {
+    title: "Events I've Hosted @ Apple",
+    sections: ["Five formats", "What they have in common"],
+  },
   "inquiry": {
-    title: "Inquiry",
+    title: "Ask Harsh Questions",
     sections: ["Why chat doesn’t work for this", "A document, not a chat", "How a round works", "An interviewer, not an oracle", "Challenges & Solutions", "Where it stops"],
   },
   "call-out-the-elephant-in-the-room": {
@@ -36,16 +44,16 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     sections: ["What are we both quietly assuming?", "How it works", "Challenges & Solutions", "Things I'm still thinking about"],
   },
   "how-robots-join-the-conversation": {
-    title: "How Robots Join the Conversation",
+    title: "Timing and Tone in Agent Communication",
     sections: ["Individual Outcomes", "Challenges & Solutions", "Things I'm still thinking about"],
   },
   "reimagining-the-chatbot": {
-    title: "A Collection of Reimagining the Chatbot",
+    title: "A Chatbot Beyond the Chat Box?",
     thumbnail: "/articles/chatbot-thumb.png",
     sections: ["Explorations", "Individual v.s. Team Contribution", "Where the Box Is", "Which Parts Don't Have to Exist", "What's Next After Those Concepts", "If the Goal = Production", "If the Goal = Knowledge", "One of Many Possible Solutions"],
   },
   "product-launch-from-0-1": {
-    title: "Product Launch from 0–1",
+    title: "Building Community Through Food",
     thumbnail: "/articles/product-launch-thumb.png",
   },
   "contextual-ai-assistance": {
@@ -55,7 +63,7 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     title: "What If Knowledge Graph Is User-Facing?",
   },
   "google-cloud": {
-    title: "Google Cloud - Conversational AI",
+    title: "AI-Assisted Browsing",
     thumbnail: "/articles/google-cloud-hero.png",
     sections: ["The Challenge", "Problem Statement", "Research Questions", "The Deliverables: 0→1 Prototypes", "Research Methodology", "Key Insights", "Impact & Outcomes", "Key Learnings"],
   },
@@ -66,12 +74,12 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     sections: ["What is A2UI?", "Exploring from Use Cases", "Interaction Patterns", "Research References", "The Big Question"],
   },
   "design-as-a-research-tool": {
-    title: "Service Design & Physical Prototypes",
+    title: "Service Design for Smart Loading Zones",
     thumbnail: "/articles/design-as-research-tool-thumb.png",
     sections: ["The Challenge", "Methodology: Design as Discovery", "What Design Revealed", "Outcome: From Research to Policy", "Research Frameworks Used", "Why Design Was Essential"],
   },
   "physical-ai": {
-    title: "Physical AI",
+    title: "Multimodal Sensing from Hospital to Lab",
     thumbnail: "/articles/physical-ai-thumb.png",
     sections: ["The Challenge: Human Error in Phlebotomy", "Why AI?", "Mapping AI to Error: Short-term vs. Long-term", "The System: Hardware & Design", "The User Flow: 8-Step Collection Journey", "Team & Collaboration", "Key Takeaway"],
   },
@@ -82,7 +90,7 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     sections: ["What AI can't do", "Don't be AI's agent"],
   },
   "designing-for-conversations-that-earn-trust": {
-    title: "Conversation Design for Human-AI Trust",
+    title: "AI Affiliation in Eldercare",
     thumbnail: "/articles/conversation-trust-icon.svg",
     thumbnailSize: "small",
     sections: ["Human-human-human-AI interaction", "Research Outcomes", "How being on someone's side became studyable", "What I did in the field", "What changed in my thinking", "From question to knowledge", "Things I'm still thinking about"],

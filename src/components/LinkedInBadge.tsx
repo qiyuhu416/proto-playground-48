@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 // QuadrantSection (which only ever needs OVERVIEW_TEXT, for the inline badge
 // at the Overview stop) both read the same strings instead of each keeping
 // their own copy.
-export const MATRIX_TEXT = 'Currently Prototyping @Apple AILabs';
+export const MATRIX_TEXT = 'To do more of what matters to us';
 export const REFLECTION_TEXT = "Thinking... what is overthinking?";
 export const OVERVIEW_TEXT = "Hello! I'd rather meet you than the site";
 export const HHI_TEXT = "To break and rebuild my mental models";
@@ -14,7 +14,8 @@ export const HELP_OTHERS_TEXT = "Yoyo";
 // "work" quadrant/stop with "work" (same destination, different tab) — this
 // text is only ever shown on that card's own hover preview in the matrix,
 // never by NavbarWrapper (which only varies by stop, not by tab).
-export const SELF_UNDERSTANDING_TEXT = "Subject=Qiyu (N=1)";
+export const SELF_UNDERSTANDING_TEXT = "To see ourselves differently";
+export const QIYU_AS_HUMAN_TEXT = "Qiyu as a human";
 
 // The LinkedIn pill itself, shared by two call sites: NavbarWrapper (fixed
 // to the bottom of the viewport, everywhere the badge normally lives) and
@@ -34,7 +35,7 @@ export function LinkedInBadge({ text }: { text: string }) {
       // on short resting texts the hover content would get crushed by
       // `justify-between`. 220px is sized to fit both hover-layer halves
       // with >=8px between "Key-You fyi" and "Qiyu's LinkedIn".
-      className="group relative grid items-center overflow-hidden rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm transition-colors duration-300 hover:min-w-[220px] hover:border-transparent hover:bg-foreground hover:text-white"
+      className="group relative grid items-center overflow-hidden rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm transition-colors duration-300 hover:min-w-[220px] hover:border-transparent hover:bg-foreground hover:text-inverse-foreground"
     >
       {/* No fixed-width sizer anymore — the badge sizes to whichever `text`
           it's actually showing. The hover-reveal layer below is `absolute`
@@ -46,12 +47,12 @@ export function LinkedInBadge({ text }: { text: string }) {
           this `<a>` gives the absolute layer a containing block to anchor
           `inset-0` against. */}
       <span className="col-start-1 row-start-1 flex items-center gap-1.5 whitespace-nowrap group-hover:invisible">
-        <span className="size-1.5 shrink-0 rounded-full bg-emerald-400" />
+        <span className="size-1.5 shrink-0 rounded-full bg-success" />
         {text}
       </span>
 
       <span className="invisible absolute inset-0 flex items-center justify-between whitespace-nowrap px-3 group-hover:visible">
-        <span className="text-xs text-neutral-400">
+        <span className="text-xs text-inverse-muted">
           🔑🫵 Key-You fyi
         </span>
         <span className="flex items-center gap-1">

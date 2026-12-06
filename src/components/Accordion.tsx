@@ -57,7 +57,7 @@ export function AccordionItem({ title, stage, children, defaultOpen = false, kee
       >
         <span className="flex flex-col items-start gap-1">
           {stage && <Eyebrow>{stage}</Eyebrow>}
-          <span className="accordion-title text-lg font-semibold leading-7 text-foreground">
+          <span className="accordion-title text-xl font-medium leading-7 text-foreground">
             {title}
           </span>
         </span>

@@ -11,6 +11,7 @@ import { PersonalStatementBody, StatementOfPurposeBody, type SopFocus } from "@/
 import { QuadrantSection } from "@/components/QuadrantSection";
 
 import { Eyebrow } from "@/components/system";
+import { LinkedInBadge, QIYU_AS_HUMAN_TEXT } from "@/components/LinkedInBadge";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -83,6 +84,13 @@ const PILLARS: Pillar[] = [
         meta: "Very personal prototype",
         accent: "bg-gradient-to-br from-purple-100 to-pink-200",
         thumbnail: "/articles/hello-humans-notebook.jpg",
+      },
+      {
+        slug: "events-at-apple",
+        title: "Events I've Hosted @ Apple",
+        meta: "Community · Apple",
+        accent: "bg-muted",
+        thumbnail: "/articles/events-thumb.svg",
       },
       {
         slug: "oh-man",
@@ -373,6 +381,13 @@ const SOP_FOCUS: Record<GapId, SopFocus> = {
 
 export function HandDrawnDiagram({ onHover, onOpen, active }: { onHover: (target: HeroHover | null) => void; onOpen?: (target: HeroHover) => void; active?: HeroHover | null }) {
   const [ownHover, setHovered] = useState<HeroHover | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  // Cursor position inside the diagram, so a pill can stand in for the pointer over the "me" circle.
+  const [mePos, setMePos] = useState<{ x: number; y: number } | null>(null);
+  const trackMe = (e: React.MouseEvent) => {
+    const r = wrapRef.current?.getBoundingClientRect();
+    if (r) setMePos({ x: e.clientX - r.left, y: e.clientY - r.top });
+  };
   // Hovering a caption phrase (passed in as `active`) lights up its line the same as hovering the line itself.
   const hovered = ownHover ?? active ?? null;
   const enter = (g: HeroHover) => () => { setHovered(g); onHover(g); };
@@ -383,7 +398,17 @@ export function HandDrawnDiagram({ onHover, onOpen, active }: { onHover: (target
   const meHovered = hovered === "me";
 
   return (
-    <div className="relative block mx-auto w-full max-w-2xl">
+    <div ref={wrapRef} className="relative block mx-auto w-full max-w-2xl">
+
+      {/* Over the "me" circle the cursor becomes the same badge the quadrant matrix uses over a card (LinkedInBadge), reading "Qiyu as a human" */}
+      {ownHover === "me" && mePos && (
+        <div
+          className="pointer-events-none absolute z-50"
+          style={{ left: mePos.x, top: mePos.y, transform: "translate(-50%, -50%)" }}
+        >
+          <LinkedInBadge text={QIYU_AS_HUMAN_TEXT} />
+        </div>
+      )}
 
       {/* Base — full diagram faded */}
       <img
@@ -467,9 +492,10 @@ export function HandDrawnDiagram({ onHover, onOpen, active }: { onHover: (target
           rx={150}
           ry={115}
           fill="transparent"
-          style={{ pointerEvents: "all", cursor: "pointer" }}
+          style={{ pointerEvents: "all", cursor: "none" }}
           onClick={() => onOpen?.("me")}
-          onMouseEnter={enter("me")}
+          onMouseEnter={(e) => { trackMe(e); enter("me")(); }}
+          onMouseMove={trackMe}
           onMouseLeave={leave}
         />
 
@@ -689,13 +715,16 @@ export interface MatrixArticle {
   pillarTheme?: string;
   workType?: string;
   thumbnail?: string;
+  iconImage?: string;
+  /** leaves the site instead of opening the case study */
+  externalLink?: string;
 }
 
 export const MATRIX_ARTICLES: MatrixArticle[] = [
-  { slug: "design-as-a-research-tool", title: "Service Design", company: "Pittsburgh Parking Authority", x: 0.70, y: 0.60, pillarTheme: "Perception", workType: "Paper prototypes", thumbnail: "/articles/design-as-research-tool-thumb.png" },
-  { slug: "google-cloud", title: "Assisted Browsing", company: "Google", x: 0.36, y: 0.50, pillarTheme: "Comprehension", workType: "launched", thumbnail: "/articles/google-cloud-hero.png" },
-  { slug: "physical-ai", title: "Physical AI", company: "Archetype AI", x: 0.88, y: 0.68, pillarTheme: "sensing", workType: "mockup & storyboards", thumbnail: "/articles/physical-ai-thumb.png" },
-  { slug: "product-launch-from-0-1", title: "Food Community", company: "Meetfood", x: 0.15, y: 0.25, pillarTheme: "Connection", workType: "launched", thumbnail: "/articles/product-launch-thumb.png" },
+  { slug: "design-as-a-research-tool", title: "Service Design for Smart Loading Zones", company: "Pittsburgh Parking Authority", x: 0.65, y: 0.60, pillarTheme: "Perception", workType: "Paper prototypes", thumbnail: "/articles/design-as-research-tool-thumb.png" },
+  { slug: "google-cloud", title: "AI-Assisted Browsing", company: "Google", x: 0.36, y: 0.50, pillarTheme: "Comprehension", workType: "launched", thumbnail: "/articles/google-cloud-hero.png" },
+  { slug: "physical-ai", title: "Multimodal Sensing from Hospital to Lab", company: "Archetype AI × Roche", x: 0.82, y: 0.68, pillarTheme: "sensing", workType: "mockup & storyboards", thumbnail: "/articles/physical-ai-thumb.png" },
+  { slug: "product-launch-from-0-1", title: "Building Community Through Food", company: "0-1 App Launch", iconImage: "/articles/app-store-icon.png", externalLink: "https://meetfood.us/", x: 0.15, y: 0.25, pillarTheme: "Connection", workType: "launched", thumbnail: "/articles/product-launch-thumb.png" },
 ];
 
 // ── Page ──────────────────────────────────────────────────────────────────────

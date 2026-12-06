@@ -6,6 +6,8 @@ import { ReactNode, useState } from "react"
 import { Panel } from "@/components/system/Panel";
 import { Media } from "@/components/system/Media";
 import { Carousel } from "@/components/system/Carousel";
+import { CarouselCard } from "@/components/system/CarouselCard";
+import { ZoomableImg } from "@/components/system/Lightbox";
 import { Eyebrow } from "@/components/system/Eyebrow";
 interface ArticleContentProps {
   children: React.ReactNode
@@ -89,7 +91,9 @@ export const ExternalLink = ({ href, children }: { href: string; children: React
 
 /** Link to another page of this site: same tab, underlined like the external links. Use a path such as "/grow-myself/cut-to-the-chase". */
 export const SiteLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="underline underline-offset-4 hover:text-muted-foreground">
+  // target="_top": a case study usually opens inside a modal (an iframe), and a link to another
+  // part of the site must leave it and load in the whole window, not inside the frame.
+  <a href={href} target="_top" className="underline underline-offset-4 hover:text-muted-foreground">
     {children}
   </a>
 )
@@ -201,21 +205,12 @@ interface OutcomeSectionProps {
 
 export const OutcomeSection = ({ id, tabs, title = "Outcome", variant = "carousel", aspectRatio }: OutcomeSectionProps) => {
   if (variant === "carousel") {
-    const slides = tabs.map((tab) => {
-      const caption = (
-        <>
-          {/* two lines: title · subtitle, then the description */}
-          <span className="block">
-            <Bold>{tab.title}</Bold>
-            {tab.subtitle && <span className="text-muted-foreground"> · {tab.subtitle}</span>}
-          </span>
-          {tab.description && <span className="block">{tab.description}</span>}
-        </>
-      );
-      return {
-        id: tab.id,
-        content: tab.src ? (
-          <>
+    const slides = tabs.map((tab) => ({
+      id: tab.id,
+      // one slide format for every carousel: card with title, description, then the visual
+      content: (
+        <CarouselCard eyebrow={tab.subtitle} title={tab.title} text={tab.description}>
+          {tab.src && (
             <Media
               src={tab.src}
               alt={tab.alt || tab.title}
@@ -224,23 +219,12 @@ export const OutcomeSection = ({ id, tabs, title = "Outcome", variant = "carouse
               cropLeft={tab.cropLeft}
               cropTop={tab.cropTop}
               aspectRatio={tab.aspectRatio ?? aspectRatio}
-              caption={caption}
             />
-            {tab.children && <div className="mt-6 space-y-6 text-base leading-7">{tab.children}</div>}
-          </>
-        ) : (
-          // text-only slide: same width as a media slide, content in a card
-          <Panel kind="card">
-            <div className="space-y-6 text-base leading-7">
-              <Bold>{tab.title}</Bold>
-              {tab.subtitle && <p className="text-sm text-muted-foreground">{tab.subtitle}</p>}
-              {tab.description && <p>{tab.description}</p>}
-              {tab.children}
-            </div>
-          </Panel>
-        ),
-      };
-    });
+          )}
+          {tab.children && <div className="space-y-6 text-base leading-7">{tab.children}</div>}
+        </CarouselCard>
+      ),
+    }));
 
     return (
       <>
@@ -257,10 +241,10 @@ export const OutcomeSection = ({ id, tabs, title = "Outcome", variant = "carouse
       <div className="space-y-6">
         {tab.src && (
           <div className="flex justify-center">
-            <img
+            <ZoomableImg
               src={tab.src}
               alt={tab.alt || tab.title}
-              className="max-w-full h-auto rounded-lg"
+              className="max-w-full h-auto rounded-lg border border-border"
               style={{
                 aspectRatio: aspectRatio ? `${aspectRatio}` : "auto",
                 objectFit: "cover",

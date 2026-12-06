@@ -1,7 +1,16 @@
+import {
+  SketchArrow,
+  SketchArrowDown,
+  SketchBox,
+  handFont,
+  inkProps,
+  sketchEllipse,
+  sketchRect,
+} from "@/components/Sketch";
 import { ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, ArrowDown, X } from "lucide-react";
-import { Panel, Eyebrow } from "@/components/system";
+import { Panel, Eyebrow, Lightbox } from "@/components/system";
 import { cn } from "@/lib/utils";
 import { AccordionSubtitle } from "@/components/Accordion";
 
@@ -61,31 +70,7 @@ export const ZoomImage = ({
           {caption}
         </figcaption>
       )}
-      {open &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={alt}
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[1000] flex cursor-zoom-out items-center justify-center bg-foreground/80 p-4 md:p-10"
-          >
-            <button
-              type="button"
-              aria-label="Close"
-              className="absolute right-4 top-4 rounded-full bg-card p-2 text-foreground shadow-md"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={src}
-              alt={alt}
-              className="max-h-full max-w-full rounded-lg bg-card object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </div>,
-          document.body,
-        )}
+      {open && <Lightbox src={src} alt={alt} onClose={() => setOpen(false)} />}
     </figure>
   );
 };
@@ -155,10 +140,52 @@ export const Illustrative = ({
 /* ---------- 02 · research problem ---------- */
 
 const NODES = [
-  { label: "Older adult", sub: "may not want to share everything", x: 50, y: 8 },
-  { label: "Caregiver", sub: "may need to know", x: 90, y: 82 },
-  { label: "Care professional", sub: "needs the full picture", x: 10, y: 82 },
+  {
+    label: "Older adult",
+    sub: "may not want to share everything",
+    x: 50,
+    y: 12,
+    who: "older" as const,
+  },
+  { label: "Caregiver", sub: "may need to know", x: 86, y: 80, who: "caregiver" as const },
+  {
+    label: "Care professional",
+    sub: "needs the full picture",
+    x: 14,
+    y: 80,
+    who: "professional" as const,
+  },
 ];
+
+/**
+ * A person drawn the minimal way: a circle for the head and one arc for the shoulders, thin
+ * ink line, no fill. One small mark tells the caregiver (a bun) and the care professional (a collar) apart; the older adult is the plain drawing.
+ */
+const PersonAvatar = ({ who }: { who: "older" | "caregiver" | "professional" }) => (
+  <svg
+    viewBox="0 0 48 48"
+    aria-hidden
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-16 w-16 shrink-0 text-foreground"
+  >
+    <circle cx="24" cy="19" r="7" />
+    <path d="M10 42c0-8 6-12 14-12s14 4 14 12" />
+    {who === "caregiver" && <circle cx="24" cy="9" r="2.5" />}
+    {who === "professional" && <path d="M20 31l4 5 4-5" />}
+  </svg>
+);
+
+/** A line from (x1,y1) to (x2,y2), pulled in at both ends by a fraction of its length so it stops short of the drawings. */
+const trim = (x1: number, y1: number, x2: number, y2: number, a: number, b: number) => ({
+  x1: x1 + (x2 - x1) * a,
+  y1: y1 + (y2 - y1) * a,
+  x2: x2 - (x2 - x1) * b,
+  y2: y2 - (y2 - y1) * b,
+});
 
 export const StakeholderMap = ({ bare = false }: { bare?: boolean }) => {
   const Frame = bare ? HeroFrame : MapPanel;
@@ -175,10 +202,7 @@ export const StakeholderMap = ({ bare = false }: { bare?: boolean }) => {
           {NODES.map((n) => (
             <line
               key={n.label}
-              x1="50"
-              y1="52"
-              x2={n.x}
-              y2={n.y}
+              {...trim(50, 52, n.x, n.y, 0.2, n.who === "older" ? 0.45 : 0.2)}
               stroke="currentColor"
               strokeWidth="1"
               strokeDasharray="3 3"
@@ -191,10 +215,7 @@ export const StakeholderMap = ({ bare = false }: { bare?: boolean }) => {
             return (
               <line
                 key={`c${i}`}
-                x1={n.x}
-                y1={n.y}
-                x2={m.x}
-                y2={m.y}
+                {...trim(n.x, n.y, m.x, m.y, 0.17, 0.17)}
                 strokeWidth="1"
                 className="text-primary"
                 stroke="currentColor"
@@ -206,17 +227,16 @@ export const StakeholderMap = ({ bare = false }: { bare?: boolean }) => {
         {NODES.map((n) => (
           <div
             key={n.label}
-            className="absolute w-36 -translate-x-1/2 -translate-y-1/2"
+            className="absolute flex w-44 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 px-2 py-1 text-center"
             style={{ left: `${n.x}%`, top: `${n.y}%` }}
           >
-            <Box className="shadow-sm">
-              <span className="block font-semibold">{n.label}</span>
-              <span className="block text-xs text-muted-foreground">{n.sub}</span>
-            </Box>
+            <PersonAvatar who={n.who} />
+            <span className="block text-sm font-semibold">{n.label}</span>
+            <span className="block text-xs leading-4 text-muted-foreground">{n.sub}</span>
           </div>
         ))}
         <div className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-center text-sm font-semibold text-primary-foreground">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border-[1.5px] border-foreground bg-background text-center text-sm font-semibold text-foreground">
             AI
             <br />
             ???
@@ -241,7 +261,10 @@ const MapPanel = ({ children }: { children: ReactNode }) => (
 );
 
 export const StatRow = ({ stats }: { stats: { n: string; label: string }[] }) => (
-  <div className="my-block grid grid-cols-3 divide-x divide-border text-center">
+  <div
+    className="my-block grid divide-x divide-border text-center"
+    style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
+  >
     {stats.map((s) => (
       <div key={s.label} className="px-2">
         <div className=" text-5xl font-medium tracking-tight text-foreground">{s.n}</div>
@@ -269,16 +292,14 @@ const EVOLUTION = [
 ];
 
 export const QuestionEvolution = () => (
-  <div className="my-block flex flex-col items-stretch gap-3">
+  <div className="my-block flex flex-col items-center gap-2">
     {EVOLUTION.map((e, i) => (
-      <div key={e.when} className="flex flex-col items-center gap-3">
-        <Panel kind="card" className={cn("w-full", i === EVOLUTION.length - 1 && EMPH)}>
-          <Eyebrow as="p" className="mb-tight">
-            {e.when}
-          </Eyebrow>
+      <div key={e.when} className="flex w-full flex-col items-center gap-2">
+        <SketchBox emphasis={i === EVOLUTION.length - 1} seed={i + 2} className="w-full">
+          <p className="m-0 mb-1 text-xs font-semibold leading-4 text-muted-foreground">{e.when}</p>
           <p className="m-0 text-base leading-6">{e.q}</p>
-        </Panel>
-        {i < EVOLUTION.length - 1 && <ArrowDown className="h-4 w-4 shrink-0 text-muted-foreground" />}
+        </SketchBox>
+        {i < EVOLUTION.length - 1 && <SketchArrowDown />}
       </div>
     ))}
   </div>
@@ -542,34 +563,81 @@ const Cluster = ({ colorIdx, n }: { colorIdx: number; n: number }) => (
 );
 
 export const AffinityFlow = () => (
-  <div className="my-6">
-    <Panel
-      kind="callout"
-      className="flex flex-col items-center gap-4 md:flex-row md:justify-between"
+  <figure className="my-block m-0">
+    <svg
+      viewBox="0 0 640 190"
+      role="img"
+      aria-label="Many individual notes are grouped into clusters, which Mai Lee, a co-author and I then interpret together."
+      className="mx-auto w-full max-w-3xl text-foreground"
+      {...inkProps}
     >
-      <div className="text-center">
-        <Scatter />
-        <p className="m-0 mt-2 text-sm font-semibold">Individual observations</p>
-      </div>
-      <Arrow />
-      <div className="text-center">
-        <div className="flex gap-2">
-          <Cluster colorIdx={0} n={5} />
-          <Cluster colorIdx={1} n={3} />
-          <Cluster colorIdx={2} n={4} />
-        </div>
-        <p className="m-0 mt-2 text-sm font-semibold">Affinity clusters</p>
-      </div>
-      <Arrow />
-      <div className="text-center">
-        <div className="rounded-md bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
-          Mai Lee · me · co-author
-        </div>
-        <p className="m-0 mt-2 text-sm font-semibold">Collaborative interpretation</p>
-      </div>
-    </Panel>
-    <Illustrative>Illustrative sticky notes — not actual research data.</Illustrative>
-  </div>
+      <g>
+        <path d={sketchRect(26, 38, 14, 14, 26)} transform="rotate(-8 33 45)" />
+        <path d={sketchRect(52, 70, 14, 14, 52)} transform="rotate(6 59 77)" />
+        <path d={sketchRect(20, 96, 14, 14, 20)} transform="rotate(10 27 103)" />
+        <path d={sketchRect(60, 22, 14, 14, 60)} transform="rotate(4 67 29)" />
+        <path d={sketchRect(70, 110, 14, 14, 70)} transform="rotate(-6 77 117)" />
+        <path d={sketchRect(40, 124, 14, 14, 40)} transform="rotate(8 47 131)" />
+        <path d={sketchRect(78, 64, 14, 14, 78)} transform="rotate(-4 85 71)" />
+        <path d={sketchRect(30, 66, 14, 14, 30)} transform="rotate(-10 37 73)" />
+        <path d={sketchRect(66, 88, 14, 14, 66)} transform="rotate(12 73 95)" />
+      </g>
+      <SketchArrow from={[112, 76]} to={[196, 76]} bend={-6} />
+      <g>
+        <path d={sketchEllipse(236, 76, 38, 48, 2)} />
+        <path d={sketchRect(214, 44, 12, 12, 0)} transform="rotate(-6 220 50)" />
+        <path d={sketchRect(232, 47, 12, 12, 21)} transform="rotate(5 238 53)" />
+        <path d={sketchRect(220, 62, 12, 12, 24)} transform="rotate(8 226 68)" />
+        <path d={sketchRect(238, 64, 12, 12, 44)} transform="rotate(-4 244 70)" />
+        <path d={sketchRect(226, 78, 12, 12, 46)} transform="rotate(3 232 84)" />
+        <path d={sketchEllipse(318, 76, 30, 38, 3)} />
+        <path d={sketchRect(304, 54, 12, 12, 1)} transform="rotate(6 310 60)" />
+        <path d={sketchRect(322, 56, 12, 12, 21)} transform="rotate(-5 328 62)" />
+        <path d={sketchRect(312, 71, 12, 12, 26)} transform="rotate(4 318 77)" />
+        <path d={sketchEllipse(396, 76, 34, 44, 4)} />
+        <path d={sketchRect(378, 48, 12, 12, 2)} transform="rotate(-4 384 54)" />
+        <path d={sketchRect(395, 52, 12, 12, 23)} transform="rotate(7 401 58)" />
+        <path d={sketchRect(382, 67, 12, 12, 25)} transform="rotate(-8 388 73)" />
+        <path d={sketchRect(399, 69, 12, 12, 44)} transform="rotate(5 405 75)" />
+      </g>
+      <SketchArrow from={[444, 76]} to={[466, 76]} bend={-6} />
+      <path d={sketchEllipse(542, 76, 70, 46, 7)} />
+      <g
+        fill="currentColor"
+        stroke="none"
+        textAnchor="middle"
+        fontFamily={handFont}
+        fontSize="13"
+        fontWeight="600"
+      >
+        <text x="542" y="70">
+          Mai Lee,
+        </text>
+        <text x="542" y="92">
+          me, co-author
+        </text>
+      </g>
+      <g
+        fill="currentColor"
+        stroke="none"
+        textAnchor="middle"
+        fontFamily={handFont}
+        fontSize="12"
+        opacity="0.7"
+      >
+        <text x="56" y="172">
+          individual notes
+        </text>
+        <text x="316" y="172">
+          affinity clusters
+        </text>
+        <text x="540" y="172">
+          interpreting together
+        </text>
+      </g>
+    </svg>
+    <Illustrative>Illustrative sticky notes, not actual research data.</Illustrative>
+  </figure>
 );
 
 /* ---------- 05 · reflections ---------- */
@@ -587,7 +655,11 @@ const Side = ({
 }) => (
   <Panel kind={accent ? "callout" : "card"} className="flex flex-col">
     <Eyebrow as="p">{tag}</Eyebrow>
-    {title ? <p className="m-0 mb-6 mt-3 text-base font-semibold leading-6">{title}</p> : <div className="mb-6" />}
+    {title ? (
+      <p className="m-0 mb-6 mt-3 text-base font-semibold leading-6">{title}</p>
+    ) : (
+      <div className="mb-6" />
+    )}
     <div className="flex flex-1 items-center justify-center [&_figure]:my-0">{children}</div>
   </Panel>
 );
@@ -674,7 +746,9 @@ export const Highlights = ({ rows }: { rows: { highlight: string; evidence: stri
       <thead>
         <tr className="bg-muted/50">
           <th className="px-4 py-3 text-sm font-semibold text-muted-foreground">Highlight</th>
-          <th className="px-4 py-3 text-sm font-semibold text-muted-foreground">My contribution & learning</th>
+          <th className="px-4 py-3 text-sm font-semibold text-muted-foreground">
+            My contribution & learning
+          </th>
         </tr>
       </thead>
       <tbody>

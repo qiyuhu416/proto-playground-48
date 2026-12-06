@@ -18,6 +18,7 @@ import { Route as CutToTheChaseRouteImport } from './routes/cut-to-the-chase'
 import { Route as DesignAsAResearchToolRouteImport } from './routes/design-as-a-research-tool'
 import { Route as DesigningForConversationsThatEarnTrustRouteImport } from './routes/designing-for-conversations-that-earn-trust'
 import { Route as DesigningNextGenAiProductsRouteImport } from './routes/designing-next-gen-ai-products'
+import { Route as EventsAtAppleRouteImport } from './routes/events-at-apple'
 import { Route as GoogleCloudRouteImport } from './routes/google-cloud'
 import { Route as HahaRouteImport } from './routes/haha'
 import { Route as HelloHumansRouteImport } from './routes/hello-humans'
@@ -93,6 +94,11 @@ const DesigningNextGenAiProductsRoute =
     path: '/designing-next-gen-ai-products',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EventsAtAppleRoute = EventsAtAppleRouteImport.update({
+  id: '/events-at-apple',
+  path: '/events-at-apple',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GoogleCloudRoute = GoogleCloudRouteImport.update({
   id: '/google-cloud',
   path: '/google-cloud',
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
+  '/events-at-apple': typeof EventsAtAppleRoute
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
@@ -282,6 +289,7 @@ export interface FileRoutesByTo {
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
+  '/events-at-apple': typeof EventsAtAppleRoute
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
@@ -321,6 +329,7 @@ export interface FileRoutesById {
   '/design-as-a-research-tool': typeof DesignAsAResearchToolRoute
   '/designing-for-conversations-that-earn-trust': typeof DesigningForConversationsThatEarnTrustRoute
   '/designing-next-gen-ai-products': typeof DesigningNextGenAiProductsRoute
+  '/events-at-apple': typeof EventsAtAppleRoute
   '/google-cloud': typeof GoogleCloudRoute
   '/haha': typeof HahaRoute
   '/hello-humans': typeof HelloHumansRoute
@@ -361,6 +370,7 @@ export interface FileRouteTypes {
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
+    | '/events-at-apple'
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
@@ -397,6 +407,7 @@ export interface FileRouteTypes {
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
+    | '/events-at-apple'
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
@@ -435,6 +446,7 @@ export interface FileRouteTypes {
     | '/design-as-a-research-tool'
     | '/designing-for-conversations-that-earn-trust'
     | '/designing-next-gen-ai-products'
+    | '/events-at-apple'
     | '/google-cloud'
     | '/haha'
     | '/hello-humans'
@@ -474,6 +486,7 @@ export interface RootRouteChildren {
   DesignAsAResearchToolRoute: typeof DesignAsAResearchToolRoute
   DesigningForConversationsThatEarnTrustRoute: typeof DesigningForConversationsThatEarnTrustRoute
   DesigningNextGenAiProductsRoute: typeof DesigningNextGenAiProductsRoute
+  EventsAtAppleRoute: typeof EventsAtAppleRoute
   GoogleCloudRoute: typeof GoogleCloudRoute
   HahaRoute: typeof HahaRoute
   HelloHumansRoute: typeof HelloHumansRoute
@@ -554,6 +567,13 @@ declare module '@tanstack/react-router' {
       path: '/designing-next-gen-ai-products'
       fullPath: '/designing-next-gen-ai-products'
       preLoaderRoute: typeof DesigningNextGenAiProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events-at-apple': {
+      id: '/events-at-apple'
+      path: '/events-at-apple'
+      fullPath: '/events-at-apple'
+      preLoaderRoute: typeof EventsAtAppleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/google-cloud': {
@@ -848,6 +868,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesigningForConversationsThatEarnTrustRoute:
     DesigningForConversationsThatEarnTrustRoute,
   DesigningNextGenAiProductsRoute: DesigningNextGenAiProductsRoute,
+  EventsAtAppleRoute: EventsAtAppleRoute,
   GoogleCloudRoute: GoogleCloudRoute,
   HahaRoute: HahaRoute,
   HelloHumansRoute: HelloHumansRoute,

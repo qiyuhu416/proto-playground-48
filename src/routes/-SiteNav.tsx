@@ -16,7 +16,7 @@ export function SiteNav({ active, theme = "light", headerProps }: SiteNavProps) 
       className={[
         "sticky top-0 z-40 backdrop-blur-sm border-b",
         dark
-          ? "bg-foreground/90 border-neutral-800/50"
+          ? "bg-foreground/90 border-inverse-border/50"
           : "bg-background/90 border-border/50",
         headerProps?.className ?? "",
       ].join(" ")}
@@ -28,11 +28,11 @@ export function SiteNav({ active, theme = "light", headerProps }: SiteNavProps) 
             className={[
               "hidden md:inline-flex group relative items-center gap-2 rounded-full px-3 py-1 text-xs overflow-hidden transition-all",
               dark
-                ? "bg-neutral-800 text-neutral-300 hover:bg-card hover:text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
-                : "bg-card text-muted-foreground hover:bg-foreground hover:text-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_2px_8px_rgba(0,0,0,0.08)]",
+                ? "bg-inverse text-inverse-muted hover:bg-card hover:text-foreground shadow-pill-dark"
+                : "bg-card text-muted-foreground hover:bg-foreground hover:text-inverse-foreground shadow-pill hover:shadow-pill-hover",
             ].join(" ")}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+            <span className="h-1.5 w-1.5 rounded-full bg-success shrink-0" />
             <span className="transition-all duration-300 group-hover:-translate-x-4 group-hover:opacity-0 whitespace-nowrap">currently AI prototyper @Apple</span>
             <span className="absolute left-6 translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap">What do prototypes prototype?</span>
           </Link>
@@ -41,8 +41,8 @@ export function SiteNav({ active, theme = "light", headerProps }: SiteNavProps) 
           className={[
             "flex items-center gap-1 rounded-full border p-1",
             dark
-              ? "border-neutral-700 bg-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
-              : "border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.03)]",
+              ? "border-inverse-border bg-inverse shadow-pill-dark"
+              : "border-border bg-card shadow-pill",
           ].join(" ")}
         >
           {NAV_ITEMS.map((l) => (
@@ -54,9 +54,9 @@ export function SiteNav({ active, theme = "light", headerProps }: SiteNavProps) 
                 l === active
                   ? dark
                     ? "bg-card text-foreground"
-                    : "bg-foreground text-white"
+                    : "bg-foreground text-inverse-foreground"
                   : dark
-                  ? "text-neutral-400 hover:text-white"
+                  ? "text-inverse-muted hover:text-inverse-foreground"
                   : "text-muted-foreground hover:text-foreground",
               ].join(" ")}
             >
@@ -67,7 +67,7 @@ export function SiteNav({ active, theme = "light", headerProps }: SiteNavProps) 
         <div className="flex-1 flex justify-end">
           <Link
             to="/"
-            className={`hidden md:block text-sm font-semibold ${dark ? "text-white" : "text-foreground"}`}
+            className={`hidden md:block text-sm font-semibold ${dark ? "text-inverse-foreground" : "text-foreground"}`}
           >
             Qiyu
           </Link>

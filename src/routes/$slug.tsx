@@ -137,6 +137,7 @@ function PrototypeComponent() {
         <Media
           width="wide"
           type={proto.mediaType === "video" ? "video" : "image"}
+          animated={proto.mediaType === "video"}
           src={proto.mediaType === "video" ? `${proto.media}#t=0.001` : proto.media}
           alt={proto.title}
         />

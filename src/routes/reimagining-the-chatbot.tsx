@@ -13,7 +13,7 @@ import {
   SiteLink,
 } from "@/components/ArticleContent";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
-import { Media } from "@/components/system";
+import { Media, Note } from "@/components/system";
 
 export const Route = createFileRoute("/reimagining-the-chatbot")({
   head: () => ({
@@ -78,7 +78,7 @@ function CollectionComponent() {
   return (
     <ArticleLayout cover>
       <ArticleHeader
-        question={{ text: "What assumptions are hidden inside the chatbot interactions we take for granted?" }}
+        question={{ text: "How can AI help people turn what they notice while browsing into a question they want to ask?" }}
         title={ARTICLE_META["reimagining-the-chatbot"].title}
         meta="Collection · Design System"
         heroImage="/articles/chatbot-thumb.png"
@@ -93,7 +93,7 @@ function CollectionComponent() {
           summary={
             <>
               <p>Inspired by my work as an AI prototyper at Apple, I created a collection of personal explorations questioning the assumptions behind our current human-AI interactions.</p>
-              <p>Due to NDA, the prototypes shown here are my independent explorations, not internal Apple work.</p>
+              <Note>Due to NDA, the prototypes shown here are my independent explorations, not internal Apple work.</Note>
             </>
           }
         />
@@ -147,11 +147,11 @@ function CollectionComponent() {
           Prototypes, in my opinion, serve two goals: to be turned into production or to produce knowledge. Those goals require different next steps.
         </p>
 
-        {/* 9 · The two goals — my own sketch from the reflection notes ("Academic v.s. Industry") */}
+        {/* 9 · The two goals — my own sketch from the conceptual models ("Academic v.s. Industry") */}
         <Media
           src="/articles/reflection-16.jpg"
           href="/understand-myself/reflection-notes/list/academic-vs-industry-prototypes"
-          hrefLabel="Reflection note"
+          hrefLabel="Other conceptual models I've drawn"
           alt="Hand-drawn sketch: a person builds a prototype that leads to knowledge, and a prototype that loops back to the user"
           caption={
             <>

@@ -1,25 +1,4 @@
-import {
-  CalendarDays, ClipboardList, Cookie, FileText, Flower2, Gamepad2, Handshake, Hourglass, Mic,
-  PenLine, Shuffle, Store, Users, Utensils, MessageCircle, type LucideIcon,
-} from "lucide-react";
-
-/** Small cards show an icon in the tile, not a thumbnail picture. Chosen per card title; anything unlisted gets a document icon. */
-const SMALL_CARD_ICONS: Record<string, LucideIcon> = {
-  "Ask Harsh Questions": PenLine,
-  "Call Out the Elephant": Users,
-  "How Robots Join the Conversation": MessageCircle,
-  "Skip the Small Talk": Handshake,
-  "Break the Meaning": Flower2,
-  "Break the Time Limit": Hourglass,
-  "Break the Control": Shuffle,
-  "Friends' Marketplace": Store,
-  "Events I've Hosted @ Apple": CalendarDays,
-  "Snack Website": Cookie,
-  "Guest on a Podcast w/ Professors & Alumni": Mic,
-  "Play to Transform": Gamepad2,
-  "Service Design": ClipboardList,
-  "Food Community": Utensils,
-};
+import { SketchIcon } from "@/components/SketchIcons";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   AXIS_LABELS,
@@ -34,7 +13,7 @@ import {
   type DestinationCard,
   type QuadrantId,
 } from "@/data/quadrantCards";
-import { ReflectionNotesCarousel } from "@/components/ReflectionNotesCarousel";
+import { ConceptualModelsCarousel } from "@/components/ConceptualModelsCarousel";
 import { CursorCrosshairMarks } from "@/components/CursorCrosshair";
 import { SexyButton } from "@/components/SexyButton";
 import { LayeredStack } from "@/components/LayeredStack";
@@ -49,6 +28,8 @@ import { LayeredStack } from "@/components/LayeredStack";
 // 3x a single tile's width, centered away from the quadrant's 3 normal
 // cards. Each photo's x/y is a position WITHIN that box (0-1), not the
 // quadrant, so the scatter always stays inside the zone.
+// Turn the "Have Fun" photo pile back on by setting this to true.
+const SHOW_HAVE_FUN = false;
 const FUN_PILE_CENTER = { x: 0.15, y: 0.6 };
 const FUN_TILE_SIZE = "clamp(120px, 10vw, 160px)";
 const FUN_ZONE_SIZE = "clamp(360px, 30vw, 480px)";
@@ -106,7 +87,7 @@ export function QuadrantDestinationView({
   onDescriptionCard: (card: DestinationCard) => void;
   onBackgroundClick: () => void;
   // jumpTo only exists in QuadrantSection — forwarded down (same idea as
-  // onBackgroundClick above) so the Journal quote (ReflectionNotesCarousel)
+  // onBackgroundClick above) so the Journal quote (ConceptualModelsCarousel)
   // can click-jump to the HHI quadrant without this component needing its
   // own copy of that navigation logic.
   onNavigateHHI: () => void;
@@ -229,13 +210,13 @@ export function QuadrantDestinationView({
         <div className="absolute flex items-center rounded-full bg-muted p-1 text-sm" style={{ top: BADGE_POSITION.top, left: "50%", transform: "translate(-50%, -50%)" }}>
           <button
             onClick={() => setWorkTab("self")}
-            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "self" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
+            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "self" ? "bg-inverse text-inverse-foreground" : "text-muted-foreground"}`}
           >
             Question Human Rules
           </button>
           <button
             onClick={() => setWorkTab("others")}
-            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "others" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
+            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${workTab === "others" ? "bg-inverse text-inverse-foreground" : "text-muted-foreground"}`}
           >
             Augment Human Capability
           </button>
@@ -246,7 +227,7 @@ export function QuadrantDestinationView({
         // Same spot/style as the "work" quadrant's tab toggle above — reads
         // BADGE_POSITION.top directly so both land on the exact same
         // vertical line as the badge, whichever quadrant you're in.
-        // z-20: ReflectionNotesCarousel's own root div spans this whole
+        // z-20: ConceptualModelsCarousel's own root div spans this whole
         // quadrant's contentRect (which starts above this toggle's position,
         // only clearing it via inner padding-top) and is rendered after this
         // toggle in the DOM — without an explicit z-index, that later,
@@ -256,20 +237,20 @@ export function QuadrantDestinationView({
         <div className="absolute z-20 flex items-center rounded-full bg-muted p-1 text-sm" style={{ top: BADGE_POSITION.top, left: "50%", transform: "translate(-50%, -50%)" }}>
           <button
             onClick={() => setReflectionTab("journal")}
-            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${reflectionTab === "journal" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
+            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${reflectionTab === "journal" ? "bg-inverse text-inverse-foreground" : "text-muted-foreground"}`}
           >
             Journal
           </button>
           <button
             onClick={() => setReflectionTab("list")}
-            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${reflectionTab === "list" ? "bg-neutral-800 text-white" : "text-muted-foreground"}`}
+            className={`px-4 py-1.5 rounded-full transition-colors cursor-pointer ${reflectionTab === "list" ? "bg-inverse text-inverse-foreground" : "text-muted-foreground"}`}
           >
             List
           </button>
         </div>
       )}
 
-      {/* Reflection notes are shown directly here, no extra click-through to
+      {/* Conceptual models are shown directly here, no extra click-through to
           a separate route — everything else still gets the usual card grid.
           Keyed so React treats it as a brand-new instance whenever the card
           SET actually changes (a new quadrant, or "work"'s tab toggle) — a
@@ -278,7 +259,7 @@ export function QuadrantDestinationView({
           to replay its "just arrived" entrance on every switch, not only the
           very first time this view mounts. */}
       {isReflection ? (
-        contentRect && <ReflectionNotesCarousel rect={contentRect} pageWidth={W} pageHeight={H} tab={reflectionTab} setHoveredCard={setHoveredCard} onBackgroundClick={onBackgroundClick} onDescriptionCard={onDescriptionCard} onScrollProgress={setReflectionScrollProgress} cursorPos={cursorPos} onNavigateHHI={onNavigateHHI} onSpecialCursorChange={setSpecialCursor} />
+        contentRect && <ConceptualModelsCarousel rect={contentRect} pageWidth={W} pageHeight={H} tab={reflectionTab} setHoveredCard={setHoveredCard} onBackgroundClick={onBackgroundClick} onDescriptionCard={onDescriptionCard} onScrollProgress={setReflectionScrollProgress} cursorPos={cursorPos} onNavigateHHI={onNavigateHHI} onSpecialCursorChange={setSpecialCursor} />
       ) : (
         <DestinationCards key={`${quadrant}:${workTab}`} cards={cards} onCardClick={onCardClick} onDescriptionCard={onDescriptionCard} setHoveredCard={setHoveredCard} cursorPos={cursorPos} W={W} H={H} cardDelays={cardDelays} />
       )}
@@ -287,7 +268,7 @@ export function QuadrantDestinationView({
           layered on top of the quadrant's normal cards (which stay exactly
           as they are, not hidden). Hovering anywhere inside this zone fans
           the photos out within it; leaving the zone piles them back. */}
-      {quadrant === "help-others" && (
+      {SHOW_HAVE_FUN && quadrant === "help-others" && (
         <>
           <LayeredStack
             className="absolute"
@@ -311,7 +292,7 @@ export function QuadrantDestinationView({
             ))}
           </LayeredStack>
           <span
-            className="absolute text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400 pointer-events-none"
+            className="absolute text-xs font-semibold uppercase tracking-label text-faint-foreground pointer-events-none"
             style={{
               left: `${FUN_PILE_CENTER.x * 100}%`,
               top: `calc(${FUN_PILE_CENTER.y * 100}% + ${FUN_TILE_SIZE} / 2 + 16px)`,
@@ -329,7 +310,7 @@ export function QuadrantDestinationView({
           currently is" on that axis rather than a fixed caption. */}
       {!isReflection && vSubLabel && (
         <span
-          className={`absolute text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverY ? "text-destructive" : "text-neutral-400"}`}
+          className={`absolute text-xs font-semibold uppercase tracking-label whitespace-nowrap pointer-events-none ${hoverY ? "text-destructive" : "text-faint-foreground"}`}
           style={{ left: vSubX, top: cursorPos.y, writingMode: "vertical-rl", transform: "translate(-50%, -50%) rotate(180deg)" }}
         >
           {vSubLabel}
@@ -337,7 +318,7 @@ export function QuadrantDestinationView({
       )}
       {!isReflection && hSubLabel && (
         <span
-          className={`absolute text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap pointer-events-none ${hoverX ? "text-destructive" : "text-neutral-400"}`}
+          className={`absolute text-xs font-semibold uppercase tracking-label whitespace-nowrap pointer-events-none ${hoverX ? "text-destructive" : "text-faint-foreground"}`}
           style={{ left: cursorPos.x, top: hSubY, transform: "translate(-50%, -50%)" }}
         >
           {hSubLabel}
@@ -369,13 +350,13 @@ function DiagonalArrowIcon({ className, style }: { className?: string; style?: C
 function SpinningQuoteTile({ text }: { text: string }) {
   const chars = Array.from(text);
   return (
-    <div className="relative w-full h-full rounded-full border border-dotted border-neutral-400 p-1">
+    <div className="relative w-full h-full rounded-full border border-dotted border-faint-foreground p-1">
       <div className="relative w-full h-full rounded-full overflow-hidden grid place-content-center bg-foreground">
         <div className="absolute inset-0" style={{ animation: "spin-ring 8s linear infinite" }}>
           {chars.map((char, i) => (
             <span
               key={i}
-              className="absolute inset-1.5 select-none text-center text-xs text-white"
+              className="absolute inset-1.5 select-none text-center text-xs text-inverse-foreground"
               style={{ transform: `rotate(${(360 / chars.length) * i}deg)`, transformOrigin: "50% 50%" }}
             >
               {char === " " ? " " : char}
@@ -384,11 +365,11 @@ function SpinningQuoteTile({ text }: { text: string }) {
         </div>
         <div className="relative w-9 h-9 rounded-full bg-card text-foreground flex items-center justify-center overflow-hidden">
           <DiagonalArrowIcon
-            className="absolute w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-[150%] group-hover:-translate-y-[150%] group-hover:text-black"
+            className="absolute w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-[150%] group-hover:-translate-y-[150%] group-hover:text-foreground"
             style={{ transform: "translate(0, 0)" }}
           />
           <DiagonalArrowIcon
-            className="absolute w-4 h-4 transition-transform duration-300 ease-in-out delay-0 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-black group-hover:delay-100"
+            className="absolute w-4 h-4 transition-transform duration-300 ease-in-out delay-0 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-foreground group-hover:delay-100"
             style={{ transform: "translate(-150%, 150%)" }}
           />
         </div>
@@ -465,7 +446,8 @@ function DestinationCards({
                   // The spinning-ring variant — a genuine circle (not the
                   // rounded-3xl square every other tile uses), since that's
                   // the whole point of this one card reading differently.
-                  <span className="relative w-full aspect-square flex items-center justify-center">
+                  // Bigger ring (125% of the card width, centred) so the same 12px letters sit further apart.
+                  <span className="relative w-[125%] max-w-none shrink-0 self-center aspect-square flex items-center justify-center">
                     <SpinningQuoteTile text={card.quote} />
                   </span>
                 ) : card.quote ? (
@@ -474,21 +456,18 @@ function DestinationCards({
                   // soon" state, so this one card reads as its own
                   // statement rather than a prototype preview.
                   <span className="relative w-full aspect-square rounded-3xl bg-foreground transition-shadow hover:shadow-md flex items-center justify-center p-4 overflow-hidden">
-                    <span className="text-white text-xs italic leading-snug text-center">“{card.quote}”</span>
+                    <span className="text-inverse-foreground text-xs italic leading-snug text-center">“{card.quote}”</span>
                   </span>
                 ) : (
                   <span className={`relative aspect-square rounded-3xl bg-muted transition-shadow hover:shadow-md flex items-center justify-center p-[10%] overflow-hidden ${card.size === "large" ? "w-full" : "w-3/5"}`}>
                     {card.size === "large" ? (
                       card.thumbnail && <img src={card.thumbnail} alt={card.title} className="w-full h-full object-cover" />
-                    ) : card.symbol && card.symbol !== "speech" ? (
-                      <span aria-hidden className="font-mono text-2xl font-medium tracking-tight text-foreground">
-                        {card.symbol}
-                      </span>
+                    ) : card.iconImage ? (
+                      <img src={card.iconImage} alt="" className="h-9 w-9 rounded-lg object-cover" />
+                    ) : card.symbol ? (
+                      <SketchIcon name={card.symbol === "</>" ? "code" : card.symbol === "speech" ? "speech" : undefined} title={card.title} className="h-9 w-9 text-faint-foreground transition-colors duration-200 group-hover:text-foreground" />
                     ) : (
-                      (() => {
-                        const Icon = SMALL_CARD_ICONS[card.title] ?? FileText;
-                        return <Icon aria-hidden className="h-7 w-7 text-foreground" strokeWidth={1.75} />;
-                      })()
+<SketchIcon title={card.title} className="h-9 w-9 text-faint-foreground transition-colors duration-200 group-hover:text-foreground" />
                     )}
                     {/* With a thumbnail, it shows normally at rest — "Coming
                         soon" only reveals on hover, as an overlay (plain CSS
@@ -500,7 +479,7 @@ function DestinationCards({
                         always visible instead of hidden until hover. */}
                     {card.comingSoon && (
                       <span
-                        className={`absolute inset-0 flex items-center justify-center bg-muted/90 text-xs uppercase tracking-widest text-neutral-400 transition-opacity ${
+                        className={`absolute inset-0 flex items-center justify-center px-2 text-center bg-muted/90 text-xs uppercase tracking-widest text-faint-foreground transition-opacity ${
                           card.size !== "large" || card.thumbnail ? "opacity-0 group-hover:opacity-100" : "opacity-100"
                         }`}
                       >
@@ -511,11 +490,11 @@ function DestinationCards({
                 )}
                 <span>
                   <span className={`block font-semibold text-foreground ${card.size === "large" ? "text-base leading-6" : "text-sm"}`}>{card.title}</span>
-                  {card.subtitle && <span className={`block text-neutral-500 mt-0.5 ${card.size === "large" ? "text-sm" : "text-xs"}`}>{card.subtitle}</span>}
+                  {card.subtitle && <span className={`block text-subtle-foreground mt-0.5 ${card.size === "large" ? "text-sm" : "text-xs"}`}>{card.subtitle}</span>}
                 </span>
               </>
             );
-            const sharedClassName = `group bg-transparent border-0 text-left flex flex-col items-start gap-3 ${card.size === "large" ? "w-[clamp(184px,14.5vw,232px)]" : "w-[clamp(128px,10vw,168px)]"} ${
+            const sharedClassName = `group bg-transparent border-0 text-left flex flex-col items-start gap-3 ${card.size === "large" ? "w-[var(--size-card-large)]" : "w-[var(--size-card-small)]"} ${
               card.comingSoon ? "cursor-default" : "cursor-pointer"
             }`;
             // A real `<a target="_blank">` for genuinely external links —

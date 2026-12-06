@@ -54,7 +54,7 @@ function CaseStudyComponent() {
       toc
       cover={
         <ArticleHeader
-          question={{ text: "How might we help startup leaders tell similar Google Cloud products apart and find the one that fits their business?" }}
+          question={{ text: "How can contextual recommendations help people discover and compare Google Cloud products as they browse?" }}
           title={ARTICLE_META["google-cloud"].title}
           meta="0→1 Product Launch"
           heroImage="/articles/google-cloud-hero.png"
