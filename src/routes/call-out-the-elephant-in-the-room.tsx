@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ARTICLE_META, sectionId } from "./-articleMeta";
-import { ArticleContent, ArticleHeading2, ArticleHeading3 } from "@/components/ArticleContent";
+import { ArticleContent, ArticleHeading2, ArticleHeading3, SiteLink } from "@/components/ArticleContent";
 import { Accordion } from "@/components/Accordion";
 import { Carousel, Panel } from "@/components/system";
 import { Body, StatRow } from "@/components/AiCaringVisuals";
@@ -306,8 +306,8 @@ function ArticleComponent() {
         <ThirdPerspective />
         <ArticleHeading3>What can I figure out on my own?</ArticleHeading3>
         <p>
-          I was still curious about what I might be missing, so I built Cut to the Chase for
-          myself. I let my “rational self” and “irrational self” talk to each other. Sometimes I
+          I was still curious about what I might be missing, so I built{" "}
+          <SiteLink href="/grow-myself/cut-to-the-chase">Cut to the Chase</SiteLink> for myself. I let my “rational self” and “irrational self” talk to each other. Sometimes I
           just want to hear what I’m telling myself and ask, wait, why am I so sure?
         </p>
 

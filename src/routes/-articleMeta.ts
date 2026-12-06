@@ -27,6 +27,10 @@ export const ARTICLE_META: Record<string, { title: string; thumbnail?: string; t
     title: "Cut to the Chase",
     sections: ["Why am I here, doing what I am doing?", "Five commands", "How it works", "What should the AI do, and what stays mine?", "Things I'm still thinking about"],
   },
+  "inquiry": {
+    title: "Inquiry",
+    sections: ["Why chat doesn’t work for this", "A document, not a chat", "How a round works", "An interviewer, not an oracle", "Challenges & Solutions", "Where it stops"],
+  },
   "call-out-the-elephant-in-the-room": {
     title: "Call Out the Elephant in the Room",
     sections: ["What are we both quietly assuming?", "How it works", "Challenges & Solutions", "Things I'm still thinking about"],

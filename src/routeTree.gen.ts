@@ -23,6 +23,7 @@ import { Route as HahaRouteImport } from './routes/haha'
 import { Route as HelloHumansRouteImport } from './routes/hello-humans'
 import { Route as HowRobotsJoinTheConversationRouteImport } from './routes/how-robots-join-the-conversation'
 import { Route as HumanAiResearchRouteImport } from './routes/human-ai-research'
+import { Route as InquiryRouteImport } from './routes/inquiry'
 import { Route as ListenRouteImport } from './routes/listen'
 import { Route as MakingDesignFunRouteImport } from './routes/making-design-fun'
 import { Route as PersonalizationRouteImport } from './routes/personalization'
@@ -116,6 +117,11 @@ const HowRobotsJoinTheConversationRoute =
 const HumanAiResearchRoute = HumanAiResearchRouteImport.update({
   id: '/human-ai-research',
   path: '/human-ai-research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InquiryRoute = InquiryRouteImport.update({
+  id: '/inquiry',
+  path: '/inquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListenRoute = ListenRouteImport.update({
@@ -245,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/hello-humans': typeof HelloHumansRoute
   '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
+  '/inquiry': typeof InquiryRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
@@ -280,6 +287,7 @@ export interface FileRoutesByTo {
   '/hello-humans': typeof HelloHumansRoute
   '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
+  '/inquiry': typeof InquiryRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/hello-humans': typeof HelloHumansRoute
   '/how-robots-join-the-conversation': typeof HowRobotsJoinTheConversationRoute
   '/human-ai-research': typeof HumanAiResearchRoute
+  '/inquiry': typeof InquiryRoute
   '/listen': typeof ListenRoute
   '/making-design-fun': typeof MakingDesignFunRoute
   '/personalization': typeof PersonalizationRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
     | '/hello-humans'
     | '/how-robots-join-the-conversation'
     | '/human-ai-research'
+    | '/inquiry'
     | '/listen'
     | '/making-design-fun'
     | '/personalization'
@@ -392,6 +402,7 @@ export interface FileRouteTypes {
     | '/hello-humans'
     | '/how-robots-join-the-conversation'
     | '/human-ai-research'
+    | '/inquiry'
     | '/listen'
     | '/making-design-fun'
     | '/personalization'
@@ -429,6 +440,7 @@ export interface FileRouteTypes {
     | '/hello-humans'
     | '/how-robots-join-the-conversation'
     | '/human-ai-research'
+    | '/inquiry'
     | '/listen'
     | '/making-design-fun'
     | '/personalization'
@@ -467,6 +479,7 @@ export interface RootRouteChildren {
   HelloHumansRoute: typeof HelloHumansRoute
   HowRobotsJoinTheConversationRoute: typeof HowRobotsJoinTheConversationRoute
   HumanAiResearchRoute: typeof HumanAiResearchRoute
+  InquiryRoute: typeof InquiryRoute
   ListenRoute: typeof ListenRoute
   MakingDesignFunRoute: typeof MakingDesignFunRoute
   PersonalizationRoute: typeof PersonalizationRoute
@@ -576,6 +589,13 @@ declare module '@tanstack/react-router' {
       path: '/human-ai-research'
       fullPath: '/human-ai-research'
       preLoaderRoute: typeof HumanAiResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inquiry': {
+      id: '/inquiry'
+      path: '/inquiry'
+      fullPath: '/inquiry'
+      preLoaderRoute: typeof InquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/listen': {
@@ -833,6 +853,7 @@ const rootRouteChildren: RootRouteChildren = {
   HelloHumansRoute: HelloHumansRoute,
   HowRobotsJoinTheConversationRoute: HowRobotsJoinTheConversationRoute,
   HumanAiResearchRoute: HumanAiResearchRoute,
+  InquiryRoute: InquiryRoute,
   ListenRoute: ListenRoute,
   MakingDesignFunRoute: MakingDesignFunRoute,
   PersonalizationRoute: PersonalizationRoute,

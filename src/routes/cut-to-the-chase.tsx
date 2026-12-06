@@ -11,6 +11,7 @@ import {
   ContextBox,
   ExternalLink,
   HighlightedText,
+  SiteLink,
 } from "@/components/ArticleContent";
 import { Carousel, Panel } from "@/components/system";
 import { StatRow, ZoomImage } from "@/components/AiCaringVisuals";
@@ -31,10 +32,18 @@ export const Route = createFileRoute("/cut-to-the-chase")({
 
 const C = "/articles/cut-to-the-chase/";
 
+/** A Claude Code skill name (e.g. /note): monospace, so it reads as a command and not as a word. */
+const Skill = ({ children }: { children: string }) => (
+  <code className="whitespace-nowrap rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] font-medium text-foreground">
+    {children}
+  </code>
+);
+
 const commands = [
   {
     id: "morning",
-    title: "/morning: what have I been circling?",
+    skill: "/morning",
+    title: "what have I been circling?",
     text: "Each morning, it reads my notes and tells me what I keep coming back to, and what today is actually for.",
     src: C + "morning.png",
     alt: "The /morning page: what you've been circling, tomorrow's window, and a Roadmap tab",
@@ -42,7 +51,8 @@ const commands = [
   },
   {
     id: "note",
-    title: "/note: capture it without leaving the work",
+    skill: "/note",
+    title: "capture it without leaving the work",
     text: "A one-line capture from the terminal. The note is tagged and saved into my Obsidian vault under today's date.",
     src: C + "note-terminal.png",
     alt: "A /note command typed in the terminal while working",
@@ -50,7 +60,8 @@ const commands = [
   },
   {
     id: "prepare",
-    title: "/prepare: walk into the meeting ready",
+    skill: "/prepare",
+    title: "walk into the meeting ready",
     text: "I ask it to prepare for a meeting. It looks at what I shipped and flagged recently, then drafts a goal, context and agenda for me to revise.",
     src: C + "prepare-terminal.png",
     alt: "A /prep command drafting a goal and context for tomorrow's meeting",
@@ -58,7 +69,8 @@ const commands = [
   },
   {
     id: "debrief",
-    title: "/debrief: what is the avoidance really about?",
+    skill: "/debrief",
+    title: "what is the avoidance really about?",
     text: "After a meeting or a hard day, it asks questions instead of giving answers, and compares today's fear with the one I wrote this morning.",
     src: C + "debrief-chat.png",
     alt: "A debrief conversation: the AI asks whether the avoidance is about the prototype or about what it would force me to figure out",
@@ -67,7 +79,8 @@ const commands = [
   },
   {
     id: "wrapup",
-    title: "/wrapup: close the day",
+    skill: "/wrapup",
+    title: "close the day",
     text: "At the end of a session it writes a summary and connects it back to earlier days, so the next morning starts from what actually happened.",
     src: C + "wrapup.png",
     alt: "A /wrapup session note with a summary and connections",
@@ -145,7 +158,10 @@ function ArticleComponent() {
             id: c.id,
             content: (
               <Panel kind="card" className="flex flex-col gap-6 text-base leading-7">
-                <p className="m-0 text-lg font-semibold leading-7 text-foreground">{c.title}</p>
+                <p className="m-0 text-lg font-semibold leading-7 text-foreground">
+                  <Skill>{c.skill}</Skill>
+                  <span className="ml-2">{c.title}</span>
+                </p>
                 <p className="m-0 text-muted-foreground">{c.text}</p>
                 <ZoomImage src={c.src} alt={c.alt} caption={c.caption} className="my-0" />
               </Panel>
@@ -162,7 +178,12 @@ function ArticleComponent() {
         <ZoomImage
           src={C + "architecture.png"}
           alt="Architecture: life and work feed orchestrator.md, which routes to five skills, each on a model (Sonnet, Haiku, Sonnet, Sonnet, Opus), producing LLM context and LLM output"
-          caption="The architecture. Light jobs like /note run on Haiku; the end-of-day /wrapup runs on Opus."
+          caption={
+            <>
+              The architecture. Light jobs like <Skill>/note</Skill> run on Haiku; the end-of-day{" "}
+              <Skill>/wrapup</Skill> runs on Opus.
+            </>
+          }
         />
         <p>
           It started with one project. Then I had two, each with its own context file, and a morning
@@ -190,8 +211,9 @@ function ArticleComponent() {
         />
         <p>
           I could have turned much more of that into commands. I chose not to. Next to my five,
-          there are others I could have built, such as /schedule, /plan, /analyze, /write and
-          /reflect.
+          there are others I could have built, such as <Skill>/schedule</Skill>,{" "}
+          <Skill>/plan</Skill>, <Skill>/analyze</Skill>, <Skill>/write</Skill> and{" "}
+          <Skill>/reflect</Skill>.
         </p>
         <ZoomImage
           src={C + "skills-not-built.png"}
@@ -206,18 +228,23 @@ function ArticleComponent() {
         </p>
         <ArticleHeading3>Easy inference: label the content</ArticleHeading3>
         <p>
-          /note is the easy kind. Tagging a thought is simple, and it has to be right, so I can find
-          it later.
+          <Skill>/note</Skill> is the easy kind. Tagging a thought is simple, and it has to be
+          right, so I can find it later.
         </p>
         <ZoomImage
           src={C + "label-content.png"}
           alt="A note's properties in Obsidian: person, date, type, domain, tags and connected notes, filled in automatically"
-          caption="What /note adds to a note: person, date, type, domain, tags and links to related notes. The person's name is blurred."
+          caption={
+            <>
+              What <Skill>/note</Skill> adds to a note: person, date, type, domain, tags and links
+              to related notes. The person's name is blurred.
+            </>
+          }
         />
         <ArticleHeading3>Hard inference: generate prompts</ArticleHeading3>
         <p>
-          /debrief is the hard kind. Asking a good question about my own behaviour is never going to
-          be perfect, but a fair one is enough to make me think.
+          <Skill>/debrief</Skill> is the hard kind. Asking a good question about my own behaviour is
+          never going to be perfect, but a fair one is enough to make me think.
         </p>
         <ZoomImage
           src={C + "debrief-prompts.png"}
@@ -251,7 +278,9 @@ function ArticleComponent() {
           caption="The roadmap view of the same morning page. Names are blurred."
         />
         <p className="mt-section text-sm italic text-muted-foreground">
-          And in the end, human-human interaction is more fun.
+          And in the end, human-human interaction is more fun. That is what{" "}
+          <SiteLink href="/grow-myself/call-out-the-elephant-in-the-room">Between Us</SiteLink> is
+          about: two people, one phone.
         </p>
 
         <DynamicIslandTOC visible selector=".type-v2 h2, .type-v2 h3, .type-v2 h4" />

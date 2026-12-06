@@ -10,6 +10,7 @@ import {
   OutcomeSection,
   ContextBox,
   ExternalLink,
+  SiteLink,
 } from "@/components/ArticleContent";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
 import { Media } from "@/components/system";
@@ -149,8 +150,18 @@ function CollectionComponent() {
         {/* 9 · The two goals — my own sketch from the reflection notes ("Academic v.s. Industry") */}
         <Media
           src="/articles/reflection-16.jpg"
+          href="/understand-myself/reflection-notes/list/academic-vs-industry-prototypes"
+          hrefLabel="Reflection note"
           alt="Hand-drawn sketch: a person builds a prototype that leads to knowledge, and a prototype that loops back to the user"
-          caption="My sketch — Academic v.s. Industry, the role of prototypes in HCI. Top: the prototype exists to produce knowledge. Bottom: the prototype loops with its user on the way to production."
+          caption={
+            <>
+              My sketch, from my reflection note{" "}
+              <SiteLink href="/understand-myself/reflection-notes/list/academic-vs-industry-prototypes">
+                Academic vs Industry Prototypes
+              </SiteLink>
+              : the role of prototypes in HCI. Top: the prototype exists to produce knowledge. Bottom: the prototype loops with its user on the way to production.
+            </>
+          }
           className="mb-8"
         />
 

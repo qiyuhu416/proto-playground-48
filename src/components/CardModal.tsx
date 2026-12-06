@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { Carousel, Media, ModalLayout, Section } from "@/components/system";
 import { MODAL_FULL_SCROLL } from "@/lib/modalScroll";
 
@@ -19,6 +20,7 @@ export function CardModal({
   image,
   video,
   gallery,
+  children,
   onClose,
 }: {
   title: string;
@@ -33,6 +35,8 @@ export function CardModal({
   // multi-step flow, each screenshot with its own line underneath instead
   // of one image/video trying to carry the whole explanation.
   gallery?: { src: string; caption: string }[];
+  // Custom body (e.g. a statement with links) shown instead of `description`.
+  children?: ReactNode;
   onClose: () => void;
 }) {
   const [isFull, setIsFull] = useState(false);
@@ -68,7 +72,15 @@ export function CardModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Scrollable container with a white background */}
-        <div className="w-full h-full overflow-y-auto flex flex-col bg-card" style={{ overscrollBehavior: "contain" }}>
+        <div
+          className="w-full h-full overflow-y-auto flex flex-col bg-card"
+          style={{ overscrollBehavior: "contain" }}
+          // Inline content (description / children) scrolls in this container, so it grows to full
+          // width the same way an iframe page does. (The iframe reports its own scroll, see onLoad.)
+          onScroll={(e) => {
+            if (!slug || description || children) setIsFull(e.currentTarget.scrollTop > MODAL_FULL_SCROLL);
+          }}
+        >
           {/* Sticky header */}
           <header className="sticky top-0 z-10 bg-card border-b border-border/50 px-4 py-3">
             <div className="flex items-center justify-between gap-4">
@@ -87,7 +99,11 @@ export function CardModal({
 
           {/* Scrollable content */}
           <div className="flex-1 w-full">
-            {description ? (
+            {children ? (
+              <ModalLayout short>
+                <Section>{children}</Section>
+              </ModalLayout>
+            ) : description ? (
               // Same ModalLayout a project page uses, just fed inline instead of
               // through an iframe — so both modes look identical.
               <ModalLayout short>

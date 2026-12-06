@@ -87,6 +87,13 @@ export const ExternalLink = ({ href, children }: { href: string; children: React
   </a>
 )
 
+/** Link to another page of this site: same tab, underlined like the external links. Use a path such as "/grow-myself/cut-to-the-chase". */
+export const SiteLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a href={href} className="underline underline-offset-4 hover:text-muted-foreground">
+    {children}
+  </a>
+)
+
 export const Bold = ({ children }: { children: React.ReactNode }) => (
   <span className="font-bold">{children}</span>
 )

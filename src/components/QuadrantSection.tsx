@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useNavigate } from "@tanstack/react-router";
 import type { MatrixArticle } from "@/routes/-IndexPage";
 import { QuadrantDestinationView } from "@/components/QuadrantDestinationView";
+import { PersonalStatementBody } from "@/components/StatementModals";
 import { LinkedInBadge, OVERVIEW_TEXT, MATRIX_TEXT, SELF_UNDERSTANDING_TEXT, HHI_TEXT, HELP_OTHERS_TEXT, REFLECTION_TEXT } from "@/components/LinkedInBadge";
 import { CursorCrosshairMarks } from "@/components/CursorCrosshair";
 import { CardModal } from "@/components/CardModal";
@@ -268,6 +269,9 @@ function cardsForQuadrantTab(quadrant: QuadrantId, tab: "others" | "self", workA
   return [];
 }
 
+// How many tiles the matrix shows (see matrixCards); the stagger delay arrays must have one entry per tile.
+const MATRIX_CARD_COUNT = 6;
+
 export function QuadrantSection({
   onCardClick,
   selectedSlug = null,
@@ -426,14 +430,14 @@ export function QuadrantSection({
   const matrixCardDelays = useMemo(
     // Same stagger range as "help myself grow"'s own cards (DESTINATION_CARD_STAGGER_MAX_MS) —
     // re-rolled each visit here though (matrixCardSeed), unlike those, which stay fixed for the session.
-    () => Array.from({ length: 5 }, () => Math.random() * DESTINATION_CARD_STAGGER_MAX_MS),
+    () => Array.from({ length: MATRIX_CARD_COUNT }, () => Math.random() * DESTINATION_CARD_STAGGER_MAX_MS),
     [matrixCardSeed],
   );
   // Same idea, re-rolled on the same visit, but for the reverse direction —
   // scattering the order the cards disappear in when scrolling away, rather
   // than reusing the entrance order.
   const matrixCardExitDelays = useMemo(
-    () => Array.from({ length: 5 }, () => Math.random() * EXIT_STAGGER_MAX_MS),
+    () => Array.from({ length: MATRIX_CARD_COUNT }, () => Math.random() * EXIT_STAGGER_MAX_MS),
     [matrixCardSeed],
   );
 
@@ -512,6 +516,16 @@ export function QuadrantSection({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedSlug]);
   const closeDescriptionCard = () => {
+    setDescriptionCard(null);
+    syncUrl(heldStop, { reflectionList: reflectionTab === "list" });
+  };
+  // "Qiyu as Human" is a matrix tile, so it opens from the matrix (path "/understand-myself/qiyu-as-human").
+  const openQiyuModal = () => {
+    setDescriptionCard(QIYU_AS_HUMAN_CARD);
+    const path = `/${QUADRANT_SLUGS.reflection}/${cardLinkId(QIYU_AS_HUMAN_CARD)}`;
+    if (window.location.pathname !== path) navigate({ to: path as "/", replace: true, resetScroll: false });
+  };
+  const closeQiyuModal = () => {
     setDescriptionCard(null);
     syncUrl(heldStop, { reflectionList: reflectionTab === "list" });
   };
@@ -905,7 +919,7 @@ export function QuadrantSection({
     { title: "Human-Human Interaction Prototypes", x: 0.28, y: 0.68, onClick: () => jumpTo("hhi"), thumbnail: "/articles/hhi-icon.jpg", badgeText: HHI_TEXT },
     { title: "Life as UX Design", x: 0.68, y: 0.65, onClick: () => jumpTo("help-others"), thumbnail: "/articles/help-others-icon.jpg", badgeText: HELP_OTHERS_TEXT },
     { title: "Reflection Notes", x: 0.18, y: 0.26, onClick: () => jumpTo("reflection"), thumbnail: "/articles/reflection-notes-icon.jpg", badgeText: REFLECTION_TEXT },
-    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.13, externalLink: QIYU_AS_HUMAN_CARD.externalLink },
+    { title: QIYU_AS_HUMAN_CARD.title, x: 0.35, y: 0.13, onClick: () => openQiyuModal(), thumbnail: QIYU_AS_HUMAN_CARD.thumbnail },
   ];
   const hoveredMatrixCard = matrixCards.find((c) => c.title === matrixHoveredCard);
   // externalLink tiles already get their own labeled cursor from the site's
@@ -1310,8 +1324,10 @@ export function QuadrantSection({
           image={descriptionCard.thumbnail}
           video={descriptionCard.video}
           gallery={descriptionCard.gallery}
-          onClose={closeDescriptionCard}
-        />
+          onClose={descriptionCard === QIYU_AS_HUMAN_CARD ? closeQiyuModal : closeDescriptionCard}
+        >
+          {descriptionCard.richBody === "personal-statement" ? <PersonalStatementBody /> : undefined}
+        </CardModal>
       )}
     </div>
   );

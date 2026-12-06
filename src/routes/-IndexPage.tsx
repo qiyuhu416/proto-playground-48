@@ -7,6 +7,7 @@ import { NavbarWrapper } from "./-NavbarWrapper";
 import { HeroScrollAnimation } from "@/components/HeroScrollAnimation";
 import { TextHighlighter } from "@/components/TextHighlighter";
 import { CardModal } from "@/components/CardModal";
+import { PersonalStatementBody, StatementOfPurposeBody, type SopFocus } from "@/components/StatementModals";
 import { QuadrantSection } from "@/components/QuadrantSection";
 
 import { Eyebrow } from "@/components/system";
@@ -121,6 +122,13 @@ const PILLARS: Pillar[] = [
         meta: "Personal AI OS · Independent",
         accent: "bg-gradient-to-br from-muted to-border",
         thumbnail: "/articles/aios-thumb.png",
+      },
+      {
+        slug: "inquiry",
+        title: "Inquiry",
+        meta: "macOS app · Independent",
+        accent: "bg-gradient-to-br from-muted to-border",
+        thumbnail: "/articles/inquiry/inquiry-poster.jpg",
       },
       {
         slug: "call-out-the-elephant-in-the-room",
@@ -353,23 +361,23 @@ const mex = 195, otx = 1190;
 const yT = 73, yB = 485;
 const leftRx = 118, rightRx = 275, arcRy = 206;
 
-const GAP_TO_PILLAR: Record<GapId, string> = {
-  "others-loop": "01",
-  "bottom":      "02",
-  "me-loop":     "03",
-  "top":         "04",
-};
-
 export type HeroHover = GapId | "me";
 
-export function HandDrawnDiagram({ onHover }: { onHover: (target: HeroHover | null) => void }) {
-  const [hovered, setHovered] = useState<HeroHover | null>(null);
+// Line of the diagram -> the passage of the Statement of Purpose it is about.
+const SOP_FOCUS: Record<GapId, SopFocus> = {
+  top: "behavior",
+  "others-loop": "interpretation",
+  bottom: "response",
+  "me-loop": "cognition",
+};
+
+export function HandDrawnDiagram({ onHover, onOpen, active }: { onHover: (target: HeroHover | null) => void; onOpen?: (target: HeroHover) => void; active?: HeroHover | null }) {
+  const [ownHover, setHovered] = useState<HeroHover | null>(null);
+  // Hovering a caption phrase (passed in as `active`) lights up its line the same as hovering the line itself.
+  const hovered = ownHover ?? active ?? null;
   const enter = (g: HeroHover) => () => { setHovered(g); onHover(g); };
   const leave = () => { setHovered(null); onHover(null); };
-  const click = (g: GapId) => () => {
-    const el = document.getElementById(`pillar-${GAP_TO_PILLAR[g]}`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const click = (g: GapId) => () => onOpen?.(g);
 
   const visible = (gap: GapId) => hovered === gap;
   const meHovered = hovered === "me";
@@ -459,7 +467,8 @@ export function HandDrawnDiagram({ onHover }: { onHover: (target: HeroHover | nu
           rx={150}
           ry={115}
           fill="transparent"
-          style={{ pointerEvents: "all", cursor: "default" }}
+          style={{ pointerEvents: "all", cursor: "pointer" }}
+          onClick={() => onOpen?.("me")}
           onMouseEnter={enter("me")}
           onMouseLeave={leave}
         />
@@ -692,11 +701,18 @@ export const MATRIX_ARTICLES: MatrixArticle[] = [
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 /** A phrase in the figure caption that lights up while its diagram line is hovered. */
-function CaptionMark({ on, children }: { on: boolean; children: React.ReactNode }) {
+function CaptionMark({ on, onOpen, onHover, children }: { on: boolean; onOpen: () => void; onHover: (on: boolean) => void; children: React.ReactNode }) {
   return (
-    <span className="transition-colors duration-150" style={on ? { color: "var(--foreground)" } : undefined}>
+    <button
+      type="button"
+      onClick={onOpen}
+      onMouseEnter={() => onHover(true)}
+      onMouseLeave={() => onHover(false)}
+      className="cursor-pointer border-0 bg-transparent p-0 text-inherit transition-colors duration-150 [font:inherit] underline decoration-dotted underline-offset-4"
+      style={on ? { color: "var(--foreground)" } : undefined}
+    >
       {children}
-    </span>
+    </button>
   );
 }
 
@@ -704,6 +720,25 @@ export function Index() {
   const navigate = useNavigate();
   const [heroGap, setHeroGap] = useState<HeroHover | null>(null);
   const [selectedCard, setSelectedCard] = useState<string | null>(null);
+  // Which statement modal is open: "me" = who is Qiyu (Personal Statement); a line = the Statement of Purpose, opened at that passage.
+  // Entrance animation state (see the hello-stranger image below).
+  const helloRef = useRef<HTMLImageElement>(null);
+  const [introShift, setIntroShift] = useState(0);
+  const [introDone, setIntroDone] = useState(false);
+  useEffect(() => {
+    const img = helloRef.current;
+    if (!img || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIntroDone(true);
+      return;
+    }
+    // Move the greeting's centre to the centre of the screen while it is big.
+    const r = img.getBoundingClientRect();
+    setIntroShift(window.innerHeight / 2 - (r.top + r.height / 2));
+    const t = window.setTimeout(() => setIntroDone(true), 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+  const [heroModal, setHeroModal] = useState<HeroHover | null>(null);
+  const openHero = (g: HeroHover) => setHeroModal(g);
 
   const findCard = (slug: string): PillarCard | undefined => {
     for (const pillar of PILLARS) {
@@ -733,17 +768,42 @@ export function Index() {
         <CardModal title={card.title} slug={card.slug} onClose={() => setSelectedCard(null)} />
       )}
 
+      {heroModal === "me" && (
+        <CardModal title="Qiyu as Human" onClose={() => setHeroModal(null)}>
+          <PersonalStatementBody />
+        </CardModal>
+      )}
+      {heroModal && heroModal !== "me" && (
+        <CardModal title="Hello, stranger" onClose={() => setHeroModal(null)}>
+          <StatementOfPurposeBody focus={SOP_FOCUS[heroModal]} />
+        </CardModal>
+      )}
+
       {/* Hero section - diagram + paragraph, always expanded, fixed to one viewport height */}
       <section className="relative w-full flex flex-col gap-0 pt-[20vh] snap-start [scroll-snap-stop:always] min-h-screen">
         <div className="flex flex-col items-center justify-center px-6 gap-0 bg-background h-auto py-8">
+          {/* Entrance: "Hello, stranger!!" starts big in the middle of the screen with nothing else
+              around it, holds for a moment, then shrinks up to its place while the diagram and
+              caption fade in — so the first thing a visitor reads is the greeting. */}
           <img
+            ref={helloRef}
             src="/articles/hello-stranger.png"
             alt="Hello, stranger!!"
             className="block mx-auto w-full max-w-[220px] h-auto mb-4"
-            style={{ mixBlendMode: "multiply", opacity: 0.5 }}
+            style={{
+              mixBlendMode: "multiply",
+              opacity: introDone ? 0.5 : 0.9,
+              transform: introDone ? "none" : `translateY(${introShift}px) scale(2.2)`,
+              transition: "transform 1100ms cubic-bezier(0.65, 0, 0.35, 1), opacity 1100ms ease",
+              willChange: "transform",
+            }}
           />
+          <div
+            className="flex flex-col items-center w-full"
+            style={{ opacity: introDone ? 1 : 0, transition: "opacity 700ms ease 500ms" }}
+          >
           <div className="flex justify-center w-full scale-[0.84] origin-top">
-            <HandDrawnDiagram onHover={setHeroGap} />
+            <HandDrawnDiagram onHover={setHeroGap} onOpen={openHero} active={heroGap} />
           </div>
           {/* Figure caption, left-aligned under the diagram.
               - Hovering the "me" circle swaps it for a line about Qiyu.
@@ -761,13 +821,14 @@ export function Index() {
                 <>
                   Figure 1. Qiyu’s conceptualization of self–others interaction, where “others = AI”
                   opens up design opportunities in{" "}
-                  <CaptionMark on={heroGap === "others-loop"}>AI interpretation</CaptionMark> and{" "}
-                  <CaptionMark on={heroGap === "bottom"}>response</CaptionMark> (lines 2, 3) to shape
-                  human <CaptionMark on={heroGap === "me-loop"}>cognition</CaptionMark> and{" "}
-                  <CaptionMark on={heroGap === "top"}>behavior</CaptionMark> (line 4, 1)
+                  <CaptionMark on={heroGap === "others-loop"} onOpen={() => openHero("others-loop")} onHover={(h) => setHeroGap(h ? "others-loop" : null)}>AI interpretation</CaptionMark> and{" "}
+                  <CaptionMark on={heroGap === "bottom"} onOpen={() => openHero("bottom")} onHover={(h) => setHeroGap(h ? "bottom" : null)}>response</CaptionMark> (lines 2, 3) to shape
+                  human <CaptionMark on={heroGap === "me-loop"} onOpen={() => openHero("me-loop")} onHover={(h) => setHeroGap(h ? "me-loop" : null)}>cognition</CaptionMark> and{" "}
+                  <CaptionMark on={heroGap === "top"} onOpen={() => openHero("top")} onHover={(h) => setHeroGap(h ? "top" : null)}>behavior</CaptionMark> (line 4, 1)
                 </>
               )}
             </p>
+          </div>
           </div>
         </div>
 
