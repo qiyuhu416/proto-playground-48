@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { ArticleHeader } from "./-ArticleHeader";
 import { ArticleRefCard } from "./-ArticleRefCard";
 import { ArticleLayout } from "@/components/ArticleLayout";
@@ -13,7 +12,7 @@ import {
   ExternalLink,
 } from "@/components/ArticleContent";
 import { DynamicIslandTOC } from "@/components/DynamicIslandTOC";
-import { Eyebrow, Media, Panel } from "@/components/system";
+import { Media } from "@/components/system";
 
 export const Route = createFileRoute("/reimagining-the-chatbot")({
   head: () => ({
@@ -164,19 +163,9 @@ function CollectionComponent() {
           I built a Wizard of Oz prototype using Claude Code, allowing the researcher to manipulate different aspects of AI proactivity.
         </p>
 
-        {/* 11 · The existing Wizard of Oz prototype: control panel ↔ user-facing interaction */}
-        <div className="mb-6 grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr]">
-          <Panel kind="card" className="p-4">
-            <Eyebrow as="p" className="mb-1">Researcher side</Eyebrow>
-            <p className="m-0 text-base leading-6 text-foreground">Manipulate the determining factors.</p>
-          </Panel>
-          <ArrowRight className="hidden size-5 self-center text-subtle-foreground md:block" aria-hidden />
-          <Panel kind="card" className="p-4">
-            <Eyebrow as="p" className="mb-1">User side</Eyebrow>
-            <p className="m-0 text-base leading-6 text-foreground">Experience different levels of AI intervention.</p>
-          </Panel>
-        </div>
-
+        <p>
+          On the researcher side, I could manipulate the determining factors. On the user side, people experienced different levels of AI intervention.
+        </p>
 
         {/* 13 · If the goal = knowledge */}
         <ArticleHeading3 id={sectionId("If the goal = knowledge")}>If the goal = knowledge</ArticleHeading3>

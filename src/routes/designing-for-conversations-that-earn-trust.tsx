@@ -23,14 +23,12 @@ import {
   StakeholderMap,
   StatRow,
   QuestionEvolution,
-  RelationshipFlow,
   AffiliationGoals,
   TrustKinds,
   ParticipantsTable,
   DecisionTable,
   SayVsDo,
   RecallVsContext,
-  StudyStructure,
   InterviewProtocol,
   AffinityFlow,
   TreeVsContext,
@@ -455,7 +453,6 @@ function ArticleComponent() {
                     adults and their children change across ages and marital statuses. Sometimes
                     understanding one type of human relationship helps us design another.
                   </Body>
-                  <RelationshipFlow />
                   <p className="m-0 text-xs text-muted-foreground">
                     See the authority shift map in Research Outcomes above.
                   </p>
@@ -597,7 +594,11 @@ function ArticleComponent() {
                     , I proposed using storyboards to move the conversation away from “What should
                     the chatbot screen look like?” toward “What role should the bot play here?”
                   </Body>
-                  <StudyStructure />
+                  <ZoomImage
+                    src={A + "spring-p09-proposed-trust-study.png"}
+                    alt="My diagram of the proposed trust study: trust measured at four points, before and after the bot's affiliation changes"
+                    caption="My diagram of the proposed study: trust is measured (T1–T4) before and after the bot's affiliation changes, and the difference is the impact of the change."
+                  />
                 </>
               ),
             },
